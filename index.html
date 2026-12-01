@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#07111a" />
-  <title>HARADA-BIO v6.1</title>
+  <title>HARADA-BIO v6.3</title>
   <style>
     /* =====================================================================
        THEMES (5 PALETTES DONT NUIT ROUGE MONOCHROME PUR G=0 B=0)
@@ -369,6 +369,53 @@
     .kpi-val { font-size: 20px; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; }
     .kpi-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
+    
+    
+    /* Free Session Builder */
+    .free-builder {
+      border: 1px dashed var(--border-hi);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: var(--bg-elev);
+    }
+    .free-add-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 7px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    @media (max-width: 520px) {
+      .free-add-row { grid-template-columns: 1fr 1fr; }
+      .free-add-row button { grid-column: 1 / -1; }
+    }
+    .live-total {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent-2);
+      font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums;
+    }
+
+    /* Latency Choice Chips */
+    .lat-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .lat-chip {
+      flex: 1; min-width: 66px;
+      padding: 7px 8px; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input); color: var(--muted);
+      font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+      transition: all 0.15s ease;
+    }
+    .lat-chip:hover { border-color: var(--border-hi); color: var(--text); }
+    .lat-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-2);
+    }
+
     /* Toggle Switch */
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between;
@@ -585,7 +632,7 @@
       <div class="side-brand">
         <div class="brand">
           <span class="brand-dot"></span>
-          <div>HARADA-BIO <small id="side-user">v6.1 · Local-First</small></div>
+          <div>HARADA-BIO <small id="side-user">v6.3 · Local-First</small></div>
         </div>
         <div class="side-goal">
           <div class="side-goal-lbl">Objectif Central</div>
@@ -617,7 +664,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
-        <div>HARADA-BIO <small id="hdr-user">v6.1</small></div>
+        <div>HARADA-BIO <small id="hdr-user">v6.3</small></div>
       </div>
       <div class="top-actions">
         <button class="btn btn-sm" id="btn-night-toggle" title="Basculer Nuit Rouge">🔴 Nuit</button>
@@ -637,12 +684,11 @@
             </div>
             <input type="date" id="jour-date" style="width:auto;" />
           </div>
-          <div class="grid-5" id="jour-kpis">
+          <div class="grid-4" id="jour-kpis">
             <div class="kpi-box"><div class="kpi-val" id="kpi-sleep">--</div><div class="kpi-lbl">Sommeil net</div></div>
-            <div class="kpi-box"><div class="kpi-val" id="kpi-eff">--</div><div class="kpi-lbl">Efficacité</div></div>
             <div class="kpi-box hr-only"><div class="kpi-val" id="kpi-dip">--</div><div class="kpi-lbl">Dipping FC</div></div>
-            <div class="kpi-box"><div class="kpi-val" id="kpi-recov">--</div><div class="kpi-lbl">Récup /100</div></div>
             <div class="kpi-box"><div class="kpi-val" id="kpi-idmt">--</div><div class="kpi-lbl">IDMT Tendon</div></div>
+            <div class="kpi-box"><div class="kpi-val" id="kpi-rituals">--</div><div class="kpi-lbl">Rituels</div></div>
           </div>
         </div>
 
@@ -654,38 +700,55 @@
                 <h2 class="card-title">Sommeil &amp; Récupération</h2>
                 <span class="pill" id="sleep-mode-pill">Sommeil continu</span>
               </div>
-              <div class="grid-3">
+
+              <div class="grid-2">
                 <label class="field">Coucher
                   <input type="time" id="in-bed" value="22:30" />
                 </label>
                 <label class="field">Lever
                   <input type="time" id="in-wake" value="06:30" />
                 </label>
-                <label class="field">Latence SOL (min)
-                  <input type="number" id="in-sol" min="0" max="180" value="15" />
-                </label>
-                <label class="field">Éveils WASO (min)
-                  <input type="number" id="in-waso" min="0" max="300" value="0" />
-                </label>
-                <label class="field">Sieste (min)
-                  <input type="number" id="in-nap" min="0" max="180" value="0" />
-                </label>
-                <label class="field">Qualité (/10)
-                  <input type="number" id="in-sq" min="1" max="10" value="8" />
+              </div>
+
+              <!-- Bouton Latence d'endormissement (affiche le choix d'estimation si coché) -->
+              <div class="toggle-row" style="margin-top:10px;">
+                <div>
+                  <strong>Latence d'endormissement</strong>
+                  <div class="muted" id="lat-status-txt">Endormissement rapide (non déduit)</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="chk-latency" />
+                  <span class="slider"></span>
                 </label>
               </div>
 
-              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <button class="btn btn-sm" id="btn-add-wake">+ Ajouter un éveil</button>
-                <span class="muted" id="wake-events-list">Aucun éveil enregistré</span>
+              <div id="latency-picker" style="display:none;">
+                <div class="lat-chips" id="lat-chips">
+                  <button type="button" class="lat-chip" data-sol="15">~15 min</button>
+                  <button type="button" class="lat-chip" data-sol="30">~30 min</button>
+                  <button type="button" class="lat-chip" data-sol="45">~45 min</button>
+                  <button type="button" class="lat-chip" data-sol="60">~60 min</button>
+                  <button type="button" class="lat-chip" data-sol="80">&gt; 75 min</button>
+                </div>
               </div>
+
+              <div class="grid-2" style="margin-top:10px; align-items:end;">
+                <label class="field">Sieste (min)
+                  <input type="number" id="in-nap" min="0" max="180" value="0" />
+                </label>
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" id="btn-add-wake" style="flex:1;">+ Ajouter un éveil</button>
+                  <button type="button" class="btn btn-xs btn-danger" id="btn-clear-wake" style="display:none;" title="Effacer les éveils">✕</button>
+                </div>
+              </div>
+              <div class="muted" id="wake-events-list" style="margin-top:6px;">Aucun éveil enregistré</div>
 
               <div class="grid-2 hr-only" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
                 <label class="field">FC au coucher (bpm)
                   <input type="number" id="in-hr-bed" min="30" max="140" placeholder="ex: 60" />
                 </label>
                 <label class="field">FC au réveil (bpm)
-                  <input type="number" id="in-hr-wake" min="30" max="140" placeholder="ex: 50" />
+                  <input type="number" id="in-hr-wake" min="30" max="140" placeholder="ex: 60" />
                 </label>
               </div>
             </div>
@@ -795,8 +858,8 @@
         <div class="desk-2col-eq">
           <div class="card">
             <div class="card-head">
-              <h2 class="card-title">Sommeil net (h) &amp; Récupération (14 j)</h2>
-              <span class="pill">Sommeil · Récup /10</span>
+              <h2 class="card-title">Débrief Sommeil (h) &amp; Qualité estimée (14 j)</h2>
+              <span class="pill">Débrief · Auto FC/Horaires</span>
             </div>
             <canvas id="canvas-sleep" class="chart"></canvas>
           </div>
@@ -990,16 +1053,16 @@
           <input type="text" id="wiz-name" placeholder="Ton prénom" />
         </label>
         <label class="field">Âge
-          <input type="number" id="wiz-age" value="23" />
+          <input type="number" id="wiz-age" value="25" />
         </label>
         <label class="field">Poids (kg)
-          <input type="number" id="wiz-weight" step="0.1" value="81.0" />
+          <input type="number" id="wiz-weight" step="0.1" value="70.0" />
         </label>
         <label class="field">Taille (cm)
-          <input type="number" id="wiz-height" value="191" />
+          <input type="number" id="wiz-height" value="175" />
         </label>
         <label class="field">FC Repos (bpm)
-          <input type="number" id="wiz-rhr" value="50" />
+          <input type="number" id="wiz-rhr" value="60" />
         </label>
       </div>
       <div class="toggle-row" style="margin-top:12px;">
@@ -1111,16 +1174,16 @@
       {
         id: "s_upper", name: "Haut du corps — RPT & Lest (+2.4 kg)",
         exercises: [
-          { id: "e1", name: "Tractions pronation lestées", type: "RPT", m0: 81, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
-          { id: "e2", name: "Dips lestés", type: "RPT", m0: 81, inc: 2.4, load: 12.0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
-          { id: "e3", name: "Handstand Push-Ups (HSPU)", type: "RPT", m0: 70, inc: 2.4, load: 0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
+          { id: "e1", name: "Tractions pronation lestées", type: "RPT", m0: 60, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
+          { id: "e2", name: "Dips lestés", type: "RPT", m0: 60, inc: 2.4, load: 12.0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
+          { id: "e3", name: "Handstand Push-Ups (HSPU)", type: "RPT", m0: 60, inc: 2.4, load: 0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
           { id: "e4", name: "Pompes lestées", type: "RPT", m0: 55, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false }
         ]
       },
       {
         id: "s_lower", name: "Bas du corps — Unilatéral (D/G)",
         exercises: [
-          { id: "e5", name: "Pistol Squats", type: "RPT", m0: 81, inc: 2.4, load: 4.8, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: true },
+          { id: "e5", name: "Pistol Squats", type: "RPT", m0: 60, inc: 2.4, load: 4.8, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: true },
           { id: "e6", name: "Sissy Squats", type: "Standard", m0: 0, inc: 2.4, load: 0, targetReps: "3×10-12", sets: 3, unilateral: false },
           { id: "e7", name: "One-Leg Hip Thrust", type: "RPT", m0: 50, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: true },
           { id: "e8", name: "Mollets debout 1 jambe", type: "Standard", m0: 0, inc: 2.4, load: 4.8, targetReps: "3×12-15", sets: 3, unilateral: true }
@@ -1243,10 +1306,10 @@
       onboarded: false,
       profile: {
         name: "",
-        weight: 81.0,
-        height: 191,
-        age: 23,
-        rhr: 50,
+        weight: 70.0,
+        height: 175,
+        age: 25,
+        rhr: 60,
         simpleHR: false,
         theme: "cyan",
         prevTheme: "cyan"
@@ -1496,6 +1559,34 @@
     if (!dayData || !dayData.sessionId) return 0;
     const rpe = Number(dayData.rpe) || 7;
     let score = 0;
+
+    if (dayData.sessionId === "__free__") {
+      const fl = dayData.freeLog || {};
+      const exs = Array.isArray(fl.exercises) ? fl.exercises : [];
+      exs.forEach(item => {
+        const w = (Number(item.load) || 0) + 12;
+        if (item.format === "RPT" || item.format === "Standard") {
+          (item.sets || []).forEach(s => {
+            const r = (Number(s.reps) || 0) + (Number(s.repsG) || 0);
+            const sw = (Number(s.load) || Number(item.load) || 0) + 12;
+            score += r * (sw / 10);
+          });
+        } else if (item.format === "Pyramide") {
+          const top = Math.max(1, Number(item.peak) || 5);
+          const tot = item.roundTrip ? (top * top) : Math.round((top * (top + 1)) / 2);
+          score += tot * (w / 10);
+        } else if (item.format === "EMOM") {
+          const tot = (Number(item.minutes) || 0) * (Number(item.repsPerMin) || 0);
+          score += tot * (w / 10);
+        }
+      });
+      if (score <= 0) {
+        const dur = Number(fl.duration) || 30;
+        return Math.round(dur * (rpe / 5) * 1.4);
+      }
+      return Math.round(score * (rpe / 5));
+    }
+
     Object.values(dayData.workoutLog || {}).forEach(sets => {
       (sets || []).forEach(s => {
         const r = (Number(s.reps) || 0) + (Number(s.repsG) || 0);
@@ -1532,17 +1623,26 @@
   function getDayData(dateStr) {
     if (!state.days[dateStr]) {
       state.days[dateStr] = {
-        bed: "22:30", wake: "06:30", sol: 15, waso: 0, nap: 0, sq: 8,
+        bed: "22:30", wake: "06:30", hasLatency: false, sol: 0, waso: 0, nap: 0,
         wakeEvents: [],
         hrBed: "", hrWake: "",
         sessionId: state.sessions[0] ? state.sessions[0].id : "",
         express: false,
         rpe: 7.5,
         workoutLog: {},
+        freeLog: { title: "", duration: 30, notes: "", exercises: [] },
         ritualsDone: []
       };
     }
     return state.days[dateStr];
+  }
+
+  function bedTimeToSignedMin(hhmm) {
+    const [h, m] = (hhmm || "22:30").split(":").map(Number);
+    let tot = h * 60 + m;
+    // Map evening hours (18:00..23:59) to [-360..-1] and after midnight (00:00..12:00) to [0..720]
+    if (tot >= 1080) tot -= 1440;
+    return tot;
   }
 
   function calcSleepMetrics(d) {
@@ -1550,27 +1650,79 @@
     const [wh, wm] = (d.wake || "06:30").split(":").map(Number);
     let tib = (wh * 60 + wm) - (bh * 60 + bm);
     if (tib <= 0) tib += 1440;
-    const sol = Number(d.sol) || 0;
-    const waso = Number(d.waso) || 0;
+    const sol = d.hasLatency ? (Number(d.sol) || 0) : 0;
+    // WASO reste caché et calculé automatiquement depuis les éveils enregistrés
+    const wakeSum = Array.isArray(d.wakeEvents) ? d.wakeEvents.reduce((acc, ev) => acc + (Number(ev.min) || 0), 0) : 0;
+    const waso = wakeSum > 0 ? wakeSum : (Number(d.waso) || 0);
     const nap = Number(d.nap) || 0;
     const netMin = Math.max(0, tib - sol - waso);
     const eff = tib > 0 ? Math.min(100, Math.round((netMin / tib) * 100)) : 0;
 
+    // Dipping FC nocturne
     let dip = null;
     const hb = Number(d.hrBed), hw = Number(d.hrWake);
     if (!state.profile.simpleHR && hb > 0 && hw > 0) {
       dip = Math.round(((hb - hw) / hb) * 1000) / 10;
     }
 
-    const sleepScore = Math.min(100, (netMin + nap * 0.5) / 480 * 100);
-    const sqScore = ((Number(d.sq) || 7) / 10) * 100;
-    let recov = sleepScore * 0.5 + eff * 0.25 + sqScore * 0.25;
-    if (!state.profile.simpleHR && hw > 0 && state.profile.rhr > 0) {
-      const deltaRhr = hw - state.profile.rhr;
-      const hrScore = Math.max(20, Math.min(100, 90 - deltaRhr * 4));
-      recov = recov * 0.7 + hrScore * 0.3;
+    // Estimation automatique de la qualité (strictement pour débrief, jamais affichée sur Jour)
+    // 1) Durée (cible 7h30–8h30 = 450–510 min)
+    const effectiveMin = netMin + Math.min(30, nap) * 0.5;
+    let durScore = Math.min(100, (effectiveMin / 465) * 100);
+    if (effectiveMin > 570) durScore = Math.max(70, 100 - (effectiveMin - 570) * 0.15);
+
+    // 2) Horaires circadiens (coucher optimal 21h45–23h15 => -135 à -45 min avant minuit)
+    const bedSigned = bedTimeToSignedMin(d.bed || "22:30");
+    let schedScore = 100;
+    if (bedSigned > -30) {
+      // Coucher après 23h30 pénalisé progressivement
+      schedScore = Math.max(45, 100 - (bedSigned + 30) * 0.35);
+    } else if (bedSigned < -180) {
+      schedScore = Math.max(75, 100 - (-180 - bedSigned) * 0.2);
     }
-    return { netH: (netMin / 60).toFixed(1), netMin, eff, dip, recov: Math.round(Math.max(0, Math.min(100, recov))) };
+
+    // 3) Continuité / efficacité (SOL + WASO caché)
+    const contScore = eff;
+
+    // 4) Score physiologique FC (dipping 10–20 % + écart FC réveil vs FC repos)
+    let autoQuality100 = durScore * 0.45 + contScore * 0.30 + schedScore * 0.25;
+    if (!state.profile.simpleHR && hw > 0) {
+      let hrParts = 0, hrSum = 0;
+      if (state.profile.rhr > 0) {
+        const deltaRhr = hw - state.profile.rhr;
+        const rhrScore = Math.max(20, Math.min(100, 92 - deltaRhr * 4.5));
+        hrSum += rhrScore; hrParts++;
+      }
+      if (dip !== null) {
+        // Dipping idéal 10% à 20%
+        let dipScore = 95;
+        if (dip < 10) dipScore = Math.max(30, 95 - (10 - dip) * 5.5);
+        else if (dip > 22) dipScore = Math.max(65, 95 - (dip - 22) * 2.5);
+        hrSum += dipScore; hrParts++;
+      }
+      if (hrParts > 0) {
+        const hrComposite = hrSum / hrParts;
+        autoQuality100 = autoQuality100 * 0.58 + hrComposite * 0.42;
+      }
+    }
+
+    const recov = Math.round(Math.max(0, Math.min(100, autoQuality100)));
+    const autoQuality = Math.round((recov / 10) * 10) / 10;
+    d.autoQuality = autoQuality;
+
+    return { netH: (netMin / 60).toFixed(1), netMin, eff, dip, recov, autoQuality };
+  }
+
+  function renderLatencyUI(d) {
+    const active = !!d.hasLatency;
+    document.getElementById("chk-latency").checked = active;
+    document.getElementById("latency-picker").style.display = active ? "block" : "none";
+    document.getElementById("lat-status-txt").textContent = active
+      ? `Latence estimée : ~${Number(d.sol) || 15} min`
+      : "Endormissement rapide (non déduit)";
+    document.querySelectorAll("#lat-chips .lat-chip").forEach(btn => {
+      btn.classList.toggle("active", active && Number(btn.dataset.sol) === (Number(d.sol) || 15));
+    });
   }
 
   function renderJour() {
@@ -1579,28 +1731,34 @@
     const dateStr = dateInput.value;
     const d = getDayData(dateStr);
 
+    // Rétrocompatibilité avec anciens jours ayant sol > 0 sans hasLatency défini
+    if (d.hasLatency === undefined) {
+      d.hasLatency = Number(d.sol) > 15;
+    }
+
     document.getElementById("in-bed").value = d.bed || "22:30";
     document.getElementById("in-wake").value = d.wake || "06:30";
-    document.getElementById("in-sol").value = d.sol ?? 15;
-    document.getElementById("in-waso").value = d.waso ?? 0;
     document.getElementById("in-nap").value = d.nap ?? 0;
-    document.getElementById("in-sq").value = d.sq ?? 8;
     document.getElementById("in-hr-bed").value = d.hrBed ?? "";
     document.getElementById("in-hr-wake").value = d.hrWake ?? "";
     document.getElementById("chk-express").checked = !!d.express;
     document.getElementById("in-rpe").value = d.rpe ?? 7.5;
 
+    renderLatencyUI(d);
+
     const ev = d.wakeEvents || [];
     document.getElementById("wake-events-list").textContent = ev.length
       ? "Éveils : " + ev.map(x => `${x.time} (${x.min}m)`).join(", ")
       : "Aucun éveil enregistré";
-    document.getElementById("sleep-mode-pill").textContent = (Number(d.waso) > 0 || ev.length) ? "Sommeil fragmenté" : "Sommeil continu";
+    document.getElementById("btn-clear-wake").style.display = ev.length ? "inline-flex" : "none";
+    document.getElementById("sleep-mode-pill").textContent = ev.length ? "Sommeil fragmenté" : "Sommeil continu";
 
     updateJourKPIs(d, dateStr);
 
     const sel = document.getElementById("sel-workout");
     sel.innerHTML = `<option value="">-- Repos / Sans séance --</option>` +
-      state.sessions.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+      state.sessions.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("") +
+      `<option value="__free__">⚡ Séance libre</option>`;
     sel.value = d.sessionId || "";
 
     renderWorkoutForm(d, dateStr);
@@ -1611,9 +1769,9 @@
   function updateJourKPIs(d, dateStr = document.getElementById("jour-date").value) {
     const m = calcSleepMetrics(d);
     document.getElementById("kpi-sleep").textContent = `${m.netH} h`;
-    document.getElementById("kpi-eff").textContent = `${m.eff} %`;
     document.getElementById("kpi-dip").textContent = m.dip !== null ? `${m.dip} %` : "--";
-    document.getElementById("kpi-recov").textContent = `${m.recov}`;
+    const doneCnt = Array.isArray(d.ritualsDone) ? d.ritualsDone.length : 0;
+    document.getElementById("kpi-rituals").textContent = `${doneCnt}/${state.rituals.length}`;
     const idmt = computeIDMT(dateStr);
     const idmtEl = document.getElementById("kpi-idmt");
     if (idmt === null) {
@@ -1623,6 +1781,320 @@
       idmtEl.textContent = idmt.toFixed(2);
       idmtEl.style.color = idmt > 1.08 ? "var(--warn)" : "var(--ok)";
     }
+  }
+
+  function syncExerciseLoadAcrossSessions(exId, newLoad) {
+    state.sessions.forEach(sess => {
+      (sess.exercises || []).forEach(e => {
+        if (e.id === exId) e.load = newLoad;
+      });
+    });
+  }
+
+  function renderFreeWorkout(d, dateStr) {
+    const box = document.getElementById("workout-exercises");
+    if (!d.freeLog || typeof d.freeLog !== "object") {
+      d.freeLog = { title: "", duration: 30, notes: "", exercises: [] };
+    }
+    if (!Array.isArray(d.freeLog.exercises)) d.freeLog.exercises = [];
+    const fl = d.freeLog;
+    const express = !!d.express;
+
+    // Build dynamic exercise options from current sessions + universal options
+    const seen = new Set();
+    const quickNames = [];
+    state.sessions.forEach(s => (s.exercises || []).forEach(e => {
+      if (e.name && !seen.has(e.name)) { seen.add(e.name); quickNames.push(e.name); }
+    }));
+    ["Corde", "Dead Hang", "Tractions", "Dips", "Pompes", "Squats"].forEach(n => {
+      if (!seen.has(n)) { seen.add(n); quickNames.push(n); }
+    });
+
+    box.innerHTML = "";
+
+    // Free session header card
+    const hdr = document.createElement("div");
+    hdr.className = "free-builder";
+    hdr.innerHTML = `
+      <div class="grid-2">
+        <label class="field">Intitulé séance libre
+          <input type="text" id="free-title" placeholder="ex: Circuit, Corde, Escalade..." value="${escapeHtml(fl.title || "")}" />
+        </label>
+        <label class="field">Durée (min)
+          <input type="number" id="free-dur" min="1" max="360" value="${fl.duration ?? 30}" />
+        </label>
+      </div>
+      <label class="field" style="margin-top:8px;">Notes rapides
+        <input type="text" id="free-notes" placeholder="Sensations, terrain, consignes..." value="${escapeHtml(fl.notes || "")}" />
+      </label>
+
+      <div style="margin-top:11px; padding-top:10px; border-top:1px solid var(--border);">
+        <div class="muted" style="font-weight:700;">+ Ajouter un bloc exercice (RPT, Pyramide, EMOM, Standard / Corde)</div>
+        <div class="free-add-row">
+          <select id="free-pick-ex">
+            ${quickNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")}
+            <option value="__custom__">Autre exercice...</option>
+          </select>
+          <select id="free-pick-fmt">
+            <option value="RPT">RPT (6–8 / 8–10 / 10–12)</option>
+            <option value="Pyramide">Pyramide</option>
+            <option value="EMOM">EMOM</option>
+            <option value="Standard">Standard / Corde</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-free-add">+ Ajouter</button>
+        </div>
+      </div>
+    `;
+    box.appendChild(hdr);
+
+    hdr.querySelector("#free-title").addEventListener("input", e => { fl.title = e.target.value; saveState(); });
+    hdr.querySelector("#free-dur").addEventListener("input", e => { fl.duration = Number(e.target.value) || 0; saveState(); updateJourKPIs(d, dateStr); });
+    hdr.querySelector("#free-notes").addEventListener("input", e => { fl.notes = e.target.value; saveState(); });
+
+    hdr.querySelector("#btn-free-add").addEventListener("click", () => {
+      let exName = hdr.querySelector("#free-pick-ex").value;
+      if (exName === "__custom__") {
+        exName = prompt("Nom de l'exercice :");
+        if (!exName || !exName.trim()) return;
+        exName = exName.trim();
+      }
+      const fmt = hdr.querySelector("#free-pick-fmt").value;
+      // Inherit default load & increment if exercise exists in user's sessions
+      let baseLoad = 0, baseInc = 2.4, uni = false;
+      state.sessions.forEach(s => (s.exercises || []).forEach(e => {
+        if (e.name === exName) {
+          baseLoad = Number(e.load) || 0;
+          baseInc = (Number(e.inc) > 0) ? Number(e.inc) : 2.4;
+          uni = !!e.unilateral;
+        }
+      }));
+      const item = {
+        id: "fe_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: exName,
+        format: fmt,
+        load: baseLoad,
+        inc: baseInc,
+        unilateral: uni,
+        peak: 5,
+        roundTrip: true,
+        minutes: 10,
+        repsPerMin: 5,
+        style: exName.toLowerCase().includes("corde") ? "5m bras" : "",
+        sets: fmt === "RPT"
+          ? [0, 1, 2].map(i => ({ load: calcRptLoad(baseLoad, i, baseInc), reps: "", repsG: "" }))
+          : [{ load: baseLoad, reps: "", repsG: "" }]
+      };
+      fl.exercises.push(item);
+      saveState();
+      renderFreeWorkout(d, dateStr);
+      updateJourKPIs(d, dateStr);
+    });
+
+    // Render added free exercises
+    fl.exercises.forEach((item, idx) => {
+      const step = (Number(item.inc) > 0) ? Number(item.inc) : 2.4;
+      const isCorde = item.name.toLowerCase().includes("corde");
+      const wrap = document.createElement("div");
+      wrap.className = "ex-item";
+
+      wrap.innerHTML = `
+        <div class="ex-head">
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            <span class="pill" style="margin-left:6px;">${escapeHtml(item.format)}</span>
+          </div>
+          <button type="button" class="btn btn-xs btn-danger" data-del-fe>✕</button>
+        </div>
+        <div class="fe-body"></div>
+      `;
+
+      wrap.querySelector("[data-del-fe]").addEventListener("click", () => {
+        fl.exercises.splice(idx, 1);
+        saveState();
+        renderFreeWorkout(d, dateStr);
+        updateJourKPIs(d, dateStr);
+      });
+
+      const body = wrap.querySelector(".fe-body");
+
+      if (item.format === "RPT") {
+        const activeSets = express ? 2 : 3;
+        while (item.sets.length < activeSets) {
+          item.sets.push({ load: calcRptLoad(item.load, item.sets.length, step), reps: "", repsG: "" });
+        }
+        const topCtrl = document.createElement("div");
+        topCtrl.style.cssText = "display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;";
+        topCtrl.innerHTML = `
+          <span class="muted">RPT ${express ? "Express (S1+S2)" : "6–8 / 8–10 / 10–12"}</span>
+          <div class="ex-stepper">
+            <button type="button" class="btn btn-xs" data-ts="-1">-${step}</button>
+            <span class="num">${Number(item.load || 0).toFixed(1)} kg</span>
+            <button type="button" class="btn btn-xs btn-soft" data-ts="1">+${step}</button>
+          </div>
+        `;
+        topCtrl.querySelectorAll("[data-ts]").forEach(b => {
+          b.addEventListener("click", () => {
+            item.load = Math.max(0, Math.round(((Number(item.load) || 0) + Number(b.dataset.ts) * step) * 10) / 10);
+            for (let i = 0; i < activeSets; i++) item.sets[i].load = calcRptLoad(item.load, i, step);
+            saveState();
+            renderFreeWorkout(d, dateStr);
+          });
+        });
+        body.appendChild(topCtrl);
+
+        for (let i = 0; i < activeSets; i++) {
+          const s = item.sets[i];
+          const row = document.createElement("div");
+          row.className = "set-row";
+          row.innerHTML = `
+            <div class="set-tag"><span>S${i + 1}</span><small>${RPT_RANGES[i].label}</small></div>
+            <div class="load-ctrl">
+              <button type="button" data-ss="-1">−</button>
+              <input type="number" step="0.1" class="num" value="${s.load}" data-k="load" />
+              <button type="button" data-ss="1">+</button>
+            </div>
+            <input type="number" class="num" placeholder="Reps" value="${s.reps ?? ""}" data-k="reps" />
+          `;
+          const lInp = row.querySelector('input[data-k="load"]');
+          row.querySelectorAll("[data-ss]").forEach(b => {
+            b.addEventListener("click", () => {
+              const nxt = Math.max(0, Math.round(((Number(lInp.value) || 0) + Number(b.dataset.ss) * step) * 10) / 10);
+              lInp.value = nxt; s.load = nxt;
+              if (i === 0) item.load = nxt;
+              saveState(); updateJourKPIs(d, dateStr);
+            });
+          });
+          row.querySelectorAll("input").forEach(inp => {
+            inp.addEventListener("input", () => {
+              s[inp.dataset.k] = inp.value;
+              if (inp.dataset.k === "load" && i === 0 && inp.value !== "") item.load = Number(inp.value) || 0;
+              saveState(); updateJourKPIs(d, dateStr);
+            });
+          });
+          body.appendChild(row);
+        }
+      } else if (item.format === "Pyramide") {
+        const calcPyr = () => {
+          const p = Math.max(1, Number(item.peak) || 5);
+          return item.roundTrip ? p * p : Math.round((p * (p + 1)) / 2);
+        };
+        body.innerHTML = `
+          <div class="grid-3">
+            <label class="field">Sommet
+              <input type="number" min="1" max="30" class="num" value="${item.peak ?? 5}" data-pk />
+            </label>
+            <label class="field">Charge (kg)
+              <input type="number" step="0.1" class="num" value="${item.load ?? 0}" data-pl />
+            </label>
+            <label class="field">Type
+              <select data-prt>
+                <option value="1" ${item.roundTrip ? "selected" : ""}>Aller-Retour</option>
+                <option value="0" ${!item.roundTrip ? "selected" : ""}>Montée seule</option>
+              </select>
+            </label>
+          </div>
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span class="live-total" data-ptot>Total : ${calcPyr()} reps</span>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="btn btn-xs" data-pstep="-1">-${step} kg</button>
+              <button type="button" class="btn btn-xs btn-soft" data-pstep="1">+${step} kg</button>
+            </div>
+          </div>
+        `;
+        const upd = () => {
+          body.querySelector("[data-ptot]").textContent = `Total : ${calcPyr()} reps`;
+          saveState(); updateJourKPIs(d, dateStr);
+        };
+        body.querySelector("[data-pk]").addEventListener("input", e => { item.peak = Number(e.target.value) || 1; upd(); });
+        body.querySelector("[data-pl]").addEventListener("input", e => { item.load = Number(e.target.value) || 0; upd(); });
+        body.querySelector("[data-prt]").addEventListener("change", e => { item.roundTrip = e.target.value === "1"; upd(); });
+        body.querySelectorAll("[data-pstep]").forEach(b => b.addEventListener("click", () => {
+          item.load = Math.max(0, Math.round(((Number(item.load) || 0) + Number(b.dataset.pstep) * step) * 10) / 10);
+          body.querySelector("[data-pl]").value = item.load;
+          upd();
+        }));
+      } else if (item.format === "EMOM") {
+        const calcEmom = () => (Number(item.minutes) || 0) * (Number(item.repsPerMin) || 0);
+        body.innerHTML = `
+          <div class="grid-3">
+            <label class="field">Durée (min)
+              <input type="number" min="1" max="90" class="num" value="${item.minutes ?? 10}" data-em />
+            </label>
+            <label class="field">Reps / min
+              <input type="number" min="1" max="50" class="num" value="${item.repsPerMin ?? 5}" data-er />
+            </label>
+            <label class="field">Charge (kg)
+              <input type="number" step="0.1" class="num" value="${item.load ?? 0}" data-el />
+            </label>
+          </div>
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span class="live-total" data-etot>Total : ${calcEmom()} reps</span>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="btn btn-xs" data-estep="-1">-${step} kg</button>
+              <button type="button" class="btn btn-xs btn-soft" data-estep="1">+${step} kg</button>
+            </div>
+          </div>
+        `;
+        const upd = () => {
+          body.querySelector("[data-etot]").textContent = `Total : ${calcEmom()} reps`;
+          saveState(); updateJourKPIs(d, dateStr);
+        };
+        body.querySelector("[data-em]").addEventListener("input", e => { item.minutes = Number(e.target.value) || 0; upd(); });
+        body.querySelector("[data-er]").addEventListener("input", e => { item.repsPerMin = Number(e.target.value) || 0; upd(); });
+        body.querySelector("[data-el]").addEventListener("input", e => { item.load = Number(e.target.value) || 0; upd(); });
+        body.querySelectorAll("[data-estep]").forEach(b => b.addEventListener("click", () => {
+          item.load = Math.max(0, Math.round(((Number(item.load) || 0) + Number(b.dataset.estep) * step) * 10) / 10);
+          body.querySelector("[data-el]").value = item.load;
+          upd();
+        }));
+      } else {
+        // Standard / Corde
+        if (isCorde) {
+          const stWrap = document.createElement("label");
+          stWrap.className = "field";
+          stWrap.style.marginBottom = "8px";
+          stWrap.innerHTML = `Hauteur / Style (ex: 5m bras, 6m avec jambes) <input type="text" value="${escapeHtml(item.style || "")}" placeholder="5m bras" />`;
+          stWrap.querySelector("input").addEventListener("input", e => { item.style = e.target.value; saveState(); });
+          body.appendChild(stWrap);
+        }
+        (item.sets || []).forEach((s, si) => {
+          const row = document.createElement("div");
+          row.className = "set-row";
+          row.innerHTML = `
+            <div class="set-tag"><span>S${si + 1}</span><small>${isCorde ? "Montées" : "Std"}</small></div>
+            <div class="load-ctrl">
+              <button type="button" data-ss="-1">−</button>
+              <input type="number" step="0.1" class="num" value="${s.load ?? 0}" data-k="load" />
+              <button type="button" data-ss="1">+</button>
+            </div>
+            <input type="number" class="num" placeholder="${isCorde ? "Montées" : "Reps"}" value="${s.reps ?? ""}" data-k="reps" />
+          `;
+          const lInp = row.querySelector('input[data-k="load"]');
+          row.querySelectorAll("[data-ss]").forEach(b => b.addEventListener("click", () => {
+            const nxt = Math.max(0, Math.round(((Number(lInp.value) || 0) + Number(b.dataset.ss) * step) * 10) / 10);
+            lInp.value = nxt; s.load = nxt; saveState(); updateJourKPIs(d, dateStr);
+          }));
+          row.querySelectorAll("input").forEach(inp => inp.addEventListener("input", () => {
+            s[inp.dataset.k] = inp.value; saveState(); updateJourKPIs(d, dateStr);
+          }));
+          body.appendChild(row);
+        });
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn btn-xs btn-soft";
+        addBtn.style.marginTop = "4px";
+        addBtn.textContent = "+ Série";
+        addBtn.addEventListener("click", () => {
+          const lastLoad = item.sets.length ? item.sets[item.sets.length - 1].load : (item.load || 0);
+          item.sets.push({ load: lastLoad, reps: "", repsG: "" });
+          saveState();
+          renderFreeWorkout(d, dateStr);
+        });
+        body.appendChild(addBtn);
+      }
+
+      box.appendChild(wrap);
+    });
   }
 
   function refreshExerciseFeedback(wrap, ex, d, dateStr) {
@@ -1664,7 +2136,7 @@
           <button type="button" class="btn btn-xs btn-ok">Monter à ${nextLoad} kg (+${step} kg)</button>
         `;
         ban.querySelector("button").addEventListener("click", () => {
-          ex.load = nextLoad;
+          syncExerciseLoadAcrossSessions(ex.id, nextLoad);
           // Update S1/S2/S3 loads on this day only if reps are empty, else save for next time
           const curSets = d.workoutLog[ex.id] || [];
           const hasReps = curSets.some(x => Number(x.reps) > 0);
@@ -1687,6 +2159,10 @@
 
   function renderWorkoutForm(d, dateStr = document.getElementById("jour-date").value) {
     const box = document.getElementById("workout-exercises");
+    if (d.sessionId === "__free__") {
+      renderFreeWorkout(d, dateStr);
+      return;
+    }
     const session = state.sessions.find(s => s.id === d.sessionId);
     if (!session || !session.exercises.length) {
       box.innerHTML = `<p class="muted">Jour de repos ou séance vide. Ajoute ou modifie tes séances dans <strong>Prog</strong>.</p>`;
@@ -1734,7 +2210,8 @@
       wrap.querySelectorAll("[data-topstep]").forEach(btn => {
         btn.addEventListener("click", () => {
           const dir = Number(btn.dataset.topstep);
-          ex.load = Math.max(0, Math.round(((Number(ex.load) || 0) + dir * step) * 10) / 10);
+          const nl = Math.max(0, Math.round(((Number(ex.load) || 0) + dir * step) * 10) / 10);
+          syncExerciseLoadAcrossSessions(ex.id, nl);
           for (let i = 0; i < activeSets; i++) {
             log[i].load = ex.type === "RPT" ? calcRptLoad(ex.load, i, step) : ex.load;
           }
@@ -1771,7 +2248,7 @@
             loadInp.value = nxt;
             log[i].load = nxt;
             if (i === 0) {
-              ex.load = nxt;
+              syncExerciseLoadAcrossSessions(ex.id, nxt);
               const lbl = wrap.querySelector("[data-toplbl]");
               if (lbl) lbl.textContent = `${nxt.toFixed(1)} kg`;
             }
@@ -1787,7 +2264,7 @@
             if (k === "load" && i === 0 && inp.value !== "") {
               const v = Number(inp.value);
               if (!isNaN(v) && v >= 0) {
-                ex.load = v;
+                syncExerciseLoadAcrossSessions(ex.id, v);
                 const lbl = wrap.querySelector("[data-toplbl]");
                 if (lbl) lbl.textContent = `${v.toFixed(1)} kg`;
               }
@@ -1829,6 +2306,7 @@
         d.ritualsDone = Array.from(done);
         saveState();
         renderRituals(d);
+        updateJourKPIs(d);
       });
       box.appendChild(div);
     });
@@ -2191,11 +2669,13 @@
     const c2 = cs.getPropertyValue("--chart-2").trim();
 
     const days = getLastNDays(14);
+    const todayKey = todayStr();
     const sleepH = days.map(d => state.days[d] ? Number(calcSleepMetrics(state.days[d]).netH) : 0);
-    const recov10 = days.map(d => state.days[d] ? calcSleepMetrics(state.days[d]).recov / 10 : 0);
+    // Qualité estimée réservée au débrief (jours passés uniquement, masquée pour le jour J)
+    const debriefQual = days.map(d => (d < todayKey && state.days[d]) ? calcSleepMetrics(state.days[d]).autoQuality : 0);
     drawLineChart("canvas-sleep", days, [
       { name: "Sommeil (h)", color: c1, data: sleepH },
-      { name: "Récup (/10)", color: c2, data: recov10 }
+      { name: "Qualité débrief (/10)", color: c2, data: debriefQual }
     ], 11);
 
     const loads = days.map(d => calcSessionLoad(state.days[d]));
@@ -2241,10 +2721,12 @@
     // RPT Double Progression Summary
     const rptBox = document.getElementById("rpt-status-summary");
     const rptItems = [];
+    const seenRpt = new Set();
     const tStr = todayStr();
     state.sessions.forEach(s => {
       s.exercises.forEach(ex => {
-        if (ex.type === "RPT") {
+        if (ex.type === "RPT" && !seenRpt.has(ex.id)) {
+          seenRpt.add(ex.id);
           const st = getRptStreak(ex, tStr);
           const step = (Number(ex.inc) > 0) ? Number(ex.inc) : 2.4;
           const status = st.ready
@@ -2264,10 +2746,10 @@
      ===================================================================== */
   function renderProg() {
     document.getElementById("cfg-name").value = state.profile.name || "";
-    document.getElementById("cfg-weight").value = state.profile.weight ?? 81.0;
-    document.getElementById("cfg-height").value = state.profile.height ?? 191;
-    document.getElementById("cfg-age").value = state.profile.age ?? 23;
-    document.getElementById("cfg-rhr").value = state.profile.rhr ?? 50;
+    document.getElementById("cfg-weight").value = state.profile.weight ?? 70.0;
+    document.getElementById("cfg-height").value = state.profile.height ?? 175;
+    document.getElementById("cfg-age").value = state.profile.age ?? 25;
+    document.getElementById("cfg-rhr").value = state.profile.rhr ?? 60;
     document.getElementById("cfg-theme").value = state.profile.theme || "cyan";
     document.getElementById("cfg-simple-hr").checked = !!state.profile.simpleHR;
 
@@ -2490,10 +2972,10 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
     wizStep = 1;
     wizTheme = state.profile.theme || "cyan";
     document.getElementById("wiz-name").value = state.profile.name || "";
-    document.getElementById("wiz-weight").value = state.profile.weight ?? 81.0;
-    document.getElementById("wiz-height").value = state.profile.height ?? 191;
-    document.getElementById("wiz-age").value = state.profile.age ?? 23;
-    document.getElementById("wiz-rhr").value = state.profile.rhr ?? 50;
+    document.getElementById("wiz-weight").value = state.profile.weight ?? 70.0;
+    document.getElementById("wiz-height").value = state.profile.height ?? 175;
+    document.getElementById("wiz-age").value = state.profile.age ?? 25;
+    document.getElementById("wiz-rhr").value = state.profile.rhr ?? 60;
     document.getElementById("wiz-simple-hr").checked = !!state.profile.simpleHR;
     document.getElementById("wiz-goal").value = state.harada.goal || "";
     updateWizardUI();
@@ -2550,9 +3032,9 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
   }
 
   function refreshAll() {
-    const uLbl = state.profile.name ? `· ${state.profile.name}` : "v6.1";
+    const uLbl = state.profile.name ? `· ${state.profile.name}` : "v6.3";
     document.getElementById("hdr-user").textContent = uLbl;
-    document.getElementById("side-user").textContent = state.profile.name ? `${state.profile.name} · v6.1` : "v6.1 · Local-First";
+    document.getElementById("side-user").textContent = state.profile.name ? `${state.profile.name} · v6.3` : "v6.3 · Local-First";
     applyTheme(state.profile.theme || "cyan");
     applyHRMode();
     updateSidebarGoal();
@@ -2579,22 +3061,40 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
 
     // Jour
     document.getElementById("jour-date").addEventListener("change", renderJour);
-    ["in-bed", "in-wake", "in-sol", "in-waso", "in-nap", "in-sq", "in-hr-bed", "in-hr-wake", "in-rpe"].forEach(id => {
+    ["in-bed", "in-wake", "in-nap", "in-hr-bed", "in-hr-wake", "in-rpe"].forEach(id => {
       document.getElementById(id).addEventListener("change", () => {
         const dt = document.getElementById("jour-date").value;
         const d = getDayData(dt);
         d.bed = document.getElementById("in-bed").value;
         d.wake = document.getElementById("in-wake").value;
-        d.sol = Number(document.getElementById("in-sol").value) || 0;
-        d.waso = Number(document.getElementById("in-waso").value) || 0;
         d.nap = Number(document.getElementById("in-nap").value) || 0;
-        d.sq = Number(document.getElementById("in-sq").value) || 8;
         d.hrBed = document.getElementById("in-hr-bed").value;
         d.hrWake = document.getElementById("in-hr-wake").value;
         d.rpe = Number(document.getElementById("in-rpe").value) || 7.5;
         saveState();
         updateJourKPIs(d, dt);
-        document.getElementById("sleep-mode-pill").textContent = (d.waso > 0 || (d.wakeEvents && d.wakeEvents.length)) ? "Sommeil fragmenté" : "Sommeil continu";
+      });
+    });
+
+    document.getElementById("chk-latency").addEventListener("change", e => {
+      const dt = document.getElementById("jour-date").value;
+      const d = getDayData(dt);
+      d.hasLatency = e.target.checked;
+      d.sol = d.hasLatency ? (Number(d.sol) > 0 ? Number(d.sol) : 15) : 0;
+      saveState();
+      renderLatencyUI(d);
+      updateJourKPIs(d, dt);
+    });
+
+    document.querySelectorAll("#lat-chips .lat-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const dt = document.getElementById("jour-date").value;
+        const d = getDayData(dt);
+        d.hasLatency = true;
+        d.sol = Number(btn.dataset.sol) || 15;
+        saveState();
+        renderLatencyUI(d);
+        updateJourKPIs(d, dt);
       });
     });
 
@@ -2605,9 +3105,18 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       const min = Number(prompt("Durée de l'éveil en minutes :", "10")) || 0;
       if (!Array.isArray(d.wakeEvents)) d.wakeEvents = [];
       d.wakeEvents.push({ time, min });
-      d.waso = (Number(d.waso) || 0) + min;
+      d.waso = d.wakeEvents.reduce((acc, ev) => acc + (Number(ev.min) || 0), 0);
       saveState();
       renderJour();
+    });
+
+    document.getElementById("btn-clear-wake").addEventListener("click", () => {
+      const d = getDayData(document.getElementById("jour-date").value);
+      d.wakeEvents = [];
+      d.waso = 0;
+      saveState();
+      renderJour();
+      toast("Éveils nocturnes effacés");
     });
 
     document.getElementById("sel-workout").addEventListener("change", e => {
@@ -2737,10 +3246,10 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
     document.getElementById("wiz-next").addEventListener("click", () => {
       if (wizStep < 4) { wizStep++; updateWizardUI(); return; }
       state.profile.name = document.getElementById("wiz-name").value.trim();
-      state.profile.weight = Number(document.getElementById("wiz-weight").value) || 81.0;
-      state.profile.height = Number(document.getElementById("wiz-height").value) || 191;
-      state.profile.age = Number(document.getElementById("wiz-age").value) || 23;
-      state.profile.rhr = Number(document.getElementById("wiz-rhr").value) || 50;
+      state.profile.weight = Number(document.getElementById("wiz-weight").value) || 70.0;
+      state.profile.height = Number(document.getElementById("wiz-height").value) || 175;
+      state.profile.age = Number(document.getElementById("wiz-age").value) || 25;
+      state.profile.rhr = Number(document.getElementById("wiz-rhr").value) || 60;
       state.profile.simpleHR = document.getElementById("wiz-simple-hr").checked;
       state.profile.theme = wizTheme;
       if (wizTheme !== "nightred") state.profile.prevTheme = wizTheme;
