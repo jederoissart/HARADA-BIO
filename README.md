@@ -1,79 +1,102 @@
-# HARADA-BIO (v6.0)
+# HARADA-BIO — v6.5
 
-Application web autonome (*single-file*, **100 % locale**) dédiée au suivi physiologique, à la programmation sportive et au pilotage d'objectifs par la **méthode Harada**.
+**Application web 100 % locale (*Local-First*) de pilotage physiologique, d'entraînement structuré (RPT & modulaire) et de suivi par la méthode Harada (1 · 8 · 64 · 192).**
 
-Conçue pour fonctionner sans serveur, sans compte utilisateur et sans base de données distante : tout tourne directement dans le navigateur.
+Accès direct : **https://jederoissart.github.io/HARADA-BIO/**
 
----
+## Philosophie & Confidentialité
 
-## Confidentialité & Architecture *Local-First*
+* **Zéro serveur, zéro compte, zéro traceur :** toutes les données saisies (profil, sommeil, séances, grille Harada) restent strictement dans le `localStorage` du navigateur de chaque appareil.
 
-* **Zéro cloud, zéro tracking :** Ce dépôt contient uniquement le code source neutre de l'application.
-* **Données 100 % locales :** Chaque utilisateur stocke son profil, ses séances et sa grille dans le `localStorage` de son propre appareil. Personne (pas même l'auteur du dépôt) n'a accès aux données saisies par un autre utilisateur.
-* **Portabilité totale :** Export et import complet de l'historique en un clic via fichier `.json` (sauvegarde manuelle ou transfert PC ↔ téléphone).
+* **Un seul lien pour tous :** l'application démarre de façon neutre via un assistant de configuration en 4 étapes. Chaque utilisateur dispose de son espace totalement isolé.
 
----
+* **Sauvegarde portable :** export et import complets au format `.json` en 1 clic pour archiver ou transférer son profil entre téléphone et ordinateur.
+
+* **Mises à jour non destructives :** les évolutions de `index.html` mettent automatiquement à jour l'interface sans écraser l'historique local grâce à une fusion rétrocompatible (`mergeState`).
+
+## Fonctionnalités principales (v6.5)
+
+### 1. Onglet `Jour` — Cockpit épuré par menus déroulants
+
+Tous les blocs de la page principale sont repliés par défaut pour garder un écran léger, avec accès direct depuis les 4 indicateurs factuels en tête de page :
+
+* **Sommeil & Récupération (anti-biais) :** saisie rapide *Coucher* / *Lever*, interrupteur optionnel de *Latence d'endormissement* (5 paliers), suivi des éveils nocturnes (*WASO* calculé en silence), sieste et fréquences cardiaques (*FC coucher* / *FC réveil* + calcul du *dipping*). Aucun score de qualité subjectif n'est affiché le jour J afin d'éviter l'effet nocebo.
+
+* **Séance du jour (RPT & Séance libre) :**
+
+  * Exercices en sous-menus déroulants avec steppers rapides (`±2,4 kg`, `±2,5 kg` ou pas personnalisé).
+
+  * Logique **RPT** native (`6–8 / 8–10 / 10–12`), dégression automatique des charges, suivi **unilatéral D/G** avec alerte d'asymétrie, **double progression** (proposition de montée de palier après 2 séances consécutives à ≥ 8 reps sur S1) et **Mode Express 20'** (S1 à 100 % + S2).
+
+  * **⚡ Séance libre :** constructeur rapide permettant d'enchaîner des blocs en format **RPT**, **Pyramide**, **EMOM** ou **Standard / Corde**, intégrés au calcul de charge et au **ratio charge 7 j / 28 j**.
+
+* **Rituels & Complémentation :** suivi quotidien personnalisable avec barre de complétion.
+
+* **Phase active (validation binaire `0 | 1`) :** menu déroulant dédié au bilan de fin de journée sur les actions de la phase en cours, avec rappel des 3 critères mesurables au clic et passage progressif de la Phase 1 à la Phase 4.
+
+### 2. Onglet `Harada` — Matrice 1 · 8 · 64 · 192 & Feuille de route
+
+* **Matrice complète :** 1 objectif central, 8 piliers, 64 actions et **192 critères mesurables** (3 critères par action).
+
+* **Courbe de Hill & moteurs de décroissance :** progression calibrée sur 5 mois ($\gamma = 1{,}5$, $K = 45$, $\ge 150$ unités) avec moteur individuel assignable par action :
+
+  * **`Lally`** (habitudes quotidiennes, tolérance 2 j),
+
+  * **`Physique`** (force & conditionnement, fenêtre 72 h puis $\tau_1 = 21{,}5\text{ j}$),
+
+  * **`ACT-R`** (compétences & apprentissage, bonus d'espacement entre 2 et 7 j).
+
+* **Feuille de route en 4 phases :** filtre `P1 / P2 / P3 / P4 / Tout 64`, double score (*Phase active* vs *Global 64*) et gel optionnel de la décroissance $\Delta t$ sur les phases non débloquées.
+
+* **Simulateur temporel (**$\Delta t$**)**, **Radar 8 axes** avec archives mensuelles (**M vs M-1**) et **Prompt IA** prêt à copier pour générer ou renouveler sa grille au format JSON.
+
+### 3. Onglet `Courbes` — Débrief & Prévention
+
+* **Débrief Sommeil (14 j) :** durée nette et qualité estimée automatiquement (horaires + continuité + FC), affichée uniquement sur les jours passés.
+
+* **Charge & Forme (EWMA** $\tau_1 = 21{,}5\text{ j}$**) :** suivi de la charge quotidienne et du **ratio charge aiguë 7 j / chronique 28 j** (repère d'alerte $> 1{,}30$, affiché après 28 jours d'historique).
+
+  > **Limites du ratio :** il s'agit d'un garde-fou simple contre un pic de volume brutal, pas d'un indicateur de risque de blessure ni d'une mesure de l'état des tendons. Le repère de $1{,}30$ vient de la littérature sur l'*acute:chronic workload ratio* (ACWR), établie en sports collectifs avec des charges GPS ou RPE de séance, pas en musculation. Sa validité est contestée sur le plan méthodologique (Impellizzeri et al., *IJSPP*, 2020). Le calcul est couplé : les 7 derniers jours font partie des 28, donc l'alerte ne se déclenche qu'à partir d'une semaine environ $44\ \%$ au-dessus de la base.
+
+* **Synthèse terrain :** historique des alertes d'asymétrie D/G et état de la double progression RPT.
+
+### 4. Onglets `Prog` & `Données`
+
+* **Éditeur complet :** biométrie, mode simplifié sans FC, 5 thèmes visuels (*Cyber Cyan*, *Tactique Olive*, *Obsidienne & Or*, *Clair Minimaliste*, et **Nuit Rouge** monochrome pur $G=0, B=0$ accessible en 1 clic), éditeur de séances/exercices et de rituels.
+
+* **Fiche Papier A5 :** mise en page dédiée (`Ctrl+P` / impression mobile) pour tenir le suivi matinal sans écran.
+
+* **Interface adaptative :** navigation tactile en bas sur mobile et cockpit 2 colonnes avec barre latérale fixe sur ordinateur ($\ge 960\text{ px}$).
 
 ## Démarrage rapide
 
-1. Ouvre l'application via le lien **GitHub Pages** du dépôt (ou télécharge simplement `index.html` et ouvre-le dans ton navigateur).
-2. Au premier lancement, l'**assistant d'accueil (4 étapes)** te permet de configurer :
-   * **Profil & biométrie** (mode complet avec fréquence cardiaque ou mode simplifié sans FC, ou import direct d'un `.json` existant).
-   * **Thème visuel** parmi 5 palettes : *Cyber Cyan*, *Tactique Olive*, *Obsidienne & Or*, *Clair Minimaliste* et **Nuit Rouge** (monochrome rouge pur sans canal bleu ni vert).
-   * **Modèle sportif** : *Calisthénie & Lest*, *Musculation Fonte*, *Endurance & Sports Collectifs* ou *Vierge*.
-   * **Objectif & Grille Harada** : *Équilibre Global*, *Performance Athlétique* ou *Vierge* (avec générateur de prompt IA intégré pour bâtir ta propre grille en 1 minute).
+1. Ouvrir **https://jederoissart.github.io/HARADA-BIO/** dans Chrome, Brave ou Safari.
 
-> **Astuce mobile :** Depuis le navigateur de ton téléphone, utilise *« Ajouter à l'écran d'accueil »* pour accéder à l'outil comme une application dédiée. Pense à exporter ton fichier `.json` régulièrement pour ne jamais perdre ton historique en cas de vidage de cache.
+2. *(Optionnel)* Ajouter à l'écran d'accueil depuis le menu du navigateur pour l'utiliser comme une application.
 
----
+3. Suivre l'assistant en 4 étapes (ou cliquer sur **`⬆ Importer mon .json existant`** pour restaurer une sauvegarde).
 
-## Fonctionnalités principales
+## Structure du dépôt
 
-### Suivi quotidien (`Jour`)
-* **Sommeil & Récupération :** Saisie du coucher/lever (sommeil continu + éveils nocturnes, latence d'endormissement `SOL`, `WASO`, sieste), fréquence cardiaque au coucher et au réveil, *dipping* nocturne et indice de récupération.
-* **Sport modulaire :** Suivi RPT avec micro-surcharges, suivi unilatéral D/G (alerte d'asymétrie), pyramides, EMOM et RPE.
-* **Interrupteur `⚡ Express 20'` :** Réduit automatiquement les blocs RPT de 3 à 2 séries en conservant **100 % de la charge** pour préserver les acquis de force les jours contraints⁵.
-* **Rituels & Complémentation :** Suivi des habitudes journalières.
+```
+HARADA-BIO/
+├── index.html    # Application complète autonome (HTML + CSS + JS, 100 % neutre)
+└── README.md     # Documentation du projet
 
-### Matrice Harada & Archives (`Harada`)
-* **Grille complète :** 1 objectif central, 8 piliers, 64 actions et 192 sous-actions personnalisables.
-* **Archives mensuelles & Radar comparatif :** Sauvegarde d'instantanés mensuels avec superposition graphique ($M$ vs $M-1$) et deltas par pilier.
-* **Simulateur temporel :** Test visuel de l'érosion des acquis sans modifier la date réelle.
+```
 
-### Analyses & Outils (`Courbes`, `Prog`, `Données`)
-* **Modélisation de charge :** Courbes de forme/fatigue, suivi de l'équilibre musculaire et calcul des charges biomécaniques ($M_0$).
-* **Mode Nuit Rouge :** Bascule instantanée de l'interface et des graphiques en monochrome rouge sombre pour éviter l'exposition à la lumière bleue le soir.
-* **Fiche papier A5 imprimable :** Génération d'une feuille hebdomadaire prête à imprimer au format A5 (charges de la semaine + cases vierges FC/sommeil pour un suivi matinal sans écran).
+> **Note vie privée :** ne jamais publier de fichier de sauvegarde personnelle `.json` sur un dépôt public.
 
----
+## Historique des versions
 
-## Fondements mathématiques & scientifiques
+* **v6.5** — L'indice « IDMT tendon » devient **Ratio charge 7 j / 28 j** (repère d'alerte $1{,}08 \rightarrow 1{,}30$, documenté comme garde-fou sans valeur clinique) ; ratio masqué tant que l'historique fait moins de 28 jours ; charges dégressives RPT arrondies au pas inférieur (ne dépassent plus la cible −10 % / −20 %) ; export `.json` et réinitialisation fiabilisés.
 
-Pour éviter l'effet de progression artificielle rapide, la matrice Harada et le module sportif reposent sur des modèles quantitatifs issus de la littérature :
+* **v6.4** — Feuille de route Harada en 4 phases, validation fin de journée `0 / 1`, refonte de l'onglet `Jour` intégralement en menus déroulants (blocs + exercices), modales intégrées sans dialogues natifs.
 
-* **Saturation par courbe de Hill ($\gamma = 1,5$) :** Inspirée des modèles d'entraînement à effet de seuil¹, la progression présente une forte inertie initiale et exige **au minimum 5 mois pleins ($\ge 150$ unités)** pour atteindre 100 % sur les routines quotidiennes.
-* **Décroissance temporelle ($\Delta t$) selon 3 moteurs :**
-  * `Lally` (habitudes) : tolérance de 2 jours sans perte, puis érosion exponentielle douce ($u_{\text{eff}} = u \cdot e^{-(\Delta t - 2)/45}$)².
-  * `Physique` (force / conditionnement) : fenêtre de récupération protégée jusqu'à 72 h, puis désentraînement selon la constante de temps $\tau_1 = 21,5\text{ j}$³.
-  * `ACT-R` (compétences / apprentissage) : bonus d'espacement optimal (+25 %) entre 2 et 7 jours, puis déclin mnésique en loi de puissance⁴.
-* **Maintien de la force sous volume réduit :** Le mode *Express 20'* applique le principe de dose minimale efficace : réduire le volume de 33 % à 60 % tout en maintenant l'intensité maximale préserve les performances de force⁵, ⁶.
+* **v6.3** — Constructeur *Séance libre* multi-formats (*RPT*, *Pyramide*, *EMOM*, *Standard / Corde*) et synchronisation des charges partagées entre séances.
 
----
+* **v6.2** — Sommeil anti-biais : latence en interrupteur 5 paliers, WASO masqué et qualité estimée réservée au débrief sur les jours passés.
 
-## Feuille de route (Évolutions en cours de réflexion)
+* **v6.1** — Matrice Harada 192 critères avec moteurs par action, RPT `6–8 / 8–10 / 10–12` avec double progression 2/2, IDMT tendon et cockpit 2 colonnes sur ordinateur.
 
-* [ ] **Passage en PWA complète** (`manifest.json` + *Service Worker*) pour un fonctionnement 100 % hors-ligne garanti.
-* [ ] **Couplage automatique `Jour` ↔ `Harada`** pour supprimer la double saisie.
-* [ ] **Module Second Cerveau / Drill & RETEX** : rappel actif sous chrono couplé au moteur `ACT-R` et journal de retours d'expérience ultra-courts.
-* [ ] **Portage Android natif (APK)** avec raccourci / widget sans déverrouillage sur écran verrouillé pour capture éclair.
-
----
-
-## Références scientifiques
-
-* **¹ Hellard, P., Avalos, M., Millet, G., Lacoste, L., Barale, F., & Chatard, J. C.** (2005). *Modeling the residual effects and threshold saturation of training: a case study of Olympic swimmers.* Journal of Strength and Conditioning Research, 19(1), 67-75.
-* **² Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J.** (2010). *How are habits formed: Modelling habit formation in the real world.* European Journal of Social Psychology, 40(6), 998-1009.
-* **³ Bouzigues, T.** (2024). *Modélisation des effets de l'entraînement sur les performances et les blessures : effets du niveau de jeu, de l'âge et du genre.* Thèse de doctorat en Sciences du Sport, ENS de Rennes / Université Rennes 2.
-* **⁴ Pavlik, P. I., Jr., & Anderson, J. R.** (2008). *Using a model to compute the optimal schedule of practice.* Journal of Experimental Psychology: Applied, 14(2), 101-117.
-* **⁵ Spiering, B. A., Mujika, I., Sharp, M. A., & Foulis, S. A.** (2021). *Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time.* Journal of Strength and Conditioning Research, 35(5), 1449-1458.
-* **⁶ Bosquet, L., Montpetit, J., Arvisais, D., & Mujika, I.** (2007). *Effects of tapering on performance: a meta-analysis.* Medicine & Science in Sports & Exercise, 39(8), 1358-1365.
+* **v6.0** — Version autonome publique neutre (5 thèmes dont *Nuit Rouge*, assistant 4 étapes, Fiche A5, export/import `.json`).

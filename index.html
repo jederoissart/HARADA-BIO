@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#07111a" />
-  <title>HARADA-BIO v6.3</title>
+  <meta name="theme-color" content="#060e17" />
+  <title>HARADA-BIO v6.5</title>
   <style>
     /* =====================================================================
-       THEMES (5 PALETTES DONT NUIT ROUGE MONOCHROME PUR G=0 B=0)
+       5 THÈMES VISUELS (DONT NUIT ROUGE MONOCHROME STRICT : G=0, B=0)
        ===================================================================== */
     :root, [data-theme="cyan"] {
       --bg: #060e17;
-      --bg-grad: radial-gradient(circle at 15% 0%, rgba(6, 182, 212, 0.12), transparent 45%),
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(6, 182, 212, 0.13), transparent 45%),
                  radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 40%);
       --bg-elev: #0c1926;
       --bg-card: #102131;
@@ -37,7 +37,7 @@
 
     [data-theme="olive"] {
       --bg: #0d120d;
-      --bg-grad: radial-gradient(circle at 15% 0%, rgba(132, 169, 72, 0.12), transparent 45%),
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(132, 169, 72, 0.13), transparent 45%),
                  radial-gradient(circle at 85% 20%, rgba(180, 140, 80, 0.06), transparent 40%);
       --bg-elev: #151d14;
       --bg-card: #1b251a;
@@ -63,7 +63,7 @@
 
     [data-theme="obsidian"] {
       --bg: #08080a;
-      --bg-grad: radial-gradient(circle at 20% 0%, rgba(212, 175, 55, 0.11), transparent 45%);
+      --bg-grad: radial-gradient(circle at 20% 0%, rgba(212, 175, 55, 0.12), transparent 45%);
       --bg-elev: #121215;
       --bg-card: #18181d;
       --bg-input: #0d0d10;
@@ -111,7 +111,7 @@
       --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
 
-    /* NUIT ROUGE STRICT : G=0, B=0 PARTOUT */
+    /* NUIT ROUGE STRICT : FOND #000000, CANAUX VERT = 0 ET BLEU = 0 PARTOUT */
     [data-theme="nightred"] {
       --bg: #000000;
       --bg-grad: none;
@@ -144,23 +144,18 @@
       background-image: var(--bg-grad);
       background-attachment: fixed;
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       font-size: 14.5px; line-height: 1.45;
       min-height: 100vh;
+      overflow-x: hidden;
     }
     .num { font-variant-numeric: tabular-nums; }
 
     /* =====================================================================
-       APP SHELL : MOBILE (TOPBAR + BOTTOM NAV) vs DESKTOP (SIDEBAR COCKPIT)
+       APP SHELL : MOBILE (< 960px) vs COCKPIT ORDINATEUR (>= 960px)
        ===================================================================== */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    aside.sidebar {
-      display: none;
-    }
+    .app-shell { display: flex; min-height: 100vh; }
+    aside.sidebar { display: none; }
 
     header.topbar {
       position: sticky; top: 0; z-index: 40;
@@ -168,28 +163,16 @@
       padding: 11px 16px;
       background: var(--bg-elev);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.08em; font-size: 14.5px; }
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); flex-shrink: 0; }
     .brand small { font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: 0.03em; display: block; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
 
-    .workspace {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    main.container { width: 100%; max-width: 1340px; margin: 0 auto; padding: 14px 14px 92px; }
 
-    main.container {
-      width: 100%;
-      max-width: 1340px;
-      margin: 0 auto;
-      padding: 14px 14px 92px;
-    }
-
-    /* Bottom Navigation (Mobile) */
+    /* Navigation Mobile Bas */
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       display: grid; grid-template-columns: repeat(5, 1fr);
@@ -209,35 +192,21 @@
       box-shadow: inset 0 2px 0 var(--accent);
     }
 
-    /* Desktop Cockpit (>= 960px) */
+    /* Cockpit Ordinateur (>= 960px) */
     @media (min-width: 960px) {
       header.topbar { display: none; }
       nav.bottom-nav { display: none; }
 
       aside.sidebar {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        width: 248px;
-        flex-shrink: 0;
-        background: var(--bg-elev);
-        border-right: 1px solid var(--border);
+        display: flex; flex-direction: column; justify-content: space-between;
+        position: sticky; top: 0; height: 100vh; width: 252px; flex-shrink: 0;
+        background: var(--bg-elev); border-right: 1px solid var(--border);
         padding: 20px 14px;
       }
-      .side-brand {
-        padding: 4px 8px 18px;
-        border-bottom: 1px solid var(--border);
-        margin-bottom: 14px;
-      }
+      .side-brand { padding: 4px 8px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
       .side-goal {
-        margin-top: 12px;
-        padding: 10px 11px;
-        border-radius: 10px;
-        background: var(--accent-soft);
-        border: 1px solid var(--border);
+        margin-top: 12px; padding: 10px 11px; border-radius: 10px;
+        background: var(--accent-soft); border: 1px solid var(--border);
       }
       .side-goal-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
       .side-goal-val { font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; }
@@ -245,64 +214,32 @@
 
       .side-nav { display: flex; flex-direction: column; gap: 5px; }
       .side-nav button {
-        width: 100%;
-        display: flex; align-items: center; gap: 11px;
-        padding: 10px 12px;
-        border-radius: 10px;
-        border: 1px solid transparent;
-        background: transparent;
-        color: var(--muted);
-        font-size: 13.5px; font-weight: 600;
-        cursor: pointer; text-align: left;
+        width: 100%; display: flex; align-items: center; gap: 11px;
+        padding: 10px 12px; border-radius: 10px;
+        border: 1px solid transparent; background: transparent; color: var(--muted);
+        font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left;
         transition: all 0.15s ease;
       }
       .side-nav button:hover { background: var(--bg-card); color: var(--text); }
-      .side-nav button.active {
-        background: var(--accent-soft);
-        border-color: var(--border-hi);
-        color: var(--accent-2);
-      }
+      .side-nav button.active { background: var(--accent-soft); border-color: var(--border-hi); color: var(--accent-2); }
       .side-nav button .ico { font-size: 17px; width: 22px; text-align: center; }
 
-      .side-foot {
-        border-top: 1px solid var(--border);
-        padding-top: 12px;
-        display: flex; flex-direction: column; gap: 7px;
-      }
+      .side-foot { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 7px; }
       .side-foot .btn { width: 100%; justify-content: flex-start; }
 
-      main.container {
-        padding: 24px 28px 42px;
-      }
+      main.container { padding: 24px 28px 42px; }
 
-      /* 2-column Desktop Dashboards */
-      .desk-2col {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-        gap: 18px;
-        align-items: start;
-      }
-      .desk-2col-eq {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-        align-items: start;
-      }
-      .desk-sticky {
-        position: sticky;
-        top: 22px;
-      }
+      .desk-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+      .desk-2col-eq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+      .desk-sticky { position: sticky; top: 22px; }
     }
 
     /* =====================================================================
-       CARDS, GRIDS & CONTROLS
+       CARTES, GRILLES & CONTRÔLES
        ===================================================================== */
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 15px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 15px;
       box-shadow: var(--shadow);
     }
     .card-head {
@@ -315,9 +252,8 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 640px) {
-      .grid-3, .grid-4, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -332,8 +268,7 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 13px; border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
       font-size: 13px; font-weight: 600; cursor: pointer;
       transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
@@ -343,7 +278,7 @@
     [data-theme="light"] .btn-primary { color: #ffffff; }
     [data-theme="nightred"] .btn-primary { color: #000000; background: #cc0000; border-color: #ff0000; }
     .btn-ok { background: var(--ok); color: #03150e; border-color: var(--ok); }
-    [data-theme="nightred"] .btn-ok { background: #b30000; color: #000; border-color: #ff0000; }
+    [data-theme="nightred"] .btn-ok { background: #b30000; color: #000000; border-color: #ff0000; }
     .btn-soft { background: var(--accent-soft); color: var(--accent-2); border-color: transparent; }
     .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
@@ -354,14 +289,13 @@
       padding: 3px 9px; border-radius: 999px;
       font-size: 11px; font-weight: 700;
       background: var(--accent-soft); color: var(--accent-2);
-      border: 1px solid var(--border);
-      white-space: nowrap;
+      border: 1px solid var(--border); white-space: nowrap;
     }
     .pill.ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok); }
     .pill.warn { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
     .pill.danger { color: var(--danger); border-color: var(--danger); }
 
-    /* KPI Strip */
+    /* KPI Bandeau Factuel */
     .kpi-box {
       background: var(--bg-elev); border: 1px solid var(--border);
       border-radius: 11px; padding: 10px 8px; text-align: center;
@@ -369,54 +303,18 @@
     .kpi-val { font-size: 20px; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; }
     .kpi-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    
-    
-    /* Free Session Builder */
-    .free-builder {
-      border: 1px dashed var(--border-hi);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      background: var(--bg-elev);
-    }
-    .free-add-row {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr auto;
-      gap: 7px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    @media (max-width: 520px) {
-      .free-add-row { grid-template-columns: 1fr 1fr; }
-      .free-add-row button { grid-column: 1 / -1; }
-    }
-    .live-total {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 8px;
-      background: var(--accent-soft); color: var(--accent-2);
-      font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums;
-    }
-
-    /* Latency Choice Chips */
-    .lat-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
-    }
+    /* Boutons choix Latence */
+    .lat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .lat-chip {
-      flex: 1; min-width: 66px;
-      padding: 7px 8px; border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-input); color: var(--muted);
+      flex: 1; min-width: 66px; padding: 7px 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-input); color: var(--muted);
       font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
       transition: all 0.15s ease;
     }
     .lat-chip:hover { border-color: var(--border-hi); color: var(--text); }
-    .lat-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-2);
-    }
+    .lat-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-2); }
 
-    /* Toggle Switch */
+    /* Interrupteur (Toggle Switch) */
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; padding: 10px 12px;
@@ -424,28 +322,47 @@
     }
     .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; inset: 0; cursor: pointer;
-      background: var(--border); border-radius: 999px; transition: 0.2s;
-    }
+    .slider { position: absolute; inset: 0; cursor: pointer; background: var(--border); border-radius: 999px; transition: 0.2s; }
     .slider:before {
       content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
       background: var(--text); border-radius: 50%; transition: 0.2s;
     }
     .switch input:checked + .slider { background: var(--accent); }
-    .switch input:checked + .slider:before { transform: translateX(20px); background: #000; }
+    .switch input:checked + .slider:before { transform: translateX(20px); background: #000000; }
 
     /* =====================================================================
-       WORKOUT & RPT STEPPERS (+2.4 / -2.4 KG & 6-8 / 8-10 / 10-12)
+       SÉANCE & RPT (6-8 / 8-10 / 10-12 + STEPPERS + SÉANCE LIBRE)
        ===================================================================== */
     .ex-item {
       border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 12px; background: var(--bg-elev);
+      margin-bottom: 10px; background: var(--bg-elev);
+      overflow: hidden;
     }
+    .ex-drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 11px 12px; cursor: pointer; user-select: none;
+    }
+    .ex-drawer-head:hover { background: rgba(255, 255, 255, 0.02); }
+    [data-theme="nightred"] .ex-drawer-head:hover { background: rgba(255, 0, 0, 0.05); }
+    .ex-drawer-body {
+      display: none;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .ex-item.open .ex-drawer-body { display: block; }
+    .ex-chevron {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--accent-2); font-size: 12px; font-weight: 800;
+      transition: transform 0.18s ease, border-color 0.15s ease;
+    }
+    .ex-item.open .ex-chevron { transform: rotate(180deg); border-color: var(--accent); }
     .ex-head {
-      display: flex; justify-content: space-between; align-items: flex-start;
+      display: flex; justify-content: space-between; align-items: center;
       gap: 8px; margin-bottom: 9px; flex-wrap: wrap;
     }
+    .ex-title-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .ex-stepper {
       display: inline-flex; align-items: center; gap: 4px;
       background: var(--bg-input); border: 1px solid var(--border);
@@ -457,8 +374,7 @@
     }
     .set-hdr {
       display: grid; grid-template-columns: 62px 1.25fr 0.85fr;
-      gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600;
-      padding: 0 2px 5px;
+      gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600; padding: 0 2px 5px;
     }
     .set-hdr.uni { grid-template-columns: 62px 1.2fr 0.7fr 0.7fr; }
     .set-row {
@@ -466,18 +382,12 @@
       gap: 6px; align-items: center; margin-bottom: 6px;
     }
     .set-row.uni { grid-template-columns: 62px 1.2fr 0.7fr 0.7fr; }
-    .set-tag {
-      font-size: 11.5px; font-weight: 700; color: var(--muted);
-      display: flex; flex-direction: column; line-height: 1.15;
-    }
+    .set-tag { font-size: 11.5px; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; line-height: 1.15; }
     .set-tag small { font-size: 10px; color: var(--accent-2); font-weight: 700; }
-    .load-ctrl {
-      display: flex; align-items: center; gap: 3px;
-    }
+    .load-ctrl { display: flex; align-items: center; gap: 3px; }
     .load-ctrl button {
-      width: 28px; height: 34px; flex-shrink: 0;
-      border-radius: 7px; border: 1px solid var(--border);
-      background: var(--bg-card); color: var(--text);
+      width: 28px; height: 34px; flex-shrink: 0; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
       font-weight: 800; font-size: 14px; cursor: pointer;
     }
     .load-ctrl button:hover { border-color: var(--accent); color: var(--accent-2); }
@@ -496,12 +406,30 @@
       color: var(--warn); font-size: 12px; font-weight: 600;
     }
 
-    /* =====================================================================
-       HARADA 3x3 MANDALA & 192 SUB-ACTIONS
-       ===================================================================== */
-    .harada-3x3 {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+    /* Constructeur rapide Séance libre */
+    .free-builder {
+      border: 1px dashed var(--border-hi); border-radius: 12px;
+      padding: 12px; margin-bottom: 12px; background: var(--bg-input);
     }
+    .free-add-row {
+      display: grid; grid-template-columns: 1.3fr 1fr auto;
+      gap: 7px; align-items: center; margin-top: 8px;
+    }
+    @media (max-width: 520px) {
+      .free-add-row { grid-template-columns: 1fr 1fr; }
+      .free-add-row button { grid-column: 1 / -1; }
+    }
+    .live-total {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent-2);
+      font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       HARADA 3x3 MANDALA & 192 CRITÈRES MESURABLES
+       ===================================================================== */
+    .harada-3x3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
     .pillar-cell {
       background: var(--bg-elev); border: 1px solid var(--border);
       border-radius: 12px; padding: 11px 9px; cursor: pointer;
@@ -510,37 +438,23 @@
     }
     .pillar-cell:hover { border-color: var(--border-hi); transform: translateY(-1px); }
     .pillar-cell.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .pillar-cell.center {
-      background: var(--accent-soft); border-color: var(--accent);
-      text-align: center; justify-content: center;
-    }
+    .pillar-cell.center { background: var(--accent-soft); border-color: var(--accent); text-align: center; justify-content: center; }
     .p-name { font-size: 12px; font-weight: 800; line-height: 1.25; letter-spacing: 0.02em; }
     .p-score { font-size: 18px; font-weight: 800; color: var(--accent-2); margin-top: 4px; font-variant-numeric: tabular-nums; }
     .p-bar { height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: 6px; }
     .p-bar > span { display: block; height: 100%; background: var(--accent); transition: width 0.25s ease; }
 
-    .action-card {
-      border: 1px solid var(--border); border-radius: 11px;
-      background: var(--bg-elev); margin-bottom: 9px; overflow: hidden;
-    }
-    .action-top {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 10px 11px; cursor: pointer;
-    }
+    .action-card { border: 1px solid var(--border); border-radius: 11px; background: var(--bg-elev); margin-bottom: 9px; overflow: hidden; }
+    .action-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 11px; cursor: pointer; }
     .action-top:hover { background: rgba(255, 255, 255, 0.02); }
+    [data-theme="nightred"] .action-top:hover { background: rgba(255, 0, 0, 0.05); }
     .action-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .sub-list {
-      border-top: 1px solid var(--border);
-      padding: 8px 11px 10px;
-      background: var(--bg-input);
-      display: none;
-    }
+    .sub-list { border-top: 1px solid var(--border); padding: 8px 11px 10px; background: var(--bg-input); display: none; }
     .action-card.open .sub-list { display: block; }
     .sub-item {
       display: flex; align-items: flex-start; gap: 9px;
       padding: 6px 7px; border-radius: 8px;
-      cursor: pointer; font-size: 12.5px; line-height: 1.35;
-      margin-bottom: 4px; transition: background 0.12s;
+      cursor: pointer; font-size: 12.5px; line-height: 1.35; margin-bottom: 4px;
     }
     .sub-item:last-child { margin-bottom: 0; }
     .sub-item:hover { background: var(--bg-elev); }
@@ -551,10 +465,10 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 11px; font-weight: 900;
     }
-    .sub-item.checked .sub-box { background: var(--accent); border-color: var(--accent); color: #000; }
-    [data-theme="light"] .sub-item.checked .sub-box { color: #fff; }
+    .sub-item.checked .sub-box { background: var(--accent); border-color: var(--accent); color: #000000; }
+    [data-theme="light"] .sub-item.checked .sub-box { color: #ffffff; }
 
-    /* Rituals */
+    /* Rituels */
     .ritual-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 9px 11px; border-radius: 9px;
@@ -563,23 +477,133 @@
     }
     .ritual-item.done { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
 
-    /* Tabs */
+    /* =====================================================================
+       PHASE ACTIVE (FEUILLE DE ROUTE 4 PHASES & VALIDATION BINAIRE 0 / 1)
+       ===================================================================== */
+    .phase-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .phase-btn {
+      padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-input); color: var(--muted);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .phase-btn:hover { border-color: var(--border-hi); color: var(--text); }
+    .phase-btn.active {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent-2);
+    }
+    .phase-progress-wrap {
+      margin: 10px 0 12px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .phase-progress-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; font-size: 12.5px; margin-bottom: 6px;
+    }
+    .phase-progress-bar {
+      height: 7px; border-radius: 999px; background: var(--border); overflow: hidden;
+    }
+    .phase-progress-bar > span {
+      display: block; height: 100%; background: var(--accent); transition: width 0.25s ease;
+    }
+    /* Menus déroulants unifiés pour toute la page principale (Jour) */
+    .drawer-head, .phase-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; cursor: pointer; user-select: none;
+    }
+    .drawer-right, .phase-drawer-right {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .drawer-chevron, .phase-chevron {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      color: var(--accent-2); font-size: 13px; font-weight: 800;
+      transition: transform 0.2s ease, border-color 0.15s ease;
+    }
+    .drawer-card.open .drawer-chevron, #phase-active-card.open .phase-chevron {
+      transform: rotate(180deg);
+      border-color: var(--accent);
+    }
+    .drawer-body, .phase-drawer-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .drawer-card.open .drawer-body, #phase-active-card.open .phase-drawer-body {
+      display: block;
+    }
+    .phase-drawer-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 11px;
+    }
+    .phase-action-card {
+      border: 1px solid var(--border); border-radius: 11px;
+      background: var(--bg-elev); margin-bottom: 8px; overflow: hidden;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .phase-action-card.val-1 {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .phase-action-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 11px;
+    }
+    .phase-action-info { flex: 1; min-width: 0; cursor: pointer; }
+    .phase-action-title { font-weight: 700; font-size: 13.5px; line-height: 1.3; }
+    .phase-action-meta {
+      font-size: 11px; color: var(--muted); margin-top: 4px;
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    }
+    .phase-sub-ref {
+      display: none; padding: 8px 12px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-input); font-size: 12px; color: var(--muted);
+    }
+    .phase-action-card.open .phase-sub-ref { display: block; }
+    .phase-sub-ref ul { margin: 5px 0 0; padding-left: 18px; }
+    .phase-sub-ref li { margin-bottom: 3px; color: var(--text); }
+
+    .bin-toggle {
+      display: inline-flex; border-radius: 9px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--bg-input); flex-shrink: 0;
+    }
+    .bin-btn {
+      width: 38px; height: 34px; border: none; background: transparent;
+      color: var(--muted); font-weight: 800; font-size: 14px; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .bin-btn.active-0 { background: var(--bg-card); color: var(--text); }
+    .bin-btn.active-1 { background: var(--ok); color: #03150e; }
+    [data-theme="nightred"] .bin-btn.active-1 { background: #cc0000; color: #000000; }
+
+    .dual-score-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+    .action-card.locked { opacity: 0.62; }
+    #prog-sessions-list .ex-item { padding: 12px; }
+
+    /* Onglets */
     section.tab-panel { display: none; }
     section.tab-panel.active { display: block; }
 
-    /* Onboarding Modal */
+    /* Modales (Assistant & Boîte de dialogue) */
     .overlay {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.84);
       display: flex; align-items: center; justify-content: center;
       padding: 14px; overflow-y: auto;
     }
     .overlay.hidden { display: none; }
-    .wizard {
-      width: 100%; max-width: 580px;
+    .wizard, .dialog-box {
+      width: 100%; max-width: 560px;
       background: var(--bg-card); border: 1px solid var(--border-hi);
-      border-radius: 16px; padding: 22px; max-height: 92vh; overflow-y: auto;
+      border-radius: 16px; padding: 20px; max-height: 92vh; overflow-y: auto;
+      box-shadow: var(--shadow);
     }
+    .dialog-box { max-width: 430px; }
     .step-dots { display: flex; gap: 6px; margin-bottom: 14px; }
     .step-dots span { flex: 1; height: 4px; border-radius: 99px; background: var(--border); }
     .step-dots span.on { background: var(--accent); }
@@ -592,33 +616,33 @@
     .choice-card.selected { border-color: var(--accent); background: var(--accent-soft); }
     .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; }
 
-    /* Charts */
+    /* Graphiques Canvas */
     canvas.chart { width: 100%; height: 230px; display: block; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); }
     canvas.radar { width: 100%; max-width: 360px; height: 280px; display: block; margin: 0 auto; }
 
     /* Toast */
     #toast {
       position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
-      background: var(--accent); color: #000; font-weight: 700; font-size: 13px;
+      background: var(--accent); color: #000000; font-weight: 700; font-size: 13px;
       padding: 9px 16px; border-radius: 999px; z-index: 200;
       opacity: 0; pointer-events: none; transition: opacity 0.2s;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
     }
-    [data-theme="light"] #toast { color: #fff; }
+    [data-theme="light"] #toast { color: #ffffff; }
     #toast.show { opacity: 1; }
 
-    /* Print A5 */
+    /* Impression Fiche A5 */
     #a5-print-area { display: none; }
     @media print {
       @page { size: A5 portrait; margin: 8mm; }
-      body { background: #fff !important; color: #000 !important; font-size: 9.5pt; }
+      body { background: #ffffff !important; color: #000000 !important; font-size: 9.5pt; }
       .app-shell, .overlay, #toast { display: none !important; }
-      #a5-print-area { display: block !important; color: #000; }
-      #a5-print-area h1 { font-size: 13pt; margin: 0 0 4px; border-bottom: 1.5px solid #000; padding-bottom: 3px; }
+      #a5-print-area { display: block !important; color: #000000; }
+      #a5-print-area h1 { font-size: 13pt; margin: 0 0 4px; border-bottom: 1.5px solid #000000; padding-bottom: 3px; }
       #a5-print-area h2 { font-size: 10pt; margin: 8px 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
       #a5-print-area table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
-      #a5-print-area th, #a5-print-area td { border: 1px solid #222; padding: 3px 5px; text-align: left; font-size: 8.5pt; }
-      #a5-print-area th { background: #eee; }
+      #a5-print-area th, #a5-print-area td { border: 1px solid #222222; padding: 3px 5px; text-align: left; font-size: 8.5pt; }
+      #a5-print-area th { background: #eeeeee; }
     }
   </style>
 </head>
@@ -626,192 +650,296 @@
 
 <div class="app-shell">
 
-  <!-- ==================== DESKTOP SIDEBAR ==================== -->
+  <!-- ==================== BARRE LATÉRALE ORDINATEUR ==================== -->
   <aside class="sidebar">
     <div>
       <div class="side-brand">
         <div class="brand">
           <span class="brand-dot"></span>
-          <div>HARADA-BIO <small id="side-user">v6.3 · Local-First</small></div>
+          <div>HARADA-BIO <small id="side-user">v6.5 · Local-First</small></div>
         </div>
         <div class="side-goal">
-          <div class="side-goal-lbl">Objectif Central</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="side-goal-lbl">Objectif Central</span>
+            <span class="pill" id="side-phase-badge" style="padding:1px 7px; font-size:10px;">Phase 1</span>
+          </div>
           <div class="side-goal-val" id="side-goal-txt">--</div>
           <div class="side-goal-pct num" id="side-goal-pct">0.0 %</div>
         </div>
       </div>
 
       <nav class="side-nav" id="side-nav">
-        <button class="active" data-tab="jour"><span class="ico">📅</span>Jour &amp; Séance</button>
-        <button data-tab="harada"><span class="ico">🎯</span>Matrice Harada</button>
-        <button data-tab="courbes"><span class="ico">📈</span>Courbes &amp; Tendons</button>
-        <button data-tab="prog"><span class="ico">⚙️</span>Programme &amp; Style</button>
-        <button data-tab="donnees"><span class="ico">💾</span>Données &amp; Fiche A5</button>
+        <button type="button" class="active" data-tab="jour"><span class="ico">📅</span>Jour &amp; Séance</button>
+        <button type="button" data-tab="harada"><span class="ico">🎯</span>Matrice Harada</button>
+        <button type="button" data-tab="courbes"><span class="ico">📈</span>Courbes &amp; Charge</button>
+        <button type="button" data-tab="prog"><span class="ico">⚙️</span>Programme &amp; Style</button>
+        <button type="button" data-tab="donnees"><span class="ico">💾</span>Données &amp; Fiche A5</button>
       </nav>
     </div>
 
     <div class="side-foot">
-      <button class="btn btn-sm" id="side-night-toggle">🔴 Mode Nuit Rouge</button>
-      <button class="btn btn-sm" id="side-print-a5">🖨️ Fiche Papier A5</button>
-      <button class="btn btn-sm btn-soft" id="side-export-json">⬇ Sauvegarde .json</button>
+      <button type="button" class="btn btn-sm" id="side-night-toggle">🔴 Mode Nuit Rouge</button>
+      <button type="button" class="btn btn-sm" id="side-print-a5">🖨️ Fiche Papier A5</button>
+      <button type="button" class="btn btn-sm btn-soft" id="side-export-json">⬇ Sauvegarde .json</button>
     </div>
   </aside>
 
-  <!-- ==================== WORKSPACE ==================== -->
+  <!-- ==================== ESPACE PRINCIPAL ==================== -->
   <div class="workspace">
 
-    <!-- MOBILE TOP BAR -->
+    <!-- BARRE SUPÉRIEURE MOBILE -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
-        <div>HARADA-BIO <small id="hdr-user">v6.3</small></div>
+        <div>HARADA-BIO <small id="hdr-user">v6.5</small></div>
       </div>
       <div class="top-actions">
-        <button class="btn btn-sm" id="btn-night-toggle" title="Basculer Nuit Rouge">🔴 Nuit</button>
-        <button class="btn btn-sm" id="btn-export-quick" title="Exporter sauvegarde JSON">⬇ .json</button>
+        <button type="button" class="btn btn-sm" id="btn-night-toggle" title="Basculer Nuit Rouge">🔴 Nuit</button>
+        <button type="button" class="btn btn-sm" id="btn-export-quick" title="Exporter sauvegarde JSON">⬇ .json</button>
       </div>
     </header>
 
     <main class="container">
 
-      <!-- ==================== TAB 1 : JOUR ==================== -->
+      <!-- ==================== ONGLET 1 : JOUR ==================== -->
       <section id="tab-jour" class="tab-panel active">
         <div class="card">
           <div class="card-head">
             <div>
               <h2 class="card-title">Tableau de bord du jour</h2>
-              <div class="muted">Suivi physiologique, RPT &amp; discipline quotidienne</div>
+              <div class="muted">Indicateurs factuels — zéro biais nocebo le jour J</div>
             </div>
             <input type="date" id="jour-date" style="width:auto;" />
           </div>
+          <!-- 4 KPI factuels cliquables pour ouvrir directement le menu correspondant -->
           <div class="grid-4" id="jour-kpis">
-            <div class="kpi-box"><div class="kpi-val" id="kpi-sleep">--</div><div class="kpi-lbl">Sommeil net</div></div>
-            <div class="kpi-box hr-only"><div class="kpi-val" id="kpi-dip">--</div><div class="kpi-lbl">Dipping FC</div></div>
-            <div class="kpi-box"><div class="kpi-val" id="kpi-idmt">--</div><div class="kpi-lbl">IDMT Tendon</div></div>
-            <div class="kpi-box"><div class="kpi-val" id="kpi-rituals">--</div><div class="kpi-lbl">Rituels</div></div>
+            <div class="kpi-box" id="kpi-sleep-box" style="cursor:pointer;" title="Ouvrir Sommeil & Récupération"><div class="kpi-val" id="kpi-sleep">--</div><div class="kpi-lbl">Sommeil net ▾</div></div>
+            <div class="kpi-box hr-only" id="kpi-dip-box" style="cursor:pointer;" title="Ouvrir Sommeil & FC"><div class="kpi-val" id="kpi-dip">--</div><div class="kpi-lbl">Dipping FC ▾</div></div>
+            <div class="kpi-box" id="kpi-idmt-box" style="cursor:pointer;" title="Ouvrir Séance du jour"><div class="kpi-val" id="kpi-idmt">--</div><div class="kpi-lbl">Ratio charge 7j/28j ▾</div></div>
+            <div class="kpi-box" id="kpi-phase-box" style="cursor:pointer;" title="Ouvrir la validation fin de journée"><div class="kpi-val" id="kpi-phase">--</div><div class="kpi-lbl">Phase active ▾</div></div>
           </div>
         </div>
 
         <div class="desk-2col">
-          <!-- COLONNE GAUCHE : SOMMEIL + RITUELS -->
+          <!-- COLONNE GAUCHE : SOMMEIL + RITUELS (MENUS DÉROULANTS) -->
           <div>
-            <div class="card">
-              <div class="card-head">
-                <h2 class="card-title">Sommeil &amp; Récupération</h2>
-                <span class="pill" id="sleep-mode-pill">Sommeil continu</span>
-              </div>
-
-              <div class="grid-2">
-                <label class="field">Coucher
-                  <input type="time" id="in-bed" value="22:30" />
-                </label>
-                <label class="field">Lever
-                  <input type="time" id="in-wake" value="06:30" />
-                </label>
-              </div>
-
-              <!-- Bouton Latence d'endormissement (affiche le choix d'estimation si coché) -->
-              <div class="toggle-row" style="margin-top:10px;">
-                <div>
-                  <strong>Latence d'endormissement</strong>
-                  <div class="muted" id="lat-status-txt">Endormissement rapide (non déduit)</div>
+            <div class="card drawer-card" id="sleep-drawer-card">
+              <div class="drawer-head" id="sleep-drawer-toggle" role="button" tabindex="0" aria-expanded="false">
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                    <h2 class="card-title">Sommeil &amp; Récupération</h2>
+                    <span class="pill" id="sleep-mode-pill">Sommeil continu</span>
+                  </div>
+                  <div class="muted" id="sleep-drawer-sub" style="margin-top:3px;">22:30 → 06:30 · Cliquer pour dérouler</div>
                 </div>
-                <label class="switch">
-                  <input type="checkbox" id="chk-latency" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-
-              <div id="latency-picker" style="display:none;">
-                <div class="lat-chips" id="lat-chips">
-                  <button type="button" class="lat-chip" data-sol="15">~15 min</button>
-                  <button type="button" class="lat-chip" data-sol="30">~30 min</button>
-                  <button type="button" class="lat-chip" data-sol="45">~45 min</button>
-                  <button type="button" class="lat-chip" data-sol="60">~60 min</button>
-                  <button type="button" class="lat-chip" data-sol="80">&gt; 75 min</button>
+                <div class="drawer-right">
+                  <strong class="num" id="sleep-drawer-val" style="color:var(--accent-2); font-size:14.5px;">--</strong>
+                  <span class="drawer-chevron" aria-hidden="true">▾</span>
                 </div>
               </div>
 
-              <div class="grid-2" style="margin-top:10px; align-items:end;">
-                <label class="field">Sieste (min)
-                  <input type="number" id="in-nap" min="0" max="180" value="0" />
-                </label>
-                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-sm" id="btn-add-wake" style="flex:1;">+ Ajouter un éveil</button>
-                  <button type="button" class="btn btn-xs btn-danger" id="btn-clear-wake" style="display:none;" title="Effacer les éveils">✕</button>
+              <div class="drawer-body">
+                <!-- Uniquement Coucher et Lever -->
+                <div class="grid-2">
+                  <label class="field">Coucher
+                    <input type="time" id="in-bed" value="22:30" />
+                  </label>
+                  <label class="field">Lever
+                    <input type="time" id="in-wake" value="06:30" />
+                  </label>
                 </div>
-              </div>
-              <div class="muted" id="wake-events-list" style="margin-top:6px;">Aucun éveil enregistré</div>
 
-              <div class="grid-2 hr-only" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
-                <label class="field">FC au coucher (bpm)
-                  <input type="number" id="in-hr-bed" min="30" max="140" placeholder="ex: 60" />
-                </label>
-                <label class="field">FC au réveil (bpm)
-                  <input type="number" id="in-hr-wake" min="30" max="140" placeholder="ex: 60" />
-                </label>
+                <!-- Interrupteur Latence d'endormissement -->
+                <div class="toggle-row" style="margin-top:10px;">
+                  <div>
+                    <strong>Latence d'endormissement</strong>
+                    <div class="muted" id="lat-status-txt">Endormissement rapide (non déduit)</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="chk-latency" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div id="latency-picker" style="display:none;">
+                  <div class="lat-chips" id="lat-chips">
+                    <button type="button" class="lat-chip" data-sol="15">~15 min</button>
+                    <button type="button" class="lat-chip" data-sol="30">~30 min</button>
+                    <button type="button" class="lat-chip" data-sol="45">~45 min</button>
+                    <button type="button" class="lat-chip" data-sol="60">~60 min</button>
+                    <button type="button" class="lat-chip" data-sol="80">&gt; 75 min</button>
+                  </div>
+                </div>
+
+                <!-- Sieste + Éveil nocturne (WASO calculé en silence) -->
+                <div class="grid-2" style="margin-top:10px; align-items:end;">
+                  <label class="field">Sieste (min)
+                    <input type="number" id="in-nap" min="0" max="180" value="0" />
+                  </label>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <button type="button" class="btn btn-sm" id="btn-add-wake" style="flex:1;">+ Ajouter un éveil</button>
+                    <button type="button" class="btn btn-xs btn-danger" id="btn-clear-wake" style="display:none;" title="Effacer les éveils">✕</button>
+                  </div>
+                </div>
+                <div class="muted" id="wake-events-list" style="margin-top:6px;">Aucun éveil enregistré</div>
+
+                <!-- Fréquences cardiaques (masquées en mode simplifié) -->
+                <div class="grid-2 hr-only" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+                  <label class="field">FC au coucher (bpm)
+                    <input type="number" id="in-hr-bed" min="30" max="140" placeholder="ex: 60" />
+                  </label>
+                  <label class="field">FC au réveil (bpm)
+                    <input type="number" id="in-hr-wake" min="30" max="140" placeholder="ex: 60" />
+                  </label>
+                </div>
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-head">
-                <h2 class="card-title">Rituels &amp; Complémentation</h2>
-                <span class="pill" id="ritual-count">0/0</span>
+            <div class="card drawer-card" id="rituals-drawer-card">
+              <div class="drawer-head" id="rituals-drawer-toggle" role="button" tabindex="0" aria-expanded="false">
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                    <h2 class="card-title">Rituels &amp; Complémentation</h2>
+                    <span class="pill" id="ritual-count">0/0</span>
+                  </div>
+                  <div class="muted" id="rituals-drawer-sub" style="margin-top:3px;">0/0 cochés · Cliquer pour dérouler</div>
+                </div>
+                <div class="drawer-right">
+                  <span class="drawer-chevron" aria-hidden="true">▾</span>
+                </div>
               </div>
-              <div id="rituals-list"></div>
+
+              <div class="phase-progress-bar" style="margin-top:10px;"><span id="rituals-bar-fill" style="width:0%;"></span></div>
+
+              <div class="drawer-body">
+                <div id="rituals-list"></div>
+              </div>
             </div>
           </div>
 
-          <!-- COLONNE DROITE : SÉANCE DU JOUR & RPT -->
+          <!-- COLONNE DROITE : SÉANCE DU JOUR EN MENU DÉROULANT + SOUS-MENUS EXERCICES -->
           <div>
-            <div class="card">
-              <div class="card-head">
-                <div>
-                  <h2 class="card-title">Séance du jour (RPT 6–8 · 8–10 · 10–12)</h2>
-                  <div class="muted">2 séances validées au max reps → augmentation automatique</div>
+            <div class="card drawer-card" id="sport-drawer-card">
+              <div class="drawer-head" id="sport-drawer-toggle" role="button" tabindex="0" aria-expanded="false">
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                    <h2 class="card-title">Séance du jour</h2>
+                    <span class="pill" id="sport-drawer-pill">Séance</span>
+                  </div>
+                  <div class="muted" id="sport-drawer-sub" style="margin-top:3px;">RPT 6–8 · 8–10 · 10–12 · Cliquer pour dérouler</div>
                 </div>
-                <select id="sel-workout" style="width:auto; min-width:190px;"></select>
+                <div class="drawer-right">
+                  <span class="pill warn" id="sport-drawer-express-pill" style="display:none;">⚡ 20'</span>
+                  <span class="drawer-chevron" aria-hidden="true">▾</span>
+                </div>
               </div>
 
-              <div class="toggle-row" style="margin-bottom:12px;">
-                <div>
-                  <strong>⚡ Mode Express 20'</strong>
-                  <div class="muted">Conserve S1 (6–8 à 100 % charge) + S2 (8–10), supprime S3.</div>
+              <div class="drawer-body">
+                <div class="phase-drawer-controls">
+                  <select id="sel-workout" style="width:auto; min-width:175px; flex:1;"></select>
+                  <button type="button" class="btn btn-xs btn-soft" id="btn-toggle-all-ex">Tout déplier</button>
                 </div>
-                <label class="switch">
-                  <input type="checkbox" id="chk-express" />
-                  <span class="slider"></span>
-                </label>
-              </div>
 
-              <div id="workout-exercises"></div>
+                <div class="toggle-row" id="express-row" style="margin-bottom:12px;">
+                  <div>
+                    <strong>⚡ Mode Express 20'</strong>
+                    <div class="muted">Conserve S1 (6–8 à 100 % charge) + S2 (8–10), masque S3.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="chk-express" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
 
-              <div class="grid-2" style="margin-top:12px; align-items:end;">
-                <label class="field">RPE global séance (/10)
-                  <input type="number" id="in-rpe" min="1" max="10" step="0.5" value="7.5" />
-                </label>
-                <button class="btn btn-primary" id="btn-save-day">✓ Enregistrer la journée</button>
+                <div id="workout-exercises"></div>
+
+                <div class="grid-2" style="margin-top:12px; align-items:end;">
+                  <label class="field">RPE global séance (/10)
+                    <input type="number" id="in-rpe" min="1" max="10" step="0.5" value="7.5" />
+                  </label>
+                  <button type="button" class="btn btn-primary" id="btn-save-day">✓ Enregistrer la journée</button>
+                </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- ==================== BLOC PRINCIPAL : PHASE ACTIVE (MENU DÉROULANT 0 / 1) ==================== -->
+        <div class="card drawer-card" id="phase-active-card">
+          <div class="phase-drawer-head" id="phase-drawer-toggle" role="button" tabindex="0" aria-expanded="false">
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <h2 class="card-title">Phase active (0 / 1)</h2>
+                <span class="pill" id="jour-phase-pill">Phase 1 · Socle biologique</span>
+              </div>
+              <div class="muted" id="jour-phase-today-lbl" style="margin-top:3px;">0 / 0 validées · Cliquer pour dérouler</div>
+            </div>
+            <div class="phase-drawer-right">
+              <strong class="num" id="jour-phase-score-lbl" style="color:var(--accent-2); font-size:15px;">0.0 %</strong>
+              <span class="phase-chevron" aria-hidden="true">▾</span>
+            </div>
+          </div>
+
+          <div class="phase-progress-bar" style="margin-top:10px;"><span id="jour-phase-bar-fill" style="width:0%;"></span></div>
+
+          <div class="phase-drawer-body" id="phase-drawer-body">
+            <div class="phase-drawer-controls">
+              <select id="sel-jour-phase" style="width:auto; min-width:190px; flex:1;"></select>
+              <button type="button" class="btn btn-xs btn-soft" id="btn-advance-phase">Débloquer phase suivante →</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <label style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); cursor:pointer;">
+                <input type="checkbox" id="chk-phase-cumulative" style="width:15px; height:15px; accent-color:var(--accent);" />
+                <span>Afficher en cumulé (P1 → Phase active)</span>
+              </label>
+              <span class="muted" style="font-size:11.5px;">Appuie sur un titre pour voir les 3 critères</span>
+            </div>
+
+            <div id="jour-phase-actions"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2 : HARADA ==================== -->
+      <!-- ==================== ONGLET 2 : HARADA ==================== -->
       <section id="tab-harada" class="tab-panel">
         <div class="desk-2col">
-          <!-- COLONNE GAUCHE : GRILLE 3x3 + SIMULATEUR + RADAR -->
           <div>
             <div class="card">
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Matrice Harada (1 · 8 · 64 · 192)</h2>
-                  <div class="muted">Courbe de Hill (γ = 1,5 · ≥ 150 u / 5 mois) + moteurs individuels</div>
+                  <div class="muted">Courbe de Hill (γ = 1,5 · ≥ 150 u / 5 mois) + moteurs par action</div>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button class="btn btn-sm btn-soft" id="btn-copy-ai-prompt">🤖 Prompt IA</button>
-                  <button class="btn btn-sm" id="btn-archive-month">📸 Archiver</button>
+                  <button type="button" class="btn btn-sm btn-soft" id="btn-copy-ai-prompt">🤖 Prompt IA</button>
+                  <button type="button" class="btn btn-sm" id="btn-archive-month">📸 Archiver</button>
                 </div>
+              </div>
+
+              <!-- Barre de Feuille de route & Double score -->
+              <div class="dual-score-row">
+                <div class="kpi-box">
+                  <div class="kpi-val" id="harada-phase-score">0.0 %</div>
+                  <div class="kpi-lbl" id="harada-phase-lbl">Score Phase 1</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" id="harada-global-score">0.0 %</div>
+                  <div class="kpi-lbl">Score Global (64)</div>
+                </div>
+              </div>
+
+              <div class="toggle-row" style="margin-bottom:10px; flex-wrap:wrap;">
+                <div class="phase-bar" id="harada-phase-filter">
+                  <button type="button" class="phase-btn" data-pf="1">P1</button>
+                  <button type="button" class="phase-btn" data-pf="2">P2</button>
+                  <button type="button" class="phase-btn" data-pf="3">P3</button>
+                  <button type="button" class="phase-btn" data-pf="4">P4</button>
+                  <button type="button" class="phase-btn" data-pf="all">Tout 64</button>
+                </div>
+                <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer;">
+                  <input type="checkbox" id="chk-freeze-locked" style="width:15px; height:15px; accent-color:var(--accent);" />
+                  <span>Geler Δt hors phase</span>
+                </label>
               </div>
 
               <div class="toggle-row" style="margin-bottom:12px;">
@@ -834,17 +962,16 @@
             </div>
           </div>
 
-          <!-- COLONNE DROITE : INSPECTEUR PILIER & 192 SOUS-ACTIONS -->
           <div class="desk-sticky">
             <div class="card" id="pillar-detail-card">
               <div class="card-head">
                 <div>
                   <h2 class="card-title" id="det-pillar-title">Pilier sélectionné</h2>
-                  <div class="muted" id="det-pillar-sub">Clique sur une action pour cocher ses 3 critères mesurables.</div>
+                  <div class="muted" id="det-pillar-sub">Clique sur un pilier pour gérer ses 8 actions et leurs 3 critères.</div>
                 </div>
                 <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                  <button class="btn btn-xs btn-soft" id="btn-toggle-all-subs">Déplier critères</button>
-                  <button class="btn btn-xs" id="btn-rename-pillar" title="Renommer le pilier">✏️</button>
+                  <button type="button" class="btn btn-xs btn-soft" id="btn-toggle-all-subs">Déplier critères</button>
+                  <button type="button" class="btn btn-xs" id="btn-rename-pillar" title="Renommer le pilier">✏️</button>
                 </div>
               </div>
               <div id="pillar-actions-list"></div>
@@ -853,13 +980,13 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3 : COURBES ==================== -->
+      <!-- ==================== ONGLET 3 : COURBES ==================== -->
       <section id="tab-courbes" class="tab-panel">
         <div class="desk-2col-eq">
           <div class="card">
             <div class="card-head">
               <h2 class="card-title">Débrief Sommeil (h) &amp; Qualité estimée (14 j)</h2>
-              <span class="pill">Débrief · Auto FC/Horaires</span>
+              <span class="pill">Jours passés · Auto FC/Horaires</span>
             </div>
             <canvas id="canvas-sleep" class="chart"></canvas>
           </div>
@@ -867,7 +994,7 @@
           <div class="card">
             <div class="card-head">
               <h2 class="card-title">Charge d'entraînement &amp; Forme (EWMA τ₁ = 21,5 j)</h2>
-              <span class="pill" id="badge-idmt-chart">IDMT --</span>
+              <span class="pill" id="badge-idmt-chart">Ratio 7j/28j --</span>
             </div>
             <canvas id="canvas-load" class="chart"></canvas>
           </div>
@@ -875,7 +1002,7 @@
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">Surveillance Asymétrie Unilatérale (D / G) &amp; Progression RPT</h2>
+            <h2 class="card-title">Surveillance Asymétrie Unilatérale (D / G) &amp; Double Progression RPT</h2>
           </div>
           <div class="desk-2col-eq">
             <div>
@@ -890,10 +1017,9 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4 : PROG ==================== -->
+      <!-- ==================== ONGLET 4 : PROG ==================== -->
       <section id="tab-prog" class="tab-panel">
         <div class="desk-2col">
-          <!-- PROFIL & RITUELS -->
           <div>
             <div class="card">
               <div class="card-head">
@@ -936,7 +1062,7 @@
                 </label>
               </div>
               <div style="margin-top:12px; text-align:right;">
-                <button class="btn btn-primary" id="btn-save-profile">Enregistrer le profil</button>
+                <button type="button" class="btn btn-primary" id="btn-save-profile">Enregistrer le profil</button>
               </div>
             </div>
 
@@ -946,18 +1072,17 @@
               </div>
               <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <input type="text" id="new-ritual-txt" placeholder="Ajouter un rituel..." />
-                <button class="btn btn-primary" id="btn-add-ritual">+</button>
+                <button type="button" class="btn btn-primary" id="btn-add-ritual">+</button>
               </div>
               <div id="prog-rituals-list"></div>
             </div>
           </div>
 
-          <!-- ÉDITEUR DE SÉANCES -->
           <div>
             <div class="card">
               <div class="card-head">
                 <h2 class="card-title">Éditeur de séances &amp; exercices</h2>
-                <button class="btn btn-sm btn-primary" id="btn-add-session">+ Nouvelle séance</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-add-session">+ Nouvelle séance</button>
               </div>
               <div id="prog-sessions-list"></div>
             </div>
@@ -965,7 +1090,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5 : DONNÉES ==================== -->
+      <!-- ==================== ONGLET 5 : DONNÉES ==================== -->
       <section id="tab-donnees" class="tab-panel">
         <div class="desk-2col-eq">
           <div class="card">
@@ -973,15 +1098,15 @@
               <h2 class="card-title">Sauvegarde &amp; Transfert (.json)</h2>
             </div>
             <p class="muted" style="margin-top:0;">
-              100 % local dans le <code>localStorage</code> de cet appareil. Exporte régulièrement ton fichier <code>.json</code> pour synchroniser entre téléphone et ordinateur.
+              100 % local dans le <code>localStorage</code> de cet appareil. Exporte régulièrement ton fichier <code>.json</code> pour sauvegarder ou transférer entre téléphone et ordinateur.
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn btn-primary" id="btn-export-json">⬇ Exporter mon .json</button>
+              <button type="button" class="btn btn-primary" id="btn-export-json">⬇ Exporter mon .json</button>
               <label class="btn" style="cursor:pointer;">
                 ⬆ Importer un .json
                 <input type="file" id="in-import-json" accept=".json,application/json" style="display:none;" />
               </label>
-              <button class="btn btn-soft" id="btn-print-a5">🖨️ Fiche Papier A5</button>
+              <button type="button" class="btn btn-soft" id="btn-print-a5">🖨️ Fiche Papier A5</button>
             </div>
           </div>
 
@@ -990,11 +1115,11 @@
               <h2 class="card-title">Assistant &amp; Réinitialisation</h2>
             </div>
             <p class="muted" style="margin-top:0;">
-              Relance l'assistant de premier passage pour tester un autre modèle ou réinitialise complètement cet appareil.
+              Relance l'assistant de premier passage pour tester un autre modèle ou efface les données locales de cet appareil.
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn" id="btn-reopen-wizard">🧭 Assistant d'accueil</button>
-              <button class="btn btn-danger" id="btn-factory-reset">🗑️ Tout effacer localement</button>
+              <button type="button" class="btn" id="btn-reopen-wizard">🧭 Assistant d'accueil</button>
+              <button type="button" class="btn btn-danger" id="btn-factory-reset">🗑️ Tout effacer localement</button>
             </div>
           </div>
         </div>
@@ -1004,41 +1129,45 @@
             <h2 class="card-title">Importer une Grille Harada (JSON IA — 8 piliers × 8 actions × 3 critères)</h2>
           </div>
           <p class="muted" style="margin-top:0;">
-            Copie le prompt IA, colle le JSON généré ci-dessous pour remplacer ta matrice Harada sans perdre ton historique de séances ni de sommeil.
+            Copie le prompt IA, puis colle ici le JSON généré pour remplacer ta matrice Harada sans toucher à ton historique sportif.
           </p>
           <textarea id="in-harada-json" rows="5" placeholder='{"goal":"Mon objectif","pillars":[{"name":"Pilier 1","engine":"Lally","actions":[{"name":"Action 1","engine":"Lally","subactions":["Critère 1","Critère 2","Critère 3"]}]}]}'></textarea>
           <div style="margin-top:9px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" id="btn-apply-harada-json">Appliquer la grille JSON</button>
-            <button class="btn btn-soft" id="btn-copy-ai-prompt-2">🤖 Copier le Prompt IA</button>
+            <button type="button" class="btn btn-primary" id="btn-apply-harada-json">Appliquer la grille JSON</button>
+            <button type="button" class="btn btn-soft" id="btn-copy-ai-prompt-2">🤖 Copier le Prompt IA</button>
           </div>
         </div>
       </section>
 
     </main>
-  </div><!-- /.workspace -->
+  </div>
 
-  <!-- MOBILE BOTTOM NAV -->
+  <!-- NAVIGATION MOBILE BAS -->
   <nav class="bottom-nav" id="bottom-nav">
-    <button class="active" data-tab="jour"><span class="ico">📅</span>Jour</button>
-    <button data-tab="harada"><span class="ico">🎯</span>Harada</button>
-    <button data-tab="courbes"><span class="ico">📈</span>Courbes</button>
-    <button data-tab="prog"><span class="ico">⚙️</span>Prog</button>
-    <button data-tab="donnees"><span class="ico">💾</span>Données</button>
+    <button type="button" class="active" data-tab="jour"><span class="ico">📅</span>Jour</button>
+    <button type="button" data-tab="harada"><span class="ico">🎯</span>Harada</button>
+    <button type="button" data-tab="courbes"><span class="ico">📈</span>Courbes</button>
+    <button type="button" data-tab="prog"><span class="ico">⚙️</span>Prog</button>
+    <button type="button" data-tab="donnees"><span class="ico">💾</span>Données</button>
   </nav>
 
-</div><!-- /.app-shell -->
+</div>
 
-<!-- ONBOARDING WIZARD (4 ÉTAPES) -->
+<!-- ASSISTANT D'ACCUEIL (4 ÉTAPES) -->
 <div class="overlay hidden" id="wizard-overlay">
   <div class="wizard">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
       <strong style="letter-spacing:0.06em;">BIENVENUE SUR HARADA-BIO</strong>
-      <span class="pill" id="wiz-step-lbl">Étape 1 / 4</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="btn btn-xs btn-soft" id="wiz-skip">Passer / Démarrer direct</button>
+        <span class="pill" id="wiz-step-lbl">Étape 1 / 4</span>
+      </div>
     </div>
     <div class="step-dots" id="wiz-dots">
       <span class="on"></span><span></span><span></span><span></span>
     </div>
 
+    <!-- Étape 1 -->
     <div class="wiz-step" data-step="1">
       <h3 style="margin:0 0 6px;">1. Ton profil &amp; biométrie</h3>
       <p class="muted" style="margin:0 0 12px;">100 % local sur ton appareil. Déjà un fichier de sauvegarde ?</p>
@@ -1068,7 +1197,7 @@
       <div class="toggle-row" style="margin-top:12px;">
         <div>
           <strong>Mode Simplifié sans FC</strong>
-          <div class="muted">Masque la saisie de fréquence cardiaque.</div>
+          <div class="muted">Masque la saisie de fréquence cardiaque partout.</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="wiz-simple-hr" />
@@ -1077,6 +1206,7 @@
       </div>
     </div>
 
+    <!-- Étape 2 -->
     <div class="wiz-step" data-step="2" style="display:none;">
       <h3 style="margin:0 0 6px;">2. Choisis ton style visuel</h3>
       <p class="muted" style="margin:0 0 12px;">Modifiable à tout moment (plus raccourci Nuit Rouge en 1 clic).</p>
@@ -1104,12 +1234,13 @@
       </div>
     </div>
 
+    <!-- Étape 3 -->
     <div class="wiz-step" data-step="3" style="display:none;">
       <h3 style="margin:0 0 6px;">3. Modèle d'entraînement</h3>
-      <p class="muted" style="margin:0 0 12px;">RPT configuré en 6–8 / 8–10 / 10–12 avec incréments personnalisables.</p>
+      <p class="muted" style="margin:0 0 12px;">RPT configuré en 6–8 / 8–10 / 10–12 + Séance libre toujours disponible.</p>
       <div id="wiz-sport">
         <div class="choice-card selected" data-val="calisthenics">
-          <div><strong>Calisthénie &amp; Lest (+2.4 kg)</strong><div class="muted">Tractions RPT, Dips, HSPU, Pistol/Sissy squats unilatéraux</div></div>
+          <div><strong>Calisthénie &amp; Lest (+2.4 kg)</strong><div class="muted">Tractions RPT, Dips, HSPU, Pompes, Pistol/Sissy squats unilatéraux</div></div>
           <span class="pill">+2.4 kg</span>
         </div>
         <div class="choice-card" data-val="weights">
@@ -1127,6 +1258,7 @@
       </div>
     </div>
 
+    <!-- Étape 4 -->
     <div class="wiz-step" data-step="4" style="display:none;">
       <h3 style="margin:0 0 6px;">4. Objectif central &amp; Grille Harada</h3>
       <label class="field" style="margin-bottom:12px;">Ton objectif central (6 à 12 mois)
@@ -1142,20 +1274,32 @@
           <span class="pill">Sport</span>
         </div>
         <div class="choice-card" data-val="blank">
-          <div><strong>Grille Vierge</strong><div class="muted">8 piliers vierges prêts à éditer (ou à remplir via Prompt IA)</div></div>
+          <div><strong>Grille Vierge</strong><div class="muted">8 piliers vierges prêts à éditer (ou via Prompt IA)</div></div>
           <span class="pill">Libre</span>
         </div>
       </div>
     </div>
 
     <div style="display:flex; justify-content:space-between; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
-      <button class="btn" id="wiz-prev" style="visibility:hidden;">← Précédent</button>
-      <button class="btn btn-primary" id="wiz-next">Suivant →</button>
+      <button type="button" class="btn" id="wiz-prev" style="visibility:hidden;">← Précédent</button>
+      <button type="button" class="btn btn-primary" id="wiz-next">Suivant →</button>
     </div>
   </div>
 </div>
 
-<!-- A5 PRINT AREA -->
+<!-- MODALE GÉNÉRIQUE (REMPLACE ALERT / CONFIRM / PROMPT NATIFS) -->
+<div class="overlay hidden" id="dialog-overlay">
+  <div class="dialog-box">
+    <h3 id="dialog-title" style="margin:0 0 8px; font-size:15.5px;">Confirmation</h3>
+    <div id="dialog-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+      <button type="button" class="btn btn-sm" id="dialog-cancel">Annuler</button>
+      <button type="button" class="btn btn-sm btn-primary" id="dialog-ok">Valider</button>
+    </div>
+  </div>
+</div>
+
+<!-- ZONE D'IMPRESSION A5 -->
 <div id="a5-print-area"></div>
 <!-- TOAST -->
 <div id="toast"></div>
@@ -1167,25 +1311,106 @@
   const STORAGE_KEY = "harada_bio_v6_state";
 
   /* =====================================================================
-     NEUTRAL PRESETS (ZERO PERSONAL DATA IN PUBLIC CODE)
+     MODALE CUSTOM (SANS ALERT / CONFIRM / PROMPT NATIFS)
+     ===================================================================== */
+  function openDialog({ title, message = "", fields = [], okLabel = "Valider", danger = false, hideCancel = false }) {
+    return new Promise(resolve => {
+      const ov = document.getElementById("dialog-overlay");
+      document.getElementById("dialog-title").textContent = title;
+      const body = document.getElementById("dialog-body");
+      body.innerHTML = "";
+      if (message) {
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.style.margin = "0";
+        p.textContent = message;
+        body.appendChild(p);
+      }
+
+      const inputs = {};
+      fields.forEach(f => {
+        if (f.type === "checkbox") {
+          const row = document.createElement("label");
+          row.className = "toggle-row";
+          row.style.cursor = "pointer";
+          row.innerHTML = `<span>${escapeHtml(f.label)}</span><input type="checkbox" ${f.value ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--accent);" />`;
+          inputs[f.id] = row.querySelector("input");
+          body.appendChild(row);
+        } else {
+          const lbl = document.createElement("label");
+          lbl.className = "field";
+          lbl.textContent = f.label;
+          let inp;
+          if (f.type === "select") {
+            inp = document.createElement("select");
+            (f.options || []).forEach(opt => {
+              const o = document.createElement("option");
+              o.value = opt;
+              o.textContent = opt;
+              if (opt === f.value) o.selected = true;
+              inp.appendChild(o);
+            });
+          } else {
+            inp = document.createElement("input");
+            inp.type = f.type || "text";
+            if (f.step) inp.step = f.step;
+            if (f.placeholder) inp.placeholder = f.placeholder;
+            inp.value = f.value ?? "";
+          }
+          inputs[f.id] = inp;
+          lbl.appendChild(inp);
+          body.appendChild(lbl);
+        }
+      });
+
+      const btnOk = document.getElementById("dialog-ok");
+      const btnCancel = document.getElementById("dialog-cancel");
+      btnOk.textContent = okLabel;
+      btnOk.className = "btn btn-sm " + (danger ? "btn-danger" : "btn-primary");
+      btnCancel.style.display = hideCancel ? "none" : "";
+
+      const finish = (accepted) => {
+        ov.classList.add("hidden");
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+        if (!accepted) return resolve(null);
+        if (!fields.length) return resolve(true);
+        const result = {};
+        fields.forEach(f => {
+          result[f.id] = f.type === "checkbox" ? inputs[f.id].checked : inputs[f.id].value;
+        });
+        resolve(result);
+      };
+
+      btnOk.onclick = () => finish(true);
+      btnCancel.onclick = () => finish(false);
+      ov.classList.remove("hidden");
+
+      const first = Object.values(inputs)[0];
+      if (first && first.focus) setTimeout(() => first.focus(), 40);
+    });
+  }
+
+  /* =====================================================================
+     PRESETS 100 % NEUTRES (AUCUNE DONNÉE PERSONNELLE)
      ===================================================================== */
   const SPORT_PRESETS = {
     calisthenics: [
       {
         id: "s_upper", name: "Haut du corps — RPT & Lest (+2.4 kg)",
         exercises: [
-          { id: "e1", name: "Tractions pronation lestées", type: "RPT", m0: 60, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
-          { id: "e2", name: "Dips lestés", type: "RPT", m0: 60, inc: 2.4, load: 12.0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
+          { id: "e1", name: "Tractions pronation lestées", type: "RPT", m0: 70, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
+          { id: "e2", name: "Dips lestés", type: "RPT", m0: 70, inc: 2.4, load: 12.0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
           { id: "e3", name: "Handstand Push-Ups (HSPU)", type: "RPT", m0: 60, inc: 2.4, load: 0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
-          { id: "e4", name: "Pompes lestées", type: "RPT", m0: 55, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false }
+          { id: "e4", name: "Pompes lestées", type: "RPT", m0: 50, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false }
         ]
       },
       {
         id: "s_lower", name: "Bas du corps — Unilatéral (D/G)",
         exercises: [
-          { id: "e5", name: "Pistol Squats", type: "RPT", m0: 60, inc: 2.4, load: 4.8, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: true },
+          { id: "e5", name: "Pistol Squats", type: "RPT", m0: 70, inc: 2.4, load: 4.8, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: true },
           { id: "e6", name: "Sissy Squats", type: "Standard", m0: 0, inc: 2.4, load: 0, targetReps: "3×10-12", sets: 3, unilateral: false },
-          { id: "e7", name: "One-Leg Hip Thrust", type: "RPT", m0: 50, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: true },
+          { id: "e7", name: "One-Leg Hip Thrust", type: "RPT", m0: 45, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: true },
           { id: "e8", name: "Mollets debout 1 jambe", type: "Standard", m0: 0, inc: 2.4, load: 4.8, targetReps: "3×12-15", sets: 3, unilateral: true }
         ]
       }
@@ -1221,28 +1446,6 @@
     blank: []
   };
 
-  function makePillar(id, name, engine, actionsList) {
-    const actions = [];
-    for (let i = 0; i < 8; i++) {
-      const item = actionsList[i];
-      const actName = typeof item === "string" ? item : (item && item.name) || `Action ${i + 1}`;
-      const actEng = (item && item.engine) || engine || "Lally";
-      const subs = (item && Array.isArray(item.subactions) && item.subactions.length)
-        ? [item.subactions[0] || "Critère 1", item.subactions[1] || "Critère 2", item.subactions[2] || "Critère 3"]
-        : ["Critère mesurable 1", "Critère mesurable 2", "Critère mesurable 3"];
-      actions.push({
-        id: `${id}_a${i + 1}`,
-        name: actName,
-        engine: normalizeEngine(actEng),
-        units: 0,
-        lastDate: null,
-        subactions: subs,
-        dailyChecks: {}
-      });
-    }
-    return { id, name, engine: normalizeEngine(engine || "Lally"), actions };
-  }
-
   function normalizeEngine(e) {
     if (!e) return "Lally";
     const s = String(e).toLowerCase();
@@ -1251,36 +1454,96 @@
     return "Lally";
   }
 
+  function makePillar(id, name, engine, actionsList, defaultPhases = null) {
+    const actions = [];
+    for (let i = 0; i < 8; i++) {
+      const item = actionsList[i];
+      const actName = typeof item === "string" ? item : (item && item.name) || `Action ${i + 1}`;
+      const actEng = (item && item.engine) || engine || "Lally";
+      const actPhase = (item && Number(item.phase) >= 1 && Number(item.phase) <= 4)
+        ? Number(item.phase)
+        : (Array.isArray(defaultPhases) && defaultPhases[i] ? defaultPhases[i] : 1);
+      const subs = (item && Array.isArray(item.subactions) && item.subactions.length)
+        ? [item.subactions[0] || "Critère 1", item.subactions[1] || "Critère 2", item.subactions[2] || "Critère 3"]
+        : ["Critère mesurable 1", "Critère mesurable 2", "Critère mesurable 3"];
+      actions.push({
+        id: `${id}_a${i + 1}`,
+        name: actName,
+        engine: normalizeEngine(actEng),
+        phase: actPhase,
+        units: 0,
+        lastDate: null,
+        subactions: subs,
+        dailyChecks: {},
+        dailyBinary: {}
+      });
+    }
+    return { id, name, engine: normalizeEngine(engine || "Lally"), actions };
+  }
+
+  // Répartition neutre par défaut : 12 en P1, 16 en P2, 18 en P3, 18 en P4 (total = 64)
+  const DEFAULT_PHASE_MATRIX = [
+    [1, 1, 1, 2, 2, 3, 2, 3], // Pilier 1 (3 en P1)
+    [1, 1, 2, 2, 2, 3, 3, 4], // Pilier 2 (2 en P1)
+    [1, 1, 2, 2, 2, 3, 3, 4], // Pilier 3 (2 en P1)
+    [1, 1, 2, 2, 3, 3, 4, 4], // Pilier 4 (2 en P1)
+    [2, 2, 3, 3, 3, 4, 4, 4], // Pilier 5 (0 en P1)
+    [2, 3, 3, 4, 4, 4, 4, 4], // Pilier 6 (0 en P1)
+    [1, 2, 2, 3, 3, 3, 4, 4], // Pilier 7 (1 en P1)
+    [1, 1, 2, 2, 3, 3, 4, 4]  // Pilier 8 (2 en P1)
+  ];
+
   const HARADA_PRESETS = {
     balance: {
       goal: "Progresser durablement sur tous mes piliers",
+      roadmap: {
+        enabled: true,
+        activePhase: 1,
+        showPreviousPhases: false,
+        freezeLocked: true,
+        phaseNames: ["Socle biologique", "Blindage & fiabilité", "Densité & maîtrise", "Affûtage complet"]
+      },
       pillars: [
-        makePillar("p1", "Sommeil & Récup", "Lally", ["Coucher régulier", "0 écran au réveil", "Lumière matinale", "Chambre fraîche", "Pas de caféine après 14h", "Sieste courte si besoin", "Journal sommeil", "Déconnexion soir"]),
-        makePillar("p2", "Force & Condition", "Physique", ["Séance Haut", "Séance Bas", "Mobilité articulaire", "Cardio zone 2", "Échauffement strict", "Surcharge progressive", "Gainage", "Récupération active"]),
-        makePillar("p3", "Nutrition", "Lally", ["Hydratation 2.5L", "Produits bruts", "Protéines suffisantes", "Légumes quotidiens", "Zéro ultra-transformé", "Préparation repas", "Complémentation régulière", "Dîner léger"]),
-        makePillar("p4", "Mental & Focus", "Lally", ["Bloc Deep Work 60'", "Zéro scroll passif", "Pause sans écran", "Respiration calme", "Planification veille", "Clarté priorités", "Lecture quotidienne", "Revue hebdomadaire"]),
-        makePillar("p5", "Apprentissage", "ACT-R", ["Rappel actif", "Fiches synthèse", "Exercice pratique", "Révision espacée", "Veille technique", "Analyse d'erreurs", "Enseigner un concept", "Projet personnel"]),
-        makePillar("p6", "Relations", "Lally", ["Nouvelles famille", "Écoute active", "Tenir ses engagements", "Temps de qualité", "Entraide", "Clarté communication", "Gratitude", "Sortie collective"]),
-        makePillar("p7", "Organisation", "Lally", ["Espace rangé", "Budget à jour", "Boîte mail vide", "Préparation matériel", "Ponctualité", "Liste 3 priorités", "Backups données", "Revue mensuelle"]),
-        makePillar("p8", "Discipline", "Lally", ["Lever à l'heure", "Respect protocole", "Action malgré friction", "Zéro excuse", "Constance quotidienne", "Honnêteté bilan", "Sobriété", "Tenue cap long terme"])
+        makePillar("p1", "Sommeil & Récup", "Lally", ["Coucher régulier", "0 écran au réveil", "Lumière matinale", "Chambre fraîche", "Pas de caféine après 14h", "Sieste courte si besoin", "Journal sommeil", "Déconnexion soir"], DEFAULT_PHASE_MATRIX[0]),
+        makePillar("p2", "Force & Condition", "Physique", ["Séance Haut", "Séance Bas", "Mobilité articulaire", "Cardio zone 2", "Échauffement strict", "Surcharge progressive", "Gainage", "Récupération active"], DEFAULT_PHASE_MATRIX[1]),
+        makePillar("p3", "Nutrition", "Lally", ["Hydratation 2.5L", "Produits bruts", "Protéines suffisantes", "Légumes quotidiens", "Zéro ultra-transformé", "Préparation repas", "Complémentation régulière", "Dîner léger"], DEFAULT_PHASE_MATRIX[2]),
+        makePillar("p4", "Mental & Focus", "Lally", ["Bloc Deep Work 60'", "Zéro scroll passif", "Pause sans écran", "Respiration calme", "Planification veille", "Clarté priorités", "Lecture quotidienne", "Revue hebdomadaire"], DEFAULT_PHASE_MATRIX[3]),
+        makePillar("p5", "Apprentissage", "ACT-R", ["Rappel actif", "Fiches synthèse", "Exercice pratique", "Révision espacée", "Veille technique", "Analyse d'erreurs", "Enseigner un concept", "Projet personnel"], DEFAULT_PHASE_MATRIX[4]),
+        makePillar("p6", "Relations", "Lally", ["Nouvelles famille", "Écoute active", "Tenir ses engagements", "Temps de qualité", "Entraide", "Clarté communication", "Gratitude", "Sortie collective"], DEFAULT_PHASE_MATRIX[5]),
+        makePillar("p7", "Organisation", "Lally", ["Espace rangé", "Budget à jour", "Boîte mail vide", "Préparation matériel", "Ponctualité", "Liste 3 priorités", "Backups données", "Revue mensuelle"], DEFAULT_PHASE_MATRIX[6]),
+        makePillar("p8", "Discipline", "Lally", ["Lever à l'heure", "Respect protocole", "Action malgré friction", "Zéro excuse", "Constance quotidienne", "Honnêteté bilan", "Sobriété", "Tenue cap long terme"], DEFAULT_PHASE_MATRIX[7])
       ]
     },
     athlete: {
       goal: "Atteindre mon meilleur niveau athlétique",
+      roadmap: {
+        enabled: true,
+        activePhase: 1,
+        showPreviousPhases: false,
+        freezeLocked: true,
+        phaseNames: ["Socle biologique", "Blindage & fiabilité", "Densité & maîtrise", "Affûtage complet"]
+      },
       pillars: [
-        makePillar("p1", "Force Maximale", "Physique", ["Travail RPT lourd", "Micro-surcharges", "Gainage lourd", "Équilibre D/G", "Technique propre", "Repos inter-séries", "Carnet charges", "Deload planifié"]),
-        makePillar("p2", "Endurance", "Physique", ["Zone 2 hebdo", "Travail seuil", "VMA courte", "Sortie longue", "Économie course", "Suivi FC", "Respiration nasale", "Progression volume"]),
-        makePillar("p3", "Mobilité & Prévention", "Lally", ["Épaules & thoracique", "Hanches", "Chevilles", "Renfo tendons", "Automassage", "Échauffement 10'", "Posture", "Bilan douleurs"]),
-        makePillar("p4", "Récupération", "Lally", ["8h sommeil", "Routine coucher", "FC repos matin", "Hydratation", "Électrolytes", "Sieste", "Jour de repos strict", "Gestion stress"]),
-        makePillar("p5", "Nutrition Sportive", "Lally", ["Apport protéique", "Glucides péri-séance", "Lipides qualité", "Micronutriments", "Zéro alcool", "Créatine", "Repas post-effort", "Suivi poids"]),
-        makePillar("p6", "Mental & Compétition", "ACT-R", ["Visualisation", "Routine pré-effort", "Gestion douleur", "Dialogue interne", "Fixation objectifs", "RETEX séance", "Calme sous pression", "Engagement total"]),
-        makePillar("p7", "Technique", "ACT-R", ["Analyse vidéo", "Drills spécifiques", "Travail vitesse", "Explosivité", "Coordination", "Points faibles", "Feedback externe", "Répétition qualité"]),
-        makePillar("p8", "Hygiène de vie", "Lally", ["Horaires fixes", "Zéro écran soir", "Marche quotidienne", "Exposition soleil", "Organisation sac", "Prévention blessures", "Constance", "Bilan mensuel"])
+        makePillar("p1", "Force Maximale", "Physique", ["Travail RPT lourd", "Micro-surcharges", "Gainage lourd", "Équilibre D/G", "Technique propre", "Repos inter-séries", "Carnet charges", "Deload planifié"], DEFAULT_PHASE_MATRIX[0]),
+        makePillar("p2", "Endurance", "Physique", ["Zone 2 hebdo", "Travail seuil", "VMA courte", "Sortie longue", "Économie course", "Suivi FC", "Respiration nasale", "Progression volume"], DEFAULT_PHASE_MATRIX[1]),
+        makePillar("p3", "Mobilité & Prévention", "Lally", ["Épaules & thoracique", "Hanches", "Chevilles", "Renfo tendons", "Automassage", "Échauffement 10'", "Posture", "Bilan douleurs"], DEFAULT_PHASE_MATRIX[2]),
+        makePillar("p4", "Récupération", "Lally", ["8h sommeil", "Routine coucher", "FC repos matin", "Hydratation", "Électrolytes", "Sieste", "Jour de repos strict", "Gestion stress"], DEFAULT_PHASE_MATRIX[3]),
+        makePillar("p5", "Nutrition Sportive", "Lally", ["Apport protéique", "Glucides péri-séance", "Lipides qualité", "Micronutriments", "Zéro alcool", "Créatine", "Repas post-effort", "Suivi poids"], DEFAULT_PHASE_MATRIX[4]),
+        makePillar("p6", "Mental & Compétition", "ACT-R", ["Visualisation", "Routine pré-effort", "Gestion douleur", "Dialogue interne", "Fixation objectifs", "RETEX séance", "Calme sous pression", "Engagement total"], DEFAULT_PHASE_MATRIX[5]),
+        makePillar("p7", "Technique", "ACT-R", ["Analyse vidéo", "Drills spécifiques", "Travail vitesse", "Explosivité", "Coordination", "Points faibles", "Feedback externe", "Répétition qualité"], DEFAULT_PHASE_MATRIX[6]),
+        makePillar("p8", "Hygiène de vie", "Lally", ["Horaires fixes", "Zéro écran soir", "Marche quotidienne", "Exposition soleil", "Organisation sac", "Prévention blessures", "Constance", "Bilan mensuel"], DEFAULT_PHASE_MATRIX[7])
       ]
     },
     blank: {
       goal: "Mon objectif central",
-      pillars: Array.from({ length: 8 }, (_, i) => makePillar(`p${i + 1}`, `Pilier ${i + 1}`, "Lally", []))
+      roadmap: {
+        enabled: true,
+        activePhase: 1,
+        showPreviousPhases: false,
+        freezeLocked: true,
+        phaseNames: ["Socle biologique", "Blindage & fiabilité", "Densité & maîtrise", "Affûtage complet"]
+      },
+      pillars: Array.from({ length: 8 }, (_, i) => makePillar(`p${i + 1}`, `Pilier ${i + 1}`, "Lally", [], DEFAULT_PHASE_MATRIX[i]))
     }
   };
 
@@ -1292,7 +1555,7 @@
   ];
 
   /* =====================================================================
-     STATE MANAGEMENT
+     GESTION DE L'ÉTAT & PERSISTANCE (localStorage)
      ===================================================================== */
   function todayStr() {
     const d = new Date();
@@ -1302,7 +1565,7 @@
 
   function createEmptyState() {
     return {
-      version: "6.1",
+      version: "6.5",
       onboarded: false,
       profile: {
         name: "",
@@ -1326,7 +1589,20 @@
   let selectedPillarIdx = 0;
   let simOffsetDays = 0;
   let openActionIds = new Set();
+  let openPhaseActionIds = new Set();
+  let openExerciseIds = new Set();
+  let openFreeExerciseIds = new Set();
+  let drawerState = { sleep: false, rituals: false, sport: false, phase: false };
+  let allExercisesExpanded = false;
   let allSubsExpanded = false;
+  let haradaPhaseFilter = "all";
+
+  function syncDrawerUI(cardId, toggleId, isOpen) {
+    const card = document.getElementById(cardId);
+    const tog = document.getElementById(toggleId);
+    if (card) card.classList.toggle("open", !!isOpen);
+    if (tog) tog.setAttribute("aria-expanded", String(!!isOpen));
+  }
 
   function loadState() {
     try {
@@ -1344,6 +1620,7 @@
     const out = {
       ...base,
       ...parsed,
+      version: "6.5",
       profile: { ...base.profile, ...(parsed.profile || parsed.config || parsed.user || {}) },
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : (Array.isArray(parsed.workouts) ? parsed.workouts : base.sessions),
       rituals: Array.isArray(parsed.rituals) ? parsed.rituals : base.rituals,
@@ -1351,39 +1628,61 @@
       days: parsed.days && typeof parsed.days === "object" ? parsed.days : (parsed.logs || {}),
       archives: Array.isArray(parsed.archives) ? parsed.archives : []
     };
+
+    const defaultRoadmap = {
+      enabled: true,
+      activePhase: 1,
+      showPreviousPhases: false,
+      freezeLocked: true,
+      phaseNames: ["Socle biologique", "Blindage & fiabilité", "Densité & maîtrise", "Affûtage complet"]
+    };
+    out.harada.roadmap = { ...defaultRoadmap, ...(out.harada.roadmap || {}) };
+    if (!Array.isArray(out.harada.roadmap.phaseNames) || out.harada.roadmap.phaseNames.length < 4) {
+      out.harada.roadmap.phaseNames = [...defaultRoadmap.phaseNames];
+    }
+
     while (out.harada.pillars.length < 8) {
       const idx = out.harada.pillars.length + 1;
-      out.harada.pillars.push(makePillar(`p${idx}`, `Pilier ${idx}`, "Lally", []));
+      out.harada.pillars.push(makePillar(`p${idx}`, `Pilier ${idx}`, "Lally", [], DEFAULT_PHASE_MATRIX[idx - 1]));
     }
     out.harada.pillars.forEach((p, pi) => {
       p.engine = normalizeEngine(p.engine || "Lally");
       if (!Array.isArray(p.actions)) p.actions = [];
       p.actions = p.actions.map((a, ai) => {
+        const defP = (DEFAULT_PHASE_MATRIX[pi] && DEFAULT_PHASE_MATRIX[pi][ai]) ? DEFAULT_PHASE_MATRIX[pi][ai] : 1;
         if (typeof a === "string") {
-          return { id: `p${pi+1}_a${ai+1}`, name: a, engine: p.engine, units: 0, lastDate: null, subactions: ["Critère 1", "Critère 2", "Critère 3"], dailyChecks: {} };
+          return { id: `p${pi + 1}_a${ai + 1}`, name: a, engine: p.engine, phase: defP, units: 0, lastDate: null, subactions: ["Critère 1", "Critère 2", "Critère 3"], dailyChecks: {}, dailyBinary: {} };
         }
-        const subs = Array.isArray(a.subactions) ? a.subactions : ["", "", ""];
+        const subs = Array.isArray(a.subactions) ? [...a.subactions] : ["", "", ""];
         while (subs.length < 3) subs.push("");
+        const ph = Number(a.phase);
         return {
-          id: a.id || `p${pi+1}_a${ai+1}`,
-          name: a.name || `Action ${ai+1}`,
+          id: a.id || `p${pi + 1}_a${ai + 1}`,
+          name: a.name || `Action ${ai + 1}`,
           engine: normalizeEngine(a.engine || p.engine),
+          phase: (ph >= 1 && ph <= 4) ? ph : defP,
           units: Number(a.units) || 0,
           lastDate: a.lastDate || null,
           subactions: subs.slice(0, 3),
-          dailyChecks: (a.dailyChecks && typeof a.dailyChecks === "object") ? a.dailyChecks : {}
+          dailyChecks: (a.dailyChecks && typeof a.dailyChecks === "object") ? a.dailyChecks : {},
+          dailyBinary: (a.dailyBinary && typeof a.dailyBinary === "object") ? a.dailyBinary : {}
         };
       });
       while (p.actions.length < 8) {
         const ai = p.actions.length;
-        p.actions.push({ id: `p${pi+1}_a${ai+1}`, name: `Action ${ai+1}`, engine: p.engine, units: 0, lastDate: null, subactions: ["Critère 1", "Critère 2", "Critère 3"], dailyChecks: {} });
+        const defP = (DEFAULT_PHASE_MATRIX[pi] && DEFAULT_PHASE_MATRIX[pi][ai]) ? DEFAULT_PHASE_MATRIX[pi][ai] : 1;
+        p.actions.push({ id: `p${pi + 1}_a${ai + 1}`, name: `Action ${ai + 1}`, engine: p.engine, phase: defP, units: 0, lastDate: null, subactions: ["Critère 1", "Critère 2", "Critère 3"], dailyChecks: {}, dailyBinary: {} });
       }
     });
     return out;
   }
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore quota or sandbox storage restrictions
+    }
   }
 
   function toast(msg) {
@@ -1398,8 +1697,26 @@
     return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
+  function copyTextToClipboard(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast("Prompt IA copié !");
+    } catch (e) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast("Prompt IA copié !"));
+      }
+    }
+  }
+
   /* =====================================================================
-     THEME & HR MODE
+     THÈMES & MODE SANS FC
      ===================================================================== */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -1414,13 +1731,11 @@
 
   function applyHRMode() {
     const hide = !!state.profile.simpleHR;
-    document.querySelectorAll(".hr-only").forEach(el => {
-      el.style.display = hide ? "none" : "";
-    });
+    document.querySelectorAll(".hr-only").forEach(el => { el.style.display = hide ? "none" : ""; });
   }
 
   /* =====================================================================
-     MATHEMATICS : HILL CURVE (gamma = 1.5, >= 150 u = 100%) + PER-ACTION DECAY
+     MOTEUR HARADA : COURBE DE HILL (γ = 1.5, K = 45, 150u = 100%) + Δt
      ===================================================================== */
   const HILL_GAMMA = 1.5;
   const HILL_K = 45;
@@ -1434,8 +1749,15 @@
     return Math.max(0, Math.round((b - a) / 86400000));
   }
 
-  function effectiveUnits(units, lastDate, engine, refDateStr, offsetDays = 0) {
+  function isActionLocked(action) {
+    const rm = state.harada.roadmap;
+    if (!rm || !rm.freezeLocked) return false;
+    return (Number(action.phase) || 1) > (Number(rm.activePhase) || 1);
+  }
+
+  function effectiveUnits(units, lastDate, engine, refDateStr, offsetDays = 0, isLocked = false) {
     if (!units || units <= 0) return 0;
+    if (isLocked) return units;
     const eng = normalizeEngine(engine);
     const dt = (lastDate ? daysBetween(lastDate, refDateStr) : 0) + offsetDays;
     if (eng === "Physique") {
@@ -1461,7 +1783,7 @@
     let totalU = 0;
     pillar.actions.forEach(a => {
       const eng = a.engine || pillar.engine || "Lally";
-      totalU += effectiveUnits(a.units || 0, a.lastDate, eng, refDate, offsetDays);
+      totalU += effectiveUnits(a.units || 0, a.lastDate, eng, refDate, offsetDays, isActionLocked(a));
     });
     return Math.round(hillScore(totalU) * 10) / 10;
   }
@@ -1470,15 +1792,46 @@
     return state.harada.pillars.map(p => computePillarScore(p, refDate, offsetDays));
   }
 
+  function getActivePhaseActions(includePrevious = null) {
+    const rm = state.harada.roadmap;
+    const activeP = Number(rm.activePhase) || 1;
+    const cumul = includePrevious !== null ? includePrevious : !!rm.showPreviousPhases;
+    const list = [];
+    state.harada.pillars.forEach((p, pi) => {
+      p.actions.forEach((a, ai) => {
+        const ap = Number(a.phase) || 1;
+        if (cumul ? (ap <= activeP) : (ap === activeP)) {
+          list.push({ pillar: p, pillarIdx: pi, action: a, actionIdx: ai });
+        }
+      });
+    });
+    return list;
+  }
+
+  function computeActivePhaseScore(refDate = todayStr(), offsetDays = simOffsetDays) {
+    const items = getActivePhaseActions(true);
+    if (!items.length) return 0;
+    let totalU = 0;
+    items.forEach(({ pillar, action }) => {
+      const eng = action.engine || pillar.engine || "Lally";
+      totalU += effectiveUnits(action.units || 0, action.lastDate, eng, refDate, offsetDays, false);
+    });
+    const scaledU = totalU * (8 / items.length);
+    return Math.round(hillScore(scaledU) * 10) / 10;
+  }
+
   function updateSidebarGoal() {
     const scores = computeAllPillarScores();
     const avg = (scores.reduce((a, b) => a + b, 0) / 8).toFixed(1);
+    const activeP = Number(state.harada.roadmap.activePhase) || 1;
     document.getElementById("side-goal-txt").textContent = state.harada.goal || "Objectif Central";
     document.getElementById("side-goal-pct").textContent = `${avg} %`;
+    const badge = document.getElementById("side-phase-badge");
+    if (badge) badge.textContent = `Phase ${activeP}`;
   }
 
   /* =====================================================================
-     RPT ENGINE : 6-8 / 8-10 / 10-12 + STEP DROPS + 2-SESSION PROGRESSION
+     MOTEUR RPT : 6-8 / 8-10 / 10-12 + DOUBLE PROGRESSION (2 SÉANCES)
      ===================================================================== */
   const RPT_RANGES = [
     { label: "6–8", min: 6, max: 8 },
@@ -1488,28 +1841,32 @@
 
   function roundToStep(val, step) {
     if (!step || step <= 0) return Math.max(0, Math.round(val * 10) / 10);
-    return Math.max(0, Math.round(Math.round(val / step) * step * 10) / 10);
+    // Arrondi au pas inférieur : la charge dégressive ne dépasse jamais la cible (−10 % / −20 %)
+    return Math.max(0, Math.round(Math.floor(val / step + 1e-9) * step * 10) / 10);
   }
 
   function calcRptLoad(topLoad, setIdx, inc) {
     const base = Math.max(0, Number(topLoad) || 0);
     if (setIdx === 0 || base === 0) return base;
     const step = (Number(inc) > 0) ? Number(inc) : 2.4;
-    // Drop by max(10% per set, 1 increment per set), snapped cleanly to equipment step
     const pctTarget = base * (setIdx === 1 ? 0.90 : 0.80);
     const stepTarget = base - setIdx * step;
-    const raw = Math.min(pctTarget, stepTarget);
-    return roundToStep(raw, step);
+    return roundToStep(Math.min(pctTarget, stepTarget), step);
+  }
+
+  function syncExerciseLoadAcrossSessions(exId, newLoad) {
+    state.sessions.forEach(s => {
+      (s.exercises || []).forEach(e => {
+        if (e.id === exId) e.load = newLoad;
+      });
+    });
   }
 
   function getRptStreak(ex, upToDateStr) {
     if (ex.type !== "RPT") return { streak: 0, ready: false };
-    const topMax = RPT_RANGES[0].max; // 8 reps on S1 (6-8)
+    const topMax = RPT_RANGES[0].max;
     const targetLoad = Number(ex.load) || 0;
-    const dates = Object.keys(state.days)
-      .filter(dt => dt <= upToDateStr)
-      .sort()
-      .reverse();
+    const dates = Object.keys(state.days).filter(dt => dt <= upToDateStr).sort().reverse();
 
     let streak = 0;
     for (const dt of dates) {
@@ -1522,7 +1879,6 @@
       if (!(rD > 0) || (ex.unilateral && !(rG > 0))) continue;
 
       const usedLoad = Number(s0.load) || 0;
-      // Only count sessions performed at or above current working top load (tolerance 0.2 kg)
       if (usedLoad + 0.2 < targetLoad) break;
 
       const hitMax = ex.unilateral ? (rD >= topMax && rG >= topMax) : (rD >= topMax);
@@ -1537,9 +1893,7 @@
   }
 
   function ensureExerciseLog(d, ex, activeSets) {
-    if (!Array.isArray(d.workoutLog[ex.id])) {
-      d.workoutLog[ex.id] = [];
-    }
+    if (!Array.isArray(d.workoutLog[ex.id])) d.workoutLog[ex.id] = [];
     const arr = d.workoutLog[ex.id];
     for (let i = 0; i < activeSets; i++) {
       if (!arr[i] || typeof arr[i] !== "object") {
@@ -1553,7 +1907,7 @@
   }
 
   /* =====================================================================
-     IDMT (TENDON LOAD RATIO : 7D ACUTE vs 28D CHRONIC)
+     RATIO CHARGE AIGUË 7j / CHRONIQUE 28j (repère ACWR, garde-fou contre un pic de volume)
      ===================================================================== */
   function calcSessionLoad(dayData) {
     if (!dayData || !dayData.sessionId) return 0;
@@ -1597,7 +1951,13 @@
     return Math.round((score > 0 ? score : 20) * (rpe / 5));
   }
 
-  function computeIDMT(refDateStr = todayStr()) {
+  const LOAD_RATIO_ALERT = 1.30; // repère ACWR (sports collectifs), contesté : garde-fou simple, pas un seuil clinique
+
+  function computeLoadRatio(refDateStr = todayStr()) {
+    // Démarrage à froid : sans 28 j d'historique, les jours avant la 1re utilisation comptent 0
+    // et gonflent artificiellement le ratio (7 j à charge constante donneraient 4,00).
+    const firstDay = Object.keys(state.days).sort()[0];
+    if (!firstDay || daysBetween(firstDay, refDateStr) < 27) return null;
     const ref = new Date(refDateStr + "T00:00:00");
     let sum7 = 0, sum28 = 0, activeDays = 0;
     for (let i = 0; i < 28; i++) {
@@ -1618,12 +1978,13 @@
   }
 
   /* =====================================================================
-     TAB 1 : JOUR
+     ONGLET 1 : JOUR
      ===================================================================== */
   function getDayData(dateStr) {
     if (!state.days[dateStr]) {
       state.days[dateStr] = {
-        bed: "22:30", wake: "06:30", hasLatency: false, sol: 0, waso: 0, nap: 0,
+        bed: "22:30", wake: "06:30",
+        hasLatency: false, sol: 0, waso: 0, nap: 0,
         wakeEvents: [],
         hrBed: "", hrWake: "",
         sessionId: state.sessions[0] ? state.sessions[0].id : "",
@@ -1634,13 +1995,15 @@
         ritualsDone: []
       };
     }
+    if (!state.days[dateStr].freeLog || typeof state.days[dateStr].freeLog !== "object") {
+      state.days[dateStr].freeLog = { title: "", duration: 30, notes: "", exercises: [] };
+    }
     return state.days[dateStr];
   }
 
   function bedTimeToSignedMin(hhmm) {
     const [h, m] = (hhmm || "22:30").split(":").map(Number);
     let tot = h * 60 + m;
-    // Map evening hours (18:00..23:59) to [-360..-1] and after midnight (00:00..12:00) to [0..720]
     if (tot >= 1080) tot -= 1440;
     return tot;
   }
@@ -1650,59 +2013,51 @@
     const [wh, wm] = (d.wake || "06:30").split(":").map(Number);
     let tib = (wh * 60 + wm) - (bh * 60 + bm);
     if (tib <= 0) tib += 1440;
+
     const sol = d.hasLatency ? (Number(d.sol) || 0) : 0;
-    // WASO reste caché et calculé automatiquement depuis les éveils enregistrés
-    const wakeSum = Array.isArray(d.wakeEvents) ? d.wakeEvents.reduce((acc, ev) => acc + (Number(ev.min) || 0), 0) : 0;
+    const wakeSum = Array.isArray(d.wakeEvents)
+      ? d.wakeEvents.reduce((acc, ev) => acc + (Number(ev.min) || 0), 0)
+      : 0;
     const waso = wakeSum > 0 ? wakeSum : (Number(d.waso) || 0);
     const nap = Number(d.nap) || 0;
     const netMin = Math.max(0, tib - sol - waso);
     const eff = tib > 0 ? Math.min(100, Math.round((netMin / tib) * 100)) : 0;
 
-    // Dipping FC nocturne
     let dip = null;
     const hb = Number(d.hrBed), hw = Number(d.hrWake);
     if (!state.profile.simpleHR && hb > 0 && hw > 0) {
       dip = Math.round(((hb - hw) / hb) * 1000) / 10;
     }
 
-    // Estimation automatique de la qualité (strictement pour débrief, jamais affichée sur Jour)
-    // 1) Durée (cible 7h30–8h30 = 450–510 min)
+    // Qualité estimée automatiquement (/10) — masquée le jour J, visible en débrief (Courbes)
     const effectiveMin = netMin + Math.min(30, nap) * 0.5;
     let durScore = Math.min(100, (effectiveMin / 465) * 100);
     if (effectiveMin > 570) durScore = Math.max(70, 100 - (effectiveMin - 570) * 0.15);
 
-    // 2) Horaires circadiens (coucher optimal 21h45–23h15 => -135 à -45 min avant minuit)
     const bedSigned = bedTimeToSignedMin(d.bed || "22:30");
     let schedScore = 100;
-    if (bedSigned > -30) {
-      // Coucher après 23h30 pénalisé progressivement
-      schedScore = Math.max(45, 100 - (bedSigned + 30) * 0.35);
-    } else if (bedSigned < -180) {
-      schedScore = Math.max(75, 100 - (-180 - bedSigned) * 0.2);
-    }
+    if (bedSigned > -30) schedScore = Math.max(45, 100 - (bedSigned + 30) * 0.35);
+    else if (bedSigned < -180) schedScore = Math.max(75, 100 - (-180 - bedSigned) * 0.2);
 
-    // 3) Continuité / efficacité (SOL + WASO caché)
     const contScore = eff;
-
-    // 4) Score physiologique FC (dipping 10–20 % + écart FC réveil vs FC repos)
     let autoQuality100 = durScore * 0.45 + contScore * 0.30 + schedScore * 0.25;
+
     if (!state.profile.simpleHR && hw > 0) {
       let hrParts = 0, hrSum = 0;
       if (state.profile.rhr > 0) {
         const deltaRhr = hw - state.profile.rhr;
-        const rhrScore = Math.max(20, Math.min(100, 92 - deltaRhr * 4.5));
-        hrSum += rhrScore; hrParts++;
+        hrSum += Math.max(20, Math.min(100, 92 - deltaRhr * 4.5));
+        hrParts++;
       }
       if (dip !== null) {
-        // Dipping idéal 10% à 20%
         let dipScore = 95;
         if (dip < 10) dipScore = Math.max(30, 95 - (10 - dip) * 5.5);
         else if (dip > 22) dipScore = Math.max(65, 95 - (dip - 22) * 2.5);
-        hrSum += dipScore; hrParts++;
+        hrSum += dipScore;
+        hrParts++;
       }
       if (hrParts > 0) {
-        const hrComposite = hrSum / hrParts;
-        autoQuality100 = autoQuality100 * 0.58 + hrComposite * 0.42;
+        autoQuality100 = autoQuality100 * 0.58 + (hrSum / hrParts) * 0.42;
       }
     }
 
@@ -1731,10 +2086,7 @@
     const dateStr = dateInput.value;
     const d = getDayData(dateStr);
 
-    // Rétrocompatibilité avec anciens jours ayant sol > 0 sans hasLatency défini
-    if (d.hasLatency === undefined) {
-      d.hasLatency = Number(d.sol) > 15;
-    }
+    if (d.hasLatency === undefined) d.hasLatency = Number(d.sol) > 15;
 
     document.getElementById("in-bed").value = d.bed || "22:30";
     document.getElementById("in-wake").value = d.wake || "06:30";
@@ -1753,6 +2105,10 @@
     document.getElementById("btn-clear-wake").style.display = ev.length ? "inline-flex" : "none";
     document.getElementById("sleep-mode-pill").textContent = ev.length ? "Sommeil fragmenté" : "Sommeil continu";
 
+    syncDrawerUI("sleep-drawer-card", "sleep-drawer-toggle", drawerState.sleep);
+    syncDrawerUI("rituals-drawer-card", "rituals-drawer-toggle", drawerState.rituals);
+    syncDrawerUI("sport-drawer-card", "sport-drawer-toggle", drawerState.sport);
+
     updateJourKPIs(d, dateStr);
 
     const sel = document.getElementById("sel-workout");
@@ -1763,31 +2119,186 @@
 
     renderWorkoutForm(d, dateStr);
     renderRituals(d);
+    renderActivePhaseCard(dateStr);
     applyHRMode();
+  }
+
+  function updateSleepDrawerSummary(d, m = calcSleepMetrics(d)) {
+    const parts = [`${d.bed || "22:30"} → ${d.wake || "06:30"}`];
+    if (!state.profile.simpleHR && (d.hrBed || d.hrWake)) {
+      parts.push(`FC ${d.hrBed || "--"}→${d.hrWake || "--"}`);
+    }
+    if (Number(d.nap) > 0) parts.push(`Sieste ${d.nap}m`);
+    parts.push(drawerState.sleep ? "Replier" : "Dérouler");
+    document.getElementById("sleep-drawer-sub").textContent = parts.join(" · ");
+    document.getElementById("sleep-drawer-val").textContent = `${m.netH} h`;
+  }
+
+  function updateSportDrawerSummary(d) {
+    const pill = document.getElementById("sport-drawer-pill");
+    const sub = document.getElementById("sport-drawer-sub");
+    const expPill = document.getElementById("sport-drawer-express-pill");
+    const rpe = d.rpe ?? 7.5;
+    const hint = drawerState.sport ? "Replier" : "Dérouler";
+
+    if (d.sessionId === "__free__") {
+      const fl = d.freeLog || {};
+      const exCount = Array.isArray(fl.exercises) ? fl.exercises.length : 0;
+      pill.textContent = fl.title && fl.title.trim() ? `⚡ ${fl.title.trim()}` : "⚡ Séance libre";
+      sub.textContent = `${exCount} bloc${exCount > 1 ? "s" : ""} · ${fl.duration ?? 30} min · RPE ${rpe} · ${hint}`;
+      expPill.style.display = d.express ? "inline-flex" : "none";
+      return;
+    }
+
+    const session = state.sessions.find(s => s.id === d.sessionId);
+    if (!session) {
+      pill.textContent = "Repos";
+      sub.textContent = `Jour de repos · Cliquer pour choisir une séance`;
+      expPill.style.display = "none";
+      return;
+    }
+
+    let filledEx = 0;
+    (session.exercises || []).forEach(ex => {
+      const sets = (d.workoutLog && d.workoutLog[ex.id]) || [];
+      if (sets.some(s => Number(s.reps) > 0)) filledEx++;
+    });
+    const totalEx = (session.exercises || []).length;
+    pill.textContent = session.name;
+    sub.textContent = `${filledEx}/${totalEx} exos saisis · RPE ${rpe} · ${hint}`;
+    expPill.style.display = (d.express && session.exercises.some(e => e.type === "RPT")) ? "inline-flex" : "none";
   }
 
   function updateJourKPIs(d, dateStr = document.getElementById("jour-date").value) {
     const m = calcSleepMetrics(d);
     document.getElementById("kpi-sleep").textContent = `${m.netH} h`;
     document.getElementById("kpi-dip").textContent = m.dip !== null ? `${m.dip} %` : "--";
-    const doneCnt = Array.isArray(d.ritualsDone) ? d.ritualsDone.length : 0;
-    document.getElementById("kpi-rituals").textContent = `${doneCnt}/${state.rituals.length}`;
-    const idmt = computeIDMT(dateStr);
+    updateSleepDrawerSummary(d, m);
+    updateSportDrawerSummary(d);
+
+    // KPI Phase active du jour (actions validées à 1 aujourd'hui)
+    const phaseItems = getActivePhaseActions();
+    const doneToday = phaseItems.filter(({ action }) => action.dailyBinary && action.dailyBinary[dateStr] === 1).length;
+    document.getElementById("kpi-phase").textContent = `${doneToday} / ${phaseItems.length}`;
+
+    const idmt = computeLoadRatio(dateStr);
     const idmtEl = document.getElementById("kpi-idmt");
     if (idmt === null) {
       idmtEl.textContent = "--";
       idmtEl.style.color = "";
     } else {
       idmtEl.textContent = idmt.toFixed(2);
-      idmtEl.style.color = idmt > 1.08 ? "var(--warn)" : "var(--ok)";
+      idmtEl.style.color = idmt > LOAD_RATIO_ALERT ? "var(--warn)" : "var(--ok)";
     }
   }
 
-  function syncExerciseLoadAcrossSessions(exId, newLoad) {
-    state.sessions.forEach(sess => {
-      (sess.exercises || []).forEach(e => {
-        if (e.id === exId) e.load = newLoad;
+  /* =====================================================================
+     BLOC PRINCIPAL : PHASE ACTIVE (VALIDATION BINAIRE 0 / 1 FIN DE JOURNÉE)
+     ===================================================================== */
+  function setActionBinary(action, dateStr, val) {
+    if (!action.dailyBinary || typeof action.dailyBinary !== "object") action.dailyBinary = {};
+    const prev = action.dailyBinary[dateStr] === 1 ? 1 : 0;
+    if (prev === val) return;
+    action.dailyBinary[dateStr] = val;
+    if (val === 1) {
+      action.units = Math.round(((action.units || 0) + 1) * 100) / 100;
+      if (!action.lastDate || dateStr >= action.lastDate) action.lastDate = dateStr;
+    } else {
+      action.units = Math.max(0, Math.round(((action.units || 0) - 1) * 100) / 100);
+    }
+    saveState();
+    updateSidebarGoal();
+    updateJourKPIs(getDayData(dateStr), dateStr);
+    renderActivePhaseCard(dateStr);
+  }
+
+  function renderActivePhaseCard(dateStr = document.getElementById("jour-date").value || todayStr()) {
+    const rm = state.harada.roadmap;
+    const activeP = Number(rm.activePhase) || 1;
+    const phaseNames = Array.isArray(rm.phaseNames) && rm.phaseNames.length >= 4
+      ? rm.phaseNames
+      : ["Socle biologique", "Blindage & fiabilité", "Densité & maîtrise", "Affûtage complet"];
+    const pName = phaseNames[activeP - 1] || `Phase ${activeP}`;
+    const items = getActivePhaseActions();
+    const doneToday = items.filter(({ action }) => action.dailyBinary && action.dailyBinary[dateStr] === 1).length;
+    const phaseScore = computeActivePhaseScore(dateStr, 0);
+
+    syncDrawerUI("phase-active-card", "phase-drawer-toggle", drawerState.phase);
+
+    document.getElementById("jour-phase-pill").textContent = `Phase ${activeP} · ${pName}`;
+    document.getElementById("jour-phase-today-lbl").textContent = `${doneToday} / ${items.length} validées (${dateStr === todayStr() ? "aujourd'hui" : dateStr}) · ${drawerState.phase ? "Replier" : "Dérouler"}`;
+    document.getElementById("jour-phase-score-lbl").textContent = `${phaseScore.toFixed(1)} %`;
+    document.getElementById("jour-phase-bar-fill").style.width = `${Math.min(100, phaseScore)}%`;
+    document.getElementById("chk-phase-cumulative").checked = !!rm.showPreviousPhases;
+
+    const selPhase = document.getElementById("sel-jour-phase");
+    selPhase.innerHTML = [1, 2, 3, 4].map(n =>
+      `<option value="${n}">Phase ${n} · ${escapeHtml(phaseNames[n - 1] || `Phase ${n}`)}</option>`
+    ).join("");
+    selPhase.value = String(activeP);
+
+    const advBtn = document.getElementById("btn-advance-phase");
+    if (activeP < 4) {
+      advBtn.style.display = "";
+      advBtn.textContent = `Débloquer Phase ${activeP + 1} →`;
+    } else {
+      advBtn.style.display = "none";
+    }
+
+    const box = document.getElementById("jour-phase-actions");
+    box.innerHTML = "";
+    if (!items.length) {
+      box.innerHTML = `<p class="muted">Aucune action assignée à la Phase ${activeP}. Assigne des actions depuis l'onglet <strong>Harada</strong>.</p>`;
+      return;
+    }
+
+    items.forEach(({ pillar, action }) => {
+      const eng = action.engine || pillar.engine || "Lally";
+      const engShort = eng === "Physique" ? "Phys" : eng;
+      const val = (action.dailyBinary && action.dailyBinary[dateStr] === 1) ? 1 : 0;
+      const dt = action.lastDate ? daysBetween(action.lastDate, dateStr) : null;
+      const isAlert = (val === 0 && dt !== null) && (
+        (eng === "Lally" && dt >= 2) ||
+        (eng === "Physique" && dt >= 3) ||
+        (eng === "ACT-R" && dt >= 2 && dt <= 7)
+      );
+      const isOpen = openPhaseActionIds.has(action.id);
+      const subs = Array.isArray(action.subactions) ? action.subactions.filter(Boolean) : [];
+
+      const card = document.createElement("div");
+      card.className = "phase-action-card" + (val === 1 ? " val-1" : "") + (isOpen ? " open" : "");
+      card.innerHTML = `
+        <div class="phase-action-row">
+          <div class="phase-action-info">
+            <div class="phase-action-title">${escapeHtml(action.name)}</div>
+            <div class="phase-action-meta">
+              <span class="pill" style="padding:1px 7px; font-size:10px;">${escapeHtml(pillar.name)}</span>
+              <span class="pill" style="padding:1px 6px; font-size:10px;">P${action.phase}</span>
+              <span>${engShort}</span>
+              <span class="num">u: <strong>${(Math.round((action.units || 0) * 10) / 10).toFixed(1)}</strong></span>
+              ${isAlert ? `<span class="pill warn" style="padding:1px 6px; font-size:10px;">Δt ${dt}j</span>` : (dt !== null ? `<span>Δt ${dt}j</span>` : "")}
+            </div>
+          </div>
+          <div class="bin-toggle" role="group" aria-label="Validation 0 ou 1">
+            <button type="button" class="bin-btn ${val === 0 ? "active-0" : ""}" data-val="0">0</button>
+            <button type="button" class="bin-btn ${val === 1 ? "active-1" : ""}" data-val="1">1</button>
+          </div>
+        </div>
+        <div class="phase-sub-ref">
+          <strong>Critères de validation (pour mériter 1) :</strong>
+          <ul>${subs.map(s => `<li>${escapeHtml(s)}</li>`).join("") || "<li>Critères à définir dans l'onglet Harada</li>"}</ul>
+        </div>
+      `;
+
+      card.querySelector(".phase-action-info").addEventListener("click", () => {
+        if (openPhaseActionIds.has(action.id)) openPhaseActionIds.delete(action.id);
+        else openPhaseActionIds.add(action.id);
+        card.classList.toggle("open");
       });
+
+      card.querySelector('[data-val="0"]').addEventListener("click", () => setActionBinary(action, dateStr, 0));
+      card.querySelector('[data-val="1"]').addEventListener("click", () => setActionBinary(action, dateStr, 1));
+      box.appendChild(card);
     });
   }
 
@@ -1799,8 +2310,14 @@
     if (!Array.isArray(d.freeLog.exercises)) d.freeLog.exercises = [];
     const fl = d.freeLog;
     const express = !!d.express;
+    document.getElementById("express-row").style.display = "flex";
+    const toggleAllBtn = document.getElementById("btn-toggle-all-ex");
+    if (toggleAllBtn) {
+      toggleAllBtn.style.display = fl.exercises.length ? "" : "none";
+      toggleAllBtn.textContent = allExercisesExpanded ? "Tout replier" : "Tout déplier";
+    }
+    updateSportDrawerSummary(d);
 
-    // Build dynamic exercise options from current sessions + universal options
     const seen = new Set();
     const quickNames = [];
     state.sessions.forEach(s => (s.exercises || []).forEach(e => {
@@ -1811,8 +2328,6 @@
     });
 
     box.innerHTML = "";
-
-    // Free session header card
     const hdr = document.createElement("div");
     hdr.className = "free-builder";
     hdr.innerHTML = `
@@ -1827,7 +2342,6 @@
       <label class="field" style="margin-top:8px;">Notes rapides
         <input type="text" id="free-notes" placeholder="Sensations, terrain, consignes..." value="${escapeHtml(fl.notes || "")}" />
       </label>
-
       <div style="margin-top:11px; padding-top:10px; border-top:1px solid var(--border);">
         <div class="muted" style="font-weight:700;">+ Ajouter un bloc exercice (RPT, Pyramide, EMOM, Standard / Corde)</div>
         <div class="free-add-row">
@@ -1847,19 +2361,21 @@
     `;
     box.appendChild(hdr);
 
-    hdr.querySelector("#free-title").addEventListener("input", e => { fl.title = e.target.value; saveState(); });
+    hdr.querySelector("#free-title").addEventListener("input", e => { fl.title = e.target.value; saveState(); updateSportDrawerSummary(d); });
     hdr.querySelector("#free-dur").addEventListener("input", e => { fl.duration = Number(e.target.value) || 0; saveState(); updateJourKPIs(d, dateStr); });
     hdr.querySelector("#free-notes").addEventListener("input", e => { fl.notes = e.target.value; saveState(); });
 
-    hdr.querySelector("#btn-free-add").addEventListener("click", () => {
+    hdr.querySelector("#btn-free-add").addEventListener("click", async () => {
       let exName = hdr.querySelector("#free-pick-ex").value;
       if (exName === "__custom__") {
-        exName = prompt("Nom de l'exercice :");
-        if (!exName || !exName.trim()) return;
-        exName = exName.trim();
+        const res = await openDialog({
+          title: "Exercice personnalisé",
+          fields: [{ id: "name", label: "Nom de l'exercice", placeholder: "ex: Burpees, Kettlebell..." }]
+        });
+        if (!res || !res.name.trim()) return;
+        exName = res.name.trim();
       }
       const fmt = hdr.querySelector("#free-pick-fmt").value;
-      // Inherit default load & increment if exercise exists in user's sessions
       let baseLoad = 0, baseInc = 2.4, uni = false;
       state.sessions.forEach(s => (s.exercises || []).forEach(e => {
         if (e.name === exName) {
@@ -1868,8 +2384,9 @@
           uni = !!e.unilateral;
         }
       }));
-      const item = {
-        id: "fe_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      const newId = "fe_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      fl.exercises.push({
+        id: newId,
         name: exName,
         format: fmt,
         load: baseLoad,
@@ -1883,40 +2400,53 @@
         sets: fmt === "RPT"
           ? [0, 1, 2].map(i => ({ load: calcRptLoad(baseLoad, i, baseInc), reps: "", repsG: "" }))
           : [{ load: baseLoad, reps: "", repsG: "" }]
-      };
-      fl.exercises.push(item);
+      });
+      openFreeExerciseIds.add(newId);
       saveState();
       renderFreeWorkout(d, dateStr);
       updateJourKPIs(d, dateStr);
     });
 
-    // Render added free exercises
     fl.exercises.forEach((item, idx) => {
       const step = (Number(item.inc) > 0) ? Number(item.inc) : 2.4;
       const isCorde = item.name.toLowerCase().includes("corde");
+      const isOpen = allExercisesExpanded || openFreeExerciseIds.has(item.id);
       const wrap = document.createElement("div");
-      wrap.className = "ex-item";
-
+      wrap.className = "ex-item" + (isOpen ? " open" : "");
       wrap.innerHTML = `
-        <div class="ex-head">
-          <div>
+        <div class="ex-drawer-head">
+          <div class="ex-title-group" style="flex:1; min-width:0;">
             <strong>${escapeHtml(item.name)}</strong>
-            <span class="pill" style="margin-left:6px;">${escapeHtml(item.format)}</span>
+            <span class="pill">${escapeHtml(item.format)}</span>
+            <span class="muted num" data-fe-load>${Number(item.load || 0).toFixed(1)} kg</span>
           </div>
-          <button type="button" class="btn btn-xs btn-danger" data-del-fe>✕</button>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-xs btn-danger" data-del-fe title="Retirer">✕</button>
+            <span class="ex-chevron" aria-hidden="true">▾</span>
+          </div>
         </div>
-        <div class="fe-body"></div>
+        <div class="ex-drawer-body fe-body"></div>
       `;
-
-      wrap.querySelector("[data-del-fe]").addEventListener("click", () => {
+      wrap.querySelector(".ex-drawer-head").addEventListener("click", (e) => {
+        if (e.target.closest("[data-del-fe]")) return;
+        if (openFreeExerciseIds.has(item.id)) openFreeExerciseIds.delete(item.id);
+        else openFreeExerciseIds.add(item.id);
+        wrap.classList.toggle("open");
+      });
+      wrap.querySelector("[data-del-fe]").addEventListener("click", (e) => {
+        e.stopPropagation();
         fl.exercises.splice(idx, 1);
+        openFreeExerciseIds.delete(item.id);
         saveState();
         renderFreeWorkout(d, dateStr);
         updateJourKPIs(d, dateStr);
       });
 
       const body = wrap.querySelector(".fe-body");
-
+      const syncFeLoad = () => {
+        const badge = wrap.querySelector("[data-fe-load]");
+        if (badge) badge.textContent = `${Number(item.load || 0).toFixed(1)} kg`;
+      };
       if (item.format === "RPT") {
         const activeSets = express ? 2 : 3;
         while (item.sets.length < activeSets) {
@@ -1956,21 +2486,20 @@
             <input type="number" class="num" placeholder="Reps" value="${s.reps ?? ""}" data-k="reps" />
           `;
           const lInp = row.querySelector('input[data-k="load"]');
-          row.querySelectorAll("[data-ss]").forEach(b => {
-            b.addEventListener("click", () => {
-              const nxt = Math.max(0, Math.round(((Number(lInp.value) || 0) + Number(b.dataset.ss) * step) * 10) / 10);
-              lInp.value = nxt; s.load = nxt;
-              if (i === 0) item.load = nxt;
-              saveState(); updateJourKPIs(d, dateStr);
-            });
-          });
-          row.querySelectorAll("input").forEach(inp => {
-            inp.addEventListener("input", () => {
-              s[inp.dataset.k] = inp.value;
-              if (inp.dataset.k === "load" && i === 0 && inp.value !== "") item.load = Number(inp.value) || 0;
-              saveState(); updateJourKPIs(d, dateStr);
-            });
-          });
+          row.querySelectorAll("[data-ss]").forEach(b => b.addEventListener("click", () => {
+            const nxt = Math.max(0, Math.round(((Number(lInp.value) || 0) + Number(b.dataset.ss) * step) * 10) / 10);
+            lInp.value = nxt; s.load = nxt;
+            if (i === 0) { item.load = nxt; syncFeLoad(); }
+            saveState(); updateJourKPIs(d, dateStr);
+          }));
+          row.querySelectorAll("input").forEach(inp => inp.addEventListener("input", () => {
+            s[inp.dataset.k] = inp.value;
+            if (inp.dataset.k === "load" && i === 0 && inp.value !== "") {
+              item.load = Number(inp.value) || 0;
+              syncFeLoad();
+            }
+            saveState(); updateJourKPIs(d, dateStr);
+          }));
           body.appendChild(row);
         }
       } else if (item.format === "Pyramide") {
@@ -2001,17 +2530,13 @@
             </div>
           </div>
         `;
-        const upd = () => {
-          body.querySelector("[data-ptot]").textContent = `Total : ${calcPyr()} reps`;
-          saveState(); updateJourKPIs(d, dateStr);
-        };
+        const upd = () => { body.querySelector("[data-ptot]").textContent = `Total : ${calcPyr()} reps`; syncFeLoad(); saveState(); updateJourKPIs(d, dateStr); };
         body.querySelector("[data-pk]").addEventListener("input", e => { item.peak = Number(e.target.value) || 1; upd(); });
         body.querySelector("[data-pl]").addEventListener("input", e => { item.load = Number(e.target.value) || 0; upd(); });
         body.querySelector("[data-prt]").addEventListener("change", e => { item.roundTrip = e.target.value === "1"; upd(); });
         body.querySelectorAll("[data-pstep]").forEach(b => b.addEventListener("click", () => {
           item.load = Math.max(0, Math.round(((Number(item.load) || 0) + Number(b.dataset.pstep) * step) * 10) / 10);
-          body.querySelector("[data-pl]").value = item.load;
-          upd();
+          body.querySelector("[data-pl]").value = item.load; upd();
         }));
       } else if (item.format === "EMOM") {
         const calcEmom = () => (Number(item.minutes) || 0) * (Number(item.repsPerMin) || 0);
@@ -2035,20 +2560,15 @@
             </div>
           </div>
         `;
-        const upd = () => {
-          body.querySelector("[data-etot]").textContent = `Total : ${calcEmom()} reps`;
-          saveState(); updateJourKPIs(d, dateStr);
-        };
+        const upd = () => { body.querySelector("[data-etot]").textContent = `Total : ${calcEmom()} reps`; syncFeLoad(); saveState(); updateJourKPIs(d, dateStr); };
         body.querySelector("[data-em]").addEventListener("input", e => { item.minutes = Number(e.target.value) || 0; upd(); });
         body.querySelector("[data-er]").addEventListener("input", e => { item.repsPerMin = Number(e.target.value) || 0; upd(); });
         body.querySelector("[data-el]").addEventListener("input", e => { item.load = Number(e.target.value) || 0; upd(); });
         body.querySelectorAll("[data-estep]").forEach(b => b.addEventListener("click", () => {
           item.load = Math.max(0, Math.round(((Number(item.load) || 0) + Number(b.dataset.estep) * step) * 10) / 10);
-          body.querySelector("[data-el]").value = item.load;
-          upd();
+          body.querySelector("[data-el]").value = item.load; upd();
         }));
       } else {
-        // Standard / Corde
         if (isCorde) {
           const stWrap = document.createElement("label");
           stWrap.className = "field";
@@ -2092,13 +2612,26 @@
         });
         body.appendChild(addBtn);
       }
-
       box.appendChild(wrap);
     });
   }
 
+  function updateExerciseHeaderSummary(wrap, ex, d, activeSets) {
+    const sets = d.workoutLog[ex.id] || [];
+    let logged = 0;
+    for (let i = 0; i < activeSets; i++) {
+      if (sets[i] && Number(sets[i].reps) > 0) logged++;
+    }
+    const loadBadge = wrap.querySelector("[data-ex-head-load]");
+    if (loadBadge) loadBadge.textContent = `${Number(ex.load || 0).toFixed(1)} kg`;
+    const progBadge = wrap.querySelector("[data-ex-head-prog]");
+    if (progBadge) {
+      progBadge.textContent = `${logged}/${activeSets}`;
+      progBadge.className = "pill" + (logged >= activeSets ? " ok" : "");
+    }
+  }
+
   function refreshExerciseFeedback(wrap, ex, d, dateStr) {
-    // Update asymmetry banner and RPT progression banner WITHOUT recreating inputs (preserves cursor & values!)
     const fbBox = wrap.querySelector(".ex-feedback");
     if (!fbBox) return;
     fbBox.innerHTML = "";
@@ -2137,12 +2670,9 @@
         `;
         ban.querySelector("button").addEventListener("click", () => {
           syncExerciseLoadAcrossSessions(ex.id, nextLoad);
-          // Update S1/S2/S3 loads on this day only if reps are empty, else save for next time
           const curSets = d.workoutLog[ex.id] || [];
           const hasReps = curSets.some(x => Number(x.reps) > 0);
-          if (!hasReps) {
-            curSets.forEach((x, idx) => { x.load = calcRptLoad(ex.load, idx, step); });
-          }
+          if (!hasReps) curSets.forEach((x, idx) => { x.load = calcRptLoad(nextLoad, idx, step); });
           saveState();
           renderWorkoutForm(d, dateStr);
           toast(`${ex.name} passé à ${nextLoad} kg (+${step} kg) !`);
@@ -2163,10 +2693,21 @@
       renderFreeWorkout(d, dateStr);
       return;
     }
+    const toggleAllBtn = document.getElementById("btn-toggle-all-ex");
     const session = state.sessions.find(s => s.id === d.sessionId);
+    updateSportDrawerSummary(d);
     if (!session || !session.exercises.length) {
-      box.innerHTML = `<p class="muted">Jour de repos ou séance vide. Ajoute ou modifie tes séances dans <strong>Prog</strong>.</p>`;
+      document.getElementById("express-row").style.display = "none";
+      if (toggleAllBtn) toggleAllBtn.style.display = "none";
+      box.innerHTML = `<p class="muted">Jour de repos ou séance vide. Choisis une séance, <strong>⚡ Séance libre</strong>, ou édite ton programme dans <strong>Prog</strong>.</p>`;
       return;
+    }
+
+    const hasRpt = session.exercises.some(e => e.type === "RPT");
+    document.getElementById("express-row").style.display = hasRpt ? "flex" : "none";
+    if (toggleAllBtn) {
+      toggleAllBtn.style.display = "";
+      toggleAllBtn.textContent = allExercisesExpanded ? "Tout replier" : "Tout déplier";
     }
 
     const express = !!d.express;
@@ -2176,45 +2717,62 @@
       const baseSets = Number(ex.sets) || 3;
       const activeSets = (express && ex.type === "RPT" && baseSets >= 3) ? 2 : baseSets;
       const step = (Number(ex.inc) > 0) ? Number(ex.inc) : 2.4;
-
-      // CRITICAL FIX: always pre-initialize workoutLog with computed RPT loads BEFORE rendering
       const log = ensureExerciseLog(d, ex, activeSets);
+      const isOpen = allExercisesExpanded || openExerciseIds.has(ex.id);
 
       const wrap = document.createElement("div");
-      wrap.className = "ex-item";
+      wrap.className = "ex-item" + (isOpen ? " open" : "");
       wrap.innerHTML = `
-        <div class="ex-head">
-          <div>
+        <div class="ex-drawer-head">
+          <div class="ex-title-group" style="flex:1; min-width:0;">
             <strong>${escapeHtml(ex.name)}</strong>
-            <div style="margin-top:4px; display:flex; gap:5px; flex-wrap:wrap;">
-              <span class="pill">${ex.type}</span>
-              ${ex.unilateral ? `<span class="pill">Unilatéral D/G</span>` : ""}
-              ${express && ex.type === "RPT" ? `<span class="pill warn">Express · 2 séries · 100% S1</span>` : ""}
-            </div>
+            <span class="pill">${ex.type}</span>
+            ${ex.unilateral ? `<span class="pill">D/G</span>` : ""}
+            ${express && ex.type === "RPT" ? `<span class="pill warn">Express</span>` : ""}
           </div>
-          <div class="ex-stepper" title="Ajuster la charge de travail S1 par paliers de ${step} kg">
-            <button type="button" class="btn btn-xs" data-topstep="-1">-${step}</button>
-            <span class="num" data-toplbl>${Number(ex.load || 0).toFixed(1)} kg</span>
-            <button type="button" class="btn btn-xs btn-soft" data-topstep="1">+${step}</button>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="muted num" data-ex-head-load>${Number(ex.load || 0).toFixed(1)} kg</span>
+            <span class="pill" data-ex-head-prog>0/${activeSets}</span>
+            <span class="ex-chevron" aria-hidden="true">▾</span>
           </div>
         </div>
-        <div class="set-hdr ${ex.unilateral ? "uni" : ""}">
-          <span>Série</span>
-          <span>Charge (kg · ±${step})</span>
-          <span>${ex.unilateral ? "Reps D" : "Reps"}</span>
-          ${ex.unilateral ? "<span>Reps G</span>" : ""}
+        <div class="ex-drawer-body">
+          <div class="ex-head">
+            <span class="muted">${ex.type === "RPT" ? "RPT 6–8 · 8–10 · 10–12" : `Cible : ${escapeHtml(ex.targetReps || "-")}`}</span>
+            <div class="ex-stepper" title="Ajuster la charge S1 par paliers de ${step} kg">
+              <button type="button" class="btn btn-xs" data-topstep="-1">-${step}</button>
+              <span class="num" data-toplbl>${Number(ex.load || 0).toFixed(1)} kg</span>
+              <button type="button" class="btn btn-xs btn-soft" data-topstep="1">+${step}</button>
+            </div>
+          </div>
+          <div class="set-hdr ${ex.unilateral ? "uni" : ""}">
+            <span>Série</span>
+            <span>Charge (kg · ±${step})</span>
+            <span>${ex.unilateral ? "Reps D" : "Reps"}</span>
+            ${ex.unilateral ? "<span>Reps G</span>" : ""}
+          </div>
+          <div class="ex-sets-wrap"></div>
+          <div class="ex-feedback"></div>
         </div>
       `;
 
-      // Top-set +2.4 / -2.4 kg stepper
+      wrap.querySelector(".ex-drawer-head").addEventListener("click", () => {
+        if (openExerciseIds.has(ex.id)) openExerciseIds.delete(ex.id);
+        else openExerciseIds.add(ex.id);
+        wrap.classList.toggle("open");
+      });
+
+      const setsWrap = wrap.querySelector(".ex-sets-wrap");
+
       wrap.querySelectorAll("[data-topstep]").forEach(btn => {
         btn.addEventListener("click", () => {
           const dir = Number(btn.dataset.topstep);
           const nl = Math.max(0, Math.round(((Number(ex.load) || 0) + dir * step) * 10) / 10);
           syncExerciseLoadAcrossSessions(ex.id, nl);
           for (let i = 0; i < activeSets; i++) {
-            log[i].load = ex.type === "RPT" ? calcRptLoad(ex.load, i, step) : ex.load;
+            log[i].load = ex.type === "RPT" ? calcRptLoad(nl, i, step) : nl;
           }
+          openExerciseIds.add(ex.id);
           saveState();
           renderWorkoutForm(d, dateStr);
         });
@@ -2253,6 +2811,7 @@
               if (lbl) lbl.textContent = `${nxt.toFixed(1)} kg`;
             }
             saveState();
+            updateExerciseHeaderSummary(wrap, ex, d, activeSets);
             refreshExerciseFeedback(wrap, ex, d, dateStr);
           });
         });
@@ -2270,19 +2829,17 @@
               }
             }
             saveState();
+            updateExerciseHeaderSummary(wrap, ex, d, activeSets);
             refreshExerciseFeedback(wrap, ex, d, dateStr);
             updateJourKPIs(d, dateStr);
           });
         });
 
-        wrap.appendChild(row);
+        setsWrap.appendChild(row);
       }
 
-      const fb = document.createElement("div");
-      fb.className = "ex-feedback";
-      wrap.appendChild(fb);
+      updateExerciseHeaderSummary(wrap, ex, d, activeSets);
       refreshExerciseFeedback(wrap, ex, d, dateStr);
-
       box.appendChild(wrap);
     });
   }
@@ -2290,8 +2847,16 @@
   function renderRituals(d) {
     const box = document.getElementById("rituals-list");
     const done = new Set(d.ritualsDone || []);
-    document.getElementById("ritual-count").textContent = `${done.size}/${state.rituals.length}`;
-    if (!state.rituals.length) {
+    const total = state.rituals.length;
+    const pct = total ? Math.round((done.size / total) * 100) : 0;
+    document.getElementById("ritual-count").textContent = `${done.size}/${total}`;
+    document.getElementById("rituals-drawer-sub").textContent =
+      (total && done.size === total)
+        ? `Tous validés ✓ · ${drawerState.rituals ? "Replier" : "Dérouler"}`
+        : `${done.size}/${total} cochés · ${drawerState.rituals ? "Replier" : "Dérouler"}`;
+    document.getElementById("rituals-bar-fill").style.width = `${pct}%`;
+
+    if (!total) {
       box.innerHTML = `<p class="muted">Aucun rituel configuré (modifiable dans Prog).</p>`;
       return;
     }
@@ -2313,13 +2878,23 @@
   }
 
   /* =====================================================================
-     TAB 2 : HARADA (MANDALA + 192 MEASURABLE SUB-ACTIONS + RADAR)
+     ONGLET 2 : HARADA (MANDALA 3x3 + 192 CRITÈRES + RADAR ARCHIVES)
      ===================================================================== */
   function renderHarada() {
     const grid = document.getElementById("harada-grid");
     const scores = computeAllPillarScores();
     const globalScore = (scores.reduce((a, b) => a + b, 0) / 8).toFixed(1);
+    const activeP = Number(state.harada.roadmap.activePhase) || 1;
+    const phaseScore = computeActivePhaseScore();
     updateSidebarGoal();
+
+    document.getElementById("harada-phase-score").textContent = `${phaseScore.toFixed(1)} %`;
+    document.getElementById("harada-phase-lbl").textContent = `Score Phase ${activeP}`;
+    document.getElementById("harada-global-score").textContent = `${globalScore} %`;
+    document.getElementById("chk-freeze-locked").checked = !!state.harada.roadmap.freezeLocked;
+    document.querySelectorAll("#harada-phase-filter .phase-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.pf === String(haradaPhaseFilter));
+    });
 
     const order = [0, 1, 2, 3, -1, 4, 5, 6, 7];
     grid.innerHTML = "";
@@ -2332,10 +2907,13 @@
           <div class="p-name" style="margin:4px 0;">${escapeHtml(state.harada.goal || "Objectif")}</div>
           <div class="p-score">${globalScore} %</div>
         `;
-        cell.addEventListener("click", () => {
-          const g = prompt("Modifier l'objectif central :", state.harada.goal);
-          if (g !== null && g.trim()) {
-            state.harada.goal = g.trim();
+        cell.addEventListener("click", async () => {
+          const res = await openDialog({
+            title: "Modifier l'objectif central",
+            fields: [{ id: "goal", label: "Objectif central", value: state.harada.goal }]
+          });
+          if (res && res.goal.trim()) {
+            state.harada.goal = res.goal.trim();
             saveState();
             renderHarada();
           }
@@ -2343,20 +2921,19 @@
       } else {
         const p = state.harada.pillars[idx];
         const sc = scores[idx];
+        const activeCount = p.actions.filter(a => (Number(a.phase) || 1) <= activeP).length;
         cell.className = "pillar-cell" + (idx === selectedPillarIdx ? " selected" : "");
         cell.innerHTML = `
           <div>
             <div class="p-name">${idx + 1}. ${escapeHtml(p.name)}</div>
+            <div class="muted" style="font-size:10px; margin-top:2px;">${activeCount}/8 actives (P1–P${activeP})</div>
           </div>
           <div>
             <div class="p-score">${sc.toFixed(1)}%</div>
             <div class="p-bar"><span style="width:${Math.min(100, sc)}%"></span></div>
           </div>
         `;
-        cell.addEventListener("click", () => {
-          selectedPillarIdx = idx;
-          renderHarada();
-        });
+        cell.addEventListener("click", () => { selectedPillarIdx = idx; renderHarada(); });
       }
       grid.appendChild(cell);
     });
@@ -2372,16 +2949,18 @@
     const today = todayStr();
     const sc = computePillarScore(p);
     document.getElementById("det-pillar-title").textContent = `${selectedPillarIdx + 1}. ${p.name} — ${sc.toFixed(1)} %`;
-    document.getElementById("det-pillar-sub").textContent = `8 actions × 3 critères mesurables (cocher 1 critère = +0,33 u · 3/3 = +1,0 u)`;
+    document.getElementById("det-pillar-sub").textContent = `Clique sur P1–P4 ou Lally/Phys/ACT-R pour ajuster la phase ou le moteur.`;
     document.getElementById("btn-toggle-all-subs").textContent = allSubsExpanded ? "Replier critères" : "Déplier critères";
 
     const list = document.getElementById("pillar-actions-list");
     list.innerHTML = "";
 
     p.actions.forEach((a, ai) => {
+      if (haradaPhaseFilter !== "all" && Number(a.phase || 1) !== Number(haradaPhaseFilter)) return;
       const eng = a.engine || p.engine || "Lally";
       const engShort = eng === "Physique" ? "Phys" : eng;
-      const uEff = effectiveUnits(a.units || 0, a.lastDate, eng, today, simOffsetDays);
+      const locked = isActionLocked(a);
+      const uEff = effectiveUnits(a.units || 0, a.lastDate, eng, today, simOffsetDays, locked);
       const dt = a.lastDate ? daysBetween(a.lastDate, today) + simOffsetDays : null;
       if (!a.dailyChecks) a.dailyChecks = {};
       const checks = Array.isArray(a.dailyChecks[today]) ? a.dailyChecks[today] : [false, false, false];
@@ -2389,43 +2968,47 @@
       const isOpen = allSubsExpanded || openActionIds.has(a.id);
 
       const card = document.createElement("div");
-      card.className = "action-card" + (isOpen ? " open" : "");
+      card.className = "action-card" + (isOpen ? " open" : "") + (locked ? " locked" : "");
       card.innerHTML = `
         <div class="action-top">
           <div style="flex:1; min-width:0;">
-            <div style="font-weight:700; font-size:13.5px;">
-              ${ai + 1}. ${escapeHtml(a.name)}
-            </div>
+            <div style="font-weight:700; font-size:13.5px;">${ai + 1}. ${escapeHtml(a.name)}</div>
             <div class="action-meta">
-              <span class="pill" style="padding:1px 7px; font-size:10px;" data-eng-btn title="Cliquer pour changer le moteur">${engShort}</span>
+              <span class="pill ${locked ? "warn" : ""}" style="padding:1px 7px; font-size:10px;" data-phase-btn title="Cliquer pour changer de phase">${locked ? "🔒 " : ""}P${a.phase || 1}</span>
+              <span class="pill" style="padding:1px 7px; font-size:10px;" data-eng-btn title="Changer le moteur">${engShort}</span>
               <span class="num">u: <strong>${(Math.round((a.units || 0) * 10) / 10).toFixed(1)}</strong> · eff: <strong>${uEff.toFixed(1)}</strong></span>
-              <span>${dt !== null ? `Δt=${dt}j` : "0j"}</span>
-              <span class="pill ${checkedCount === 3 ? "ok" : ""}" style="padding:1px 7px; font-size:10px;">${checkedCount}/3 aujourd'hui</span>
+              <span>${locked ? "Δt gelé" : (dt !== null ? `Δt=${dt}j` : "0j")}</span>
+              <span class="pill ${checkedCount === 3 ? "ok" : ""}" style="padding:1px 7px; font-size:10px;">${checkedCount}/3</span>
             </div>
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0;" data-stop>
-            <button class="btn btn-xs" data-act="edit" title="Renommer">✏️</button>
-            <button class="btn btn-xs" data-act="minus">-1</button>
-            <button class="btn btn-xs btn-primary" data-act="plus">+1</button>
+            <button type="button" class="btn btn-xs" data-act="edit" title="Renommer">✏️</button>
+            <button type="button" class="btn btn-xs" data-act="minus">-1</button>
+            <button type="button" class="btn btn-xs btn-primary" data-act="plus">+1</button>
           </div>
         </div>
         <div class="sub-list"></div>
       `;
 
-      // Expand/collapse subactions
       card.querySelector(".action-top").addEventListener("click", (e) => {
-        if (e.target.closest("[data-stop]") || e.target.closest("[data-eng-btn]")) return;
+        if (e.target.closest("[data-stop]") || e.target.closest("[data-eng-btn]") || e.target.closest("[data-phase-btn]")) return;
         if (openActionIds.has(a.id)) openActionIds.delete(a.id);
         else openActionIds.add(a.id);
         card.classList.toggle("open");
       });
 
-      // Cycle engine per action
+      card.querySelector("[data-phase-btn]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        a.phase = ((Number(a.phase) || 1) % 4) + 1;
+        saveState();
+        renderHarada();
+        renderActivePhaseCard();
+      });
+
       card.querySelector("[data-eng-btn]").addEventListener("click", (e) => {
         e.stopPropagation();
         const cycle = ["Lally", "Physique", "ACT-R"];
-        const nxt = cycle[(cycle.indexOf(eng) + 1) % cycle.length];
-        a.engine = nxt;
+        a.engine = cycle[(cycle.indexOf(eng) + 1) % cycle.length];
         saveState();
         renderHarada();
       });
@@ -2441,16 +3024,14 @@
         saveState();
         renderHarada();
       });
-      card.querySelector('[data-act="edit"]').addEventListener("click", () => {
-        const n = prompt("Nom de l'action :", a.name);
-        if (n !== null && n.trim()) {
-          a.name = n.trim();
-          saveState();
-          renderHarada();
-        }
+      card.querySelector('[data-act="edit"]').addEventListener("click", async () => {
+        const res = await openDialog({
+          title: "Renommer l'action",
+          fields: [{ id: "name", label: "Nom de l'action", value: a.name }]
+        });
+        if (res && res.name.trim()) { a.name = res.name.trim(); saveState(); renderHarada(); }
       });
 
-      // Render 3 measurable sub-actions
       const subBox = card.querySelector(".sub-list");
       const subs = Array.isArray(a.subactions) ? a.subactions : ["Critère 1", "Critère 2", "Critère 3"];
       for (let si = 0; si < 3; si++) {
@@ -2463,14 +3044,13 @@
           <span style="flex:1;">${escapeHtml(txt)}</span>
           <button type="button" class="btn btn-xs" style="opacity:0.65; padding:2px 6px;" title="Modifier ce critère">✎</button>
         `;
-        sRow.querySelector("button").addEventListener("click", (e) => {
+        sRow.querySelector("button").addEventListener("click", async (e) => {
           e.stopPropagation();
-          const edited = prompt(`Modifier le critère ${si + 1} :`, txt);
-          if (edited !== null && edited.trim()) {
-            a.subactions[si] = edited.trim();
-            saveState();
-            renderHarada();
-          }
+          const res = await openDialog({
+            title: `Modifier le critère ${si + 1}`,
+            fields: [{ id: "txt", label: "Critère mesurable", value: txt }]
+          });
+          if (res && res.txt.trim()) { a.subactions[si] = res.txt.trim(); saveState(); renderHarada(); }
         });
         sRow.addEventListener("click", () => {
           const prevArr = Array.isArray(a.dailyChecks[today]) ? [...a.dailyChecks[today]] : [false, false, false];
@@ -2478,8 +3058,7 @@
           prevArr[si] = !prevArr[si];
           const newCnt = prevArr.filter(Boolean).length;
           a.dailyChecks[today] = prevArr;
-          const delta = (newCnt - prevCnt) / 3;
-          a.units = Math.max(0, Math.round(((a.units || 0) + delta) * 100) / 100);
+          a.units = Math.max(0, Math.round(((a.units || 0) + (newCnt - prevCnt) / 3) * 100) / 100);
           if (newCnt > 0) a.lastDate = today;
           openActionIds.add(a.id);
           saveState();
@@ -2490,6 +3069,10 @@
 
       list.appendChild(card);
     });
+
+    if (!list.children.length) {
+      list.innerHTML = `<p class="muted">Aucune action de ce pilier dans la Phase ${haradaPhaseFilter}. Clique sur <strong>Tout 64</strong> pour tout voir.</p>`;
+    }
   }
 
   function renderArchiveControls() {
@@ -2501,9 +3084,6 @@
     else if (state.archives.length) sel.value = String(state.archives.length - 1);
   }
 
-  /* =====================================================================
-     HIDPI CANVAS CHARTS (RAZOR-SHARP ON DESKTOP & MOBILE)
-     ===================================================================== */
   function prepCanvas(canvas, cssH) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
@@ -2623,7 +3203,7 @@
 
     let maxV = yMaxFixed || 10;
     if (!yMaxFixed) {
-      seriesList.forEach(s => s.data.forEach(v => { if (v > maxV) maxV = v; }));
+      seriesList.forEach(s => s.data.forEach(v => { if (v !== null && v > maxV) maxV = v; }));
       maxV = Math.ceil(maxV * 1.15);
     }
 
@@ -2649,13 +3229,16 @@
       ctx.fillStyle = s.color;
       ctx.lineWidth = 2.4;
       ctx.beginPath();
+      let started = false;
       s.data.forEach((v, i) => {
+        if (v === null || v === undefined) { started = false; return; }
         const x = padL + (gw * i) / Math.max(1, labels.length - 1);
         const y = padT + gh - (Math.min(maxV, Math.max(0, v)) / maxV) * gh;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
       });
       ctx.stroke();
       s.data.forEach((v, i) => {
+        if (v === null || v === undefined) return;
         const x = padL + (gw * i) / Math.max(1, labels.length - 1);
         const y = padT + gh - (Math.min(maxV, Math.max(0, v)) / maxV) * gh;
         ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
@@ -2671,8 +3254,8 @@
     const days = getLastNDays(14);
     const todayKey = todayStr();
     const sleepH = days.map(d => state.days[d] ? Number(calcSleepMetrics(state.days[d]).netH) : 0);
-    // Qualité estimée réservée au débrief (jours passés uniquement, masquée pour le jour J)
-    const debriefQual = days.map(d => (d < todayKey && state.days[d]) ? calcSleepMetrics(state.days[d]).autoQuality : 0);
+    // Qualité estimée réservée aux jours passés uniquement (null sur le jour J)
+    const debriefQual = days.map(d => (d < todayKey && state.days[d]) ? calcSleepMetrics(state.days[d]).autoQuality : null);
     drawLineChart("canvas-sleep", days, [
       { name: "Sommeil (h)", color: c1, data: sleepH },
       { name: "Qualité débrief (/10)", color: c2, data: debriefQual }
@@ -2680,30 +3263,26 @@
 
     const loads = days.map(d => calcSessionLoad(state.days[d]));
     let fit = 0;
-    const fitness = loads.map(l => {
-      fit = fit * Math.exp(-1 / 21.5) + l * 0.25;
-      return Math.round(fit);
-    });
+    const fitness = loads.map(l => { fit = fit * Math.exp(-1 / 21.5) + l * 0.25; return Math.round(fit); });
     drawLineChart("canvas-load", days, [
       { name: "Charge jour", color: c1, data: loads },
       { name: "Forme (EWMA)", color: c2, data: fitness }
     ]);
 
-    const idmt = computeIDMT();
+    const idmt = computeLoadRatio();
     const idmtBadge = document.getElementById("badge-idmt-chart");
     if (idmt === null) {
-      idmtBadge.textContent = "IDMT --";
+      idmtBadge.textContent = "Ratio 7j/28j --";
       idmtBadge.className = "pill";
     } else {
-      idmtBadge.textContent = idmt > 1.08 ? `⚠️ IDMT ${idmt.toFixed(2)} (> 1,08)` : `✓ IDMT ${idmt.toFixed(2)} (≤ 1,08)`;
-      idmtBadge.className = "pill " + (idmt > 1.08 ? "warn" : "ok");
+      idmtBadge.textContent = idmt > LOAD_RATIO_ALERT ? `⚠️ Ratio 7j/28j ${idmt.toFixed(2)} (> 1,30)` : `✓ Ratio 7j/28j ${idmt.toFixed(2)} (≤ 1,30)`;
+      idmtBadge.className = "pill " + (idmt > LOAD_RATIO_ALERT ? "warn" : "ok");
     }
 
-    // Asymmetries
     const asymBox = document.getElementById("asym-history");
     const alerts = [];
     Object.entries(state.days).sort().reverse().slice(0, 14).forEach(([dt, d]) => {
-      Object.entries(d.workoutLog || {}).forEach(([exId, sets]) => {
+      Object.entries(d.workoutLog || {}).forEach(([, sets]) => {
         (sets || []).forEach((s, si) => {
           const rd = Number(s.reps), rg = Number(s.repsG);
           if (rd > 0 && rg > 0) {
@@ -2718,22 +3297,18 @@
       ? alerts.map(a => `<div class="asym-alert">${escapeHtml(a)}</div>`).join("")
       : "Aucune asymétrie D/G notable sur les 14 derniers jours.";
 
-    // RPT Double Progression Summary
     const rptBox = document.getElementById("rpt-status-summary");
+    const seenEx = new Set();
     const rptItems = [];
-    const seenRpt = new Set();
-    const tStr = todayStr();
     state.sessions.forEach(s => {
       s.exercises.forEach(ex => {
-        if (ex.type === "RPT" && !seenRpt.has(ex.id)) {
-          seenRpt.add(ex.id);
-          const st = getRptStreak(ex, tStr);
+        if (ex.type === "RPT" && !seenEx.has(ex.id)) {
+          seenEx.add(ex.id);
+          const st = getRptStreak(ex, todayKey);
           const step = (Number(ex.inc) > 0) ? Number(ex.inc) : 2.4;
           const status = st.ready
             ? `<span class="pill ok">🚀 2/2 → +${step} kg</span>`
-            : st.streak === 1
-              ? `<span class="pill">⚡ 1/2 (≥ 8 reps)</span>`
-              : `<span class="muted">0/2</span>`;
+            : st.streak === 1 ? `<span class="pill">⚡ 1/2 (≥ 8 reps)</span>` : `<span class="muted">0/2</span>`;
           rptItems.push(`<div class="ritual-item" style="cursor:default;"><span><strong>${escapeHtml(ex.name)}</strong> (${ex.load} kg)</span>${status}</div>`);
         }
       });
@@ -2742,7 +3317,7 @@
   }
 
   /* =====================================================================
-     TAB 4 : PROG
+     ONGLET 4 : PROG
      ===================================================================== */
   function renderProg() {
     document.getElementById("cfg-name").value = state.profile.name || "";
@@ -2765,8 +3340,8 @@
         <div class="ex-head">
           <strong>${escapeHtml(sess.name)}</strong>
           <div style="display:flex; gap:6px;">
-            <button class="btn btn-xs btn-soft" data-a="add-ex">+ Exercice</button>
-            <button class="btn btn-xs btn-danger" data-a="del-s">Suppr.</button>
+            <button type="button" class="btn btn-xs btn-soft" data-a="add-ex">+ Exercice</button>
+            <button type="button" class="btn btn-xs btn-danger" data-a="del-s">Suppr.</button>
           </div>
         </div>
         <div class="ex-list"></div>
@@ -2779,19 +3354,34 @@
           <div class="action-top" style="cursor:default;">
             <div>
               <strong>${escapeHtml(ex.name)}</strong>
-              <div class="action-meta">${ex.type} · ${ex.sets} séries · S1 ${ex.load} kg (pas ±${ex.inc} kg) ${ex.unilateral ? "· Unilatéral D/G" : ""}</div>
+              <div class="action-meta">${ex.type} · ${ex.sets} séries · S1 ${ex.load} kg (pas ±${ex.inc} kg) ${ex.unilateral ? "· D/G" : ""}</div>
             </div>
             <div style="display:flex; gap:4px;">
-              <button class="btn btn-xs" data-e="edit">✏️</button>
-              <button class="btn btn-xs btn-danger" data-e="del">✕</button>
+              <button type="button" class="btn btn-xs" data-e="edit">✏️</button>
+              <button type="button" class="btn btn-xs btn-danger" data-e="del">✕</button>
             </div>
           </div>
         `;
-        row.querySelector('[data-e="edit"]').addEventListener("click", () => {
-          const load = prompt(`Charge S1 (kg) pour ${ex.name} :`, ex.load);
-          if (load !== null && load !== "") ex.load = Math.max(0, Number(load) || 0);
-          const inc = prompt(`Incrément (kg, ex: 2.4 pour gilet, 2.5 pour fonte) :`, ex.inc);
-          if (inc !== null && inc !== "") ex.inc = Math.max(0, Number(inc) || 0);
+        row.querySelector('[data-e="edit"]').addEventListener("click", async () => {
+          const res = await openDialog({
+            title: `Modifier : ${ex.name}`,
+            fields: [
+              { id: "name", label: "Nom", value: ex.name },
+              { id: "type", label: "Type", type: "select", options: ["RPT", "Standard", "EMOM", "Pyramide"], value: ex.type },
+              { id: "load", label: "Charge S1 (kg)", type: "number", step: "0.1", value: ex.load },
+              { id: "inc", label: "Incrément (kg)", type: "number", step: "0.1", value: ex.inc },
+              { id: "sets", label: "Nombre de séries", type: "number", value: ex.sets },
+              { id: "unilateral", label: "Suivi unilatéral D/G", type: "checkbox", value: !!ex.unilateral }
+            ]
+          });
+          if (!res) return;
+          if (res.name.trim()) ex.name = res.name.trim();
+          ex.type = res.type;
+          ex.load = Math.max(0, Number(res.load) || 0);
+          syncExerciseLoadAcrossSessions(ex.id, ex.load);
+          ex.inc = Math.max(0, Number(res.inc) || 0);
+          ex.sets = Math.max(1, Number(res.sets) || 3);
+          ex.unilateral = !!res.unilateral;
           saveState();
           renderProg();
           renderJour();
@@ -2804,32 +3394,42 @@
         list.appendChild(row);
       });
 
-      card.querySelector('[data-a="add-ex"]').addEventListener("click", () => {
-        const name = prompt("Nom de l'exercice :");
-        if (!name || !name.trim()) return;
-        const type = prompt("Type (RPT, Standard, EMOM, Pyramide) :", "RPT") || "RPT";
-        const load = Number(prompt("Charge S1 initiale (kg, 0 si poids du corps) :", "0")) || 0;
-        const inc = Number(prompt("Incrément (kg, ex: 2.4 ou 2.5) :", "2.4")) || 2.4;
-        const sets = Number(prompt("Nombre de séries :", "3")) || 3;
-        const unilateral = confirm("Suivi unilatéral Droite / Gauche (OK = Oui, Annuler = Non) ?");
+      card.querySelector('[data-a="add-ex"]').addEventListener("click", async () => {
+        const res = await openDialog({
+          title: `Ajouter un exercice — ${sess.name}`,
+          fields: [
+            { id: "name", label: "Nom de l'exercice", placeholder: "ex: Tractions" },
+            { id: "type", label: "Type", type: "select", options: ["RPT", "Standard", "EMOM", "Pyramide"], value: "RPT" },
+            { id: "load", label: "Charge S1 initiale (kg)", type: "number", step: "0.1", value: 0 },
+            { id: "inc", label: "Incrément (kg, ex: 2.4 ou 2.5)", type: "number", step: "0.1", value: 2.4 },
+            { id: "sets", label: "Séries", type: "number", value: 3 },
+            { id: "unilateral", label: "Suivi unilatéral D/G", type: "checkbox", value: false }
+          ]
+        });
+        if (!res || !res.name.trim()) return;
         sess.exercises.push({
           id: "ex_" + Date.now(),
-          name: name.trim(),
-          type: type.trim(),
-          m0: 0, inc, load, sets,
-          targetReps: type.trim() === "RPT" ? "6-8 / 8-10 / 10-12" : "8-12",
-          unilateral
+          name: res.name.trim(),
+          type: res.type,
+          m0: 0,
+          inc: Math.max(0, Number(res.inc) || 2.4),
+          load: Math.max(0, Number(res.load) || 0),
+          sets: Math.max(1, Number(res.sets) || 3),
+          targetReps: res.type === "RPT" ? "6-8 / 8-10 / 10-12" : "8-12",
+          unilateral: !!res.unilateral
         });
         saveState();
         renderProg();
       });
 
-      card.querySelector('[data-a="del-s"]').addEventListener("click", () => {
-        if (confirm(`Supprimer la séance "${sess.name}" ?`)) {
-          state.sessions.splice(si, 1);
-          saveState();
-          renderProg();
-        }
+      card.querySelector('[data-a="del-s"]').addEventListener("click", async () => {
+        const ok = await openDialog({
+          title: "Supprimer cette séance ?",
+          message: `La séance "${sess.name}" sera retirée de ton programme.`,
+          okLabel: "Supprimer",
+          danger: true
+        });
+        if (ok) { state.sessions.splice(si, 1); saveState(); renderProg(); }
       });
 
       sBox.appendChild(card);
@@ -2841,7 +3441,7 @@
       const row = document.createElement("div");
       row.className = "ritual-item";
       row.style.cursor = "default";
-      row.innerHTML = `<span>${escapeHtml(r)}</span><button class="btn btn-xs btn-danger">✕</button>`;
+      row.innerHTML = `<span>${escapeHtml(r)}</span><button type="button" class="btn btn-xs btn-danger">✕</button>`;
       row.querySelector("button").addEventListener("click", () => {
         state.rituals.splice(ri, 1);
         saveState();
@@ -2852,7 +3452,7 @@
   }
 
   /* =====================================================================
-     A5 PRINT, AI PROMPT & JSON IMPORT/EXPORT
+     FICHE A5, PROMPT IA & IMPORT/EXPORT JSON
      ===================================================================== */
   function printA5Sheet() {
     const area = document.getElementById("a5-print-area");
@@ -2860,12 +3460,11 @@
     const sessHtml = state.sessions.map(s => `
       <tr>
         <td><strong>${escapeHtml(s.name)}</strong></td>
-        <td>${s.exercises.map(e => `${escapeHtml(e.name)} (${e.type === "RPT" ? `RPT ${e.load}/${calcRptLoad(e.load,1,e.inc)}/${calcRptLoad(e.load,2,e.inc)} kg` : `${e.sets}× · ${e.load}kg`})`).join(" · ")}</td>
+        <td>${s.exercises.map(e => `${escapeHtml(e.name)} (${e.type === "RPT" ? `RPT ${e.load}/${calcRptLoad(e.load, 1, e.inc)}/${calcRptLoad(e.load, 2, e.inc)} kg` : `${e.sets}× · ${e.load}kg`})`).join(" · ")}</td>
       </tr>
     `).join("") || `<tr><td colspan="2">Aucune séance configurée</td></tr>`;
 
-    const daysLabels = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
-    const rows = daysLabels.map(dl => `
+    const rows = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map(dl => `
       <tr>
         <td><strong>${dl}</strong></td>
         <td></td><td></td><td></td>
@@ -2892,7 +3491,7 @@
       </table>
       <h2>2. Séances &amp; Charges RPT (6–8 / 8–10 / 10–12 · Express 20' : S1+S2)</h2>
       <table>
-        <thead><tr><th style="width:28%;">Séance</th><th>Exercices &amp; Charges</th></tr></thead>
+        <thead><tr><th style="width:22%;">Séance</th><th>Exercices &amp; Charges</th></tr></thead>
         <tbody>${sessHtml}</tbody>
       </table>
       <h2>3. Rituels quotidiens</h2>
@@ -2923,11 +3522,7 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
     }
   ]
 }`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(promptTxt).then(() => toast("Prompt IA copié !"));
-    } else {
-      prompt("Copie ce prompt IA :", promptTxt);
-    }
+    copyTextToClipboard(promptTxt);
   }
 
   function exportJSON() {
@@ -2939,7 +3534,7 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
     toast("Sauvegarde .json exportée ✓");
   }
 
@@ -2957,14 +3552,14 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
         refreshAll();
         toast("Profil .json importé avec succès ✓");
       } catch (err) {
-        alert("Fichier JSON invalide : " + err.message);
+        openDialog({ title: "Erreur d'importation", message: "Fichier JSON invalide : " + err.message, okLabel: "OK", hideCancel: true });
       }
     };
     reader.readAsText(file);
   }
 
   /* =====================================================================
-     ONBOARDING WIZARD
+     ASSISTANT D'ACCUEIL (4 ÉTAPES)
      ===================================================================== */
   let wizStep = 1, wizTheme = "cyan", wizSport = "calisthenics", wizHarada = "balance";
 
@@ -3004,7 +3599,7 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
   }
 
   /* =====================================================================
-     NAVIGATION & EVENTS
+     NAVIGATION & ÉVÉNEMENTS
      ===================================================================== */
   function switchTab(tab) {
     document.querySelectorAll("#bottom-nav button, #side-nav button").forEach(b => {
@@ -3032,9 +3627,9 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
   }
 
   function refreshAll() {
-    const uLbl = state.profile.name ? `· ${state.profile.name}` : "v6.3";
+    const uLbl = state.profile.name ? `· ${state.profile.name}` : "v6.5";
     document.getElementById("hdr-user").textContent = uLbl;
-    document.getElementById("side-user").textContent = state.profile.name ? `${state.profile.name} · v6.3` : "v6.3 · Local-First";
+    document.getElementById("side-user").textContent = state.profile.name ? `${state.profile.name} · v6.5` : "v6.5 · Local-First";
     applyTheme(state.profile.theme || "cyan");
     applyHRMode();
     updateSidebarGoal();
@@ -3098,13 +3693,18 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       });
     });
 
-    document.getElementById("btn-add-wake").addEventListener("click", () => {
+    document.getElementById("btn-add-wake").addEventListener("click", async () => {
+      const res = await openDialog({
+        title: "Ajouter un éveil nocturne",
+        fields: [
+          { id: "time", label: "Heure de l'éveil", type: "time", value: "03:00" },
+          { id: "min", label: "Durée estimée (minutes)", type: "number", value: 10 }
+        ]
+      });
+      if (!res || !res.time) return;
       const d = getDayData(document.getElementById("jour-date").value);
-      const time = prompt("Heure de l'éveil (ex: 03:15) :", "03:00");
-      if (!time) return;
-      const min = Number(prompt("Durée de l'éveil en minutes :", "10")) || 0;
       if (!Array.isArray(d.wakeEvents)) d.wakeEvents = [];
-      d.wakeEvents.push({ time, min });
+      d.wakeEvents.push({ time: res.time, min: Math.max(1, Number(res.min) || 10) });
       d.waso = d.wakeEvents.reduce((acc, ev) => acc + (Number(ev.min) || 0), 0);
       saveState();
       renderJour();
@@ -3125,6 +3725,7 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       d.sessionId = e.target.value;
       saveState();
       renderWorkoutForm(d, dt);
+      updateJourKPIs(d, dt);
     });
 
     document.getElementById("chk-express").addEventListener("change", e => {
@@ -3144,7 +3745,122 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       toast("Journée & séance enregistrées ✓");
     });
 
+    // Menus déroulants unifiés sur la page principale (Jour)
+    const bindMainDrawer = (key, cardId, toggleId, onToggle) => {
+      const el = document.getElementById(toggleId);
+      if (!el) return;
+      const run = () => {
+        drawerState[key] = !drawerState[key];
+        syncDrawerUI(cardId, toggleId, drawerState[key]);
+        if (onToggle) onToggle();
+      };
+      el.addEventListener("click", run);
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); }
+      });
+    };
+
+    bindMainDrawer("sleep", "sleep-drawer-card", "sleep-drawer-toggle", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      updateSleepDrawerSummary(getDayData(dt));
+    });
+    bindMainDrawer("rituals", "rituals-drawer-card", "rituals-drawer-toggle", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      renderRituals(getDayData(dt));
+    });
+    bindMainDrawer("sport", "sport-drawer-card", "sport-drawer-toggle", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      updateSportDrawerSummary(getDayData(dt));
+    });
+    bindMainDrawer("phase", "phase-active-card", "phase-drawer-toggle", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      renderActivePhaseCard(dt);
+    });
+
+    const openAndScroll = (key, cardId, toggleId, afterOpen) => {
+      drawerState[key] = true;
+      syncDrawerUI(cardId, toggleId, true);
+      if (afterOpen) afterOpen();
+      const target = document.getElementById(cardId);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    document.getElementById("kpi-sleep-box").addEventListener("click", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      openAndScroll("sleep", "sleep-drawer-card", "sleep-drawer-toggle", () => updateSleepDrawerSummary(getDayData(dt)));
+    });
+    document.getElementById("kpi-dip-box").addEventListener("click", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      openAndScroll("sleep", "sleep-drawer-card", "sleep-drawer-toggle", () => updateSleepDrawerSummary(getDayData(dt)));
+    });
+    document.getElementById("kpi-idmt-box").addEventListener("click", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      openAndScroll("sport", "sport-drawer-card", "sport-drawer-toggle", () => updateSportDrawerSummary(getDayData(dt)));
+    });
+    document.getElementById("kpi-phase-box").addEventListener("click", () => {
+      const dt = document.getElementById("jour-date").value || todayStr();
+      openAndScroll("phase", "phase-active-card", "phase-drawer-toggle", () => renderActivePhaseCard(dt));
+    });
+
+    document.getElementById("btn-toggle-all-ex").addEventListener("click", () => {
+      allExercisesExpanded = !allExercisesExpanded;
+      if (!allExercisesExpanded) {
+        openExerciseIds.clear();
+        openFreeExerciseIds.clear();
+      }
+      const dt = document.getElementById("jour-date").value || todayStr();
+      renderWorkoutForm(getDayData(dt), dt);
+    });
+
+    document.getElementById("sel-jour-phase").addEventListener("change", e => {
+      state.harada.roadmap.activePhase = Number(e.target.value) || 1;
+      saveState();
+      const dt = document.getElementById("jour-date").value || todayStr();
+      updateSidebarGoal();
+      updateJourKPIs(getDayData(dt), dt);
+      renderActivePhaseCard(dt);
+    });
+
+    document.getElementById("chk-phase-cumulative").addEventListener("change", e => {
+      state.harada.roadmap.showPreviousPhases = e.target.checked;
+      saveState();
+      const dt = document.getElementById("jour-date").value || todayStr();
+      updateJourKPIs(getDayData(dt), dt);
+      renderActivePhaseCard(dt);
+    });
+
+    document.getElementById("btn-advance-phase").addEventListener("click", async () => {
+      const cur = Number(state.harada.roadmap.activePhase) || 1;
+      if (cur >= 4) return;
+      const ok = await openDialog({
+        title: `Débloquer la Phase ${cur + 1} ?`,
+        message: `Les actions de la Phase ${cur + 1} seront activées sur ta page principale.`,
+        okLabel: `Passer en Phase ${cur + 1}`
+      });
+      if (!ok) return;
+      state.harada.roadmap.activePhase = cur + 1;
+      saveState();
+      const dt = document.getElementById("jour-date").value || todayStr();
+      updateSidebarGoal();
+      updateJourKPIs(getDayData(dt), dt);
+      renderActivePhaseCard(dt);
+      toast(`Phase ${cur + 1} débloquée ✓`);
+    });
+
     // Harada
+    document.querySelectorAll("#harada-phase-filter .phase-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haradaPhaseFilter = btn.dataset.pf;
+        renderHarada();
+      });
+    });
+
+    document.getElementById("chk-freeze-locked").addEventListener("change", e => {
+      state.harada.roadmap.freezeLocked = e.target.checked;
+      saveState();
+      renderHarada();
+    });
+
     document.getElementById("sim-days").addEventListener("input", e => {
       simOffsetDays = Number(e.target.value) || 0;
       document.getElementById("sim-days-lbl").textContent = `+${simOffsetDays} jour${simOffsetDays > 1 ? "s" : ""}`;
@@ -3157,19 +3873,25 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       renderPillarDetail();
     });
 
-    document.getElementById("btn-rename-pillar").addEventListener("click", () => {
+    document.getElementById("btn-rename-pillar").addEventListener("click", async () => {
       const p = state.harada.pillars[selectedPillarIdx];
-      const n = prompt("Nouveau nom du pilier :", p.name);
-      if (n && n.trim()) { p.name = n.trim(); saveState(); renderHarada(); }
+      const res = await openDialog({
+        title: "Renommer le pilier",
+        fields: [{ id: "name", label: "Nom du pilier", value: p.name }]
+      });
+      if (res && res.name.trim()) { p.name = res.name.trim(); saveState(); renderHarada(); }
     });
 
-    document.getElementById("btn-archive-month").addEventListener("click", () => {
-      const label = prompt("Nom de l'archive (ex: 2026-11) :", todayStr().slice(0, 7));
-      if (!label || !label.trim()) return;
-      state.archives.push({ label: label.trim(), date: todayStr(), scores: computeAllPillarScores(todayStr(), 0) });
+    document.getElementById("btn-archive-month").addEventListener("click", async () => {
+      const res = await openDialog({
+        title: "Archiver le mois (M vs M-1)",
+        fields: [{ id: "label", label: "Libellé de l'archive", value: todayStr().slice(0, 7) }]
+      });
+      if (!res || !res.label.trim()) return;
+      state.archives.push({ label: res.label.trim(), date: todayStr(), scores: computeAllPillarScores(todayStr(), 0) });
       saveState();
       renderHarada();
-      toast(`Archive "${label.trim()}" sauvegardée`);
+      toast(`Archive "${res.label.trim()}" sauvegardée`);
     });
 
     document.getElementById("sel-archive-compare").addEventListener("change", drawHaradaRadar);
@@ -3189,7 +3911,7 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
         renderHarada();
         toast("Grille Harada mise à jour ✓");
       } catch (err) {
-        alert("Erreur JSON Harada : " + err.message);
+        openDialog({ title: "Erreur JSON Harada", message: err.message, okLabel: "OK", hideCancel: true });
       }
     });
 
@@ -3199,7 +3921,7 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       state.profile.weight = Number(document.getElementById("cfg-weight").value) || 70;
       state.profile.height = Number(document.getElementById("cfg-height").value) || 175;
       state.profile.age = Number(document.getElementById("cfg-age").value) || 25;
-      state.profile.rhr = Number(document.getElementById("cfg-rhr").value) || 55;
+      state.profile.rhr = Number(document.getElementById("cfg-rhr").value) || 60;
       state.profile.theme = document.getElementById("cfg-theme").value;
       state.profile.simpleHR = document.getElementById("cfg-simple-hr").checked;
       saveState();
@@ -3207,10 +3929,13 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       toast("Profil enregistré ✓");
     });
 
-    document.getElementById("btn-add-session").addEventListener("click", () => {
-      const name = prompt("Nom de la nouvelle séance :");
-      if (!name || !name.trim()) return;
-      state.sessions.push({ id: "s_" + Date.now(), name: name.trim(), exercises: [] });
+    document.getElementById("btn-add-session").addEventListener("click", async () => {
+      const res = await openDialog({
+        title: "Nouvelle séance",
+        fields: [{ id: "name", label: "Nom de la séance", placeholder: "ex: Upper 2" }]
+      });
+      if (!res || !res.name.trim()) return;
+      state.sessions.push({ id: "s_" + Date.now(), name: res.name.trim(), exercises: [] });
       saveState();
       renderProg();
     });
@@ -3226,19 +3951,33 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
 
     // Données
     document.getElementById("btn-reopen-wizard").addEventListener("click", openWizard);
-    document.getElementById("btn-factory-reset").addEventListener("click", () => {
-      if (confirm("Effacer définitivement toutes les données locales de cet appareil ?")) {
-        localStorage.removeItem(STORAGE_KEY);
+    document.getElementById("btn-factory-reset").addEventListener("click", async () => {
+      const ok = await openDialog({
+        title: "Tout effacer localement ?",
+        message: "Toutes les données stockées sur cet appareil seront supprimées définitivement.",
+        okLabel: "Effacer",
+        danger: true
+      });
+      if (ok) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* stockage bloqué (sandbox) */ }
         state = createEmptyState();
         refreshAll();
         openWizard();
       }
     });
 
-    // Wizard
+    // Assistant
     bindChoiceGroup("wiz-themes", val => { wizTheme = val; applyTheme(val); });
     bindChoiceGroup("wiz-sport", val => { wizSport = val; });
     bindChoiceGroup("wiz-harada", val => { wizHarada = val; });
+
+    document.getElementById("wiz-skip").addEventListener("click", () => {
+      state.onboarded = true;
+      saveState();
+      document.getElementById("wizard-overlay").classList.add("hidden");
+      refreshAll();
+      toast("HARADA-BIO v6.5 prêt !");
+    });
 
     document.getElementById("wiz-prev").addEventListener("click", () => {
       if (wizStep > 1) { wizStep--; updateWizardUI(); }
@@ -3261,10 +4000,9 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       saveState();
       document.getElementById("wizard-overlay").classList.add("hidden");
       refreshAll();
-      toast("HARADA-BIO est prêt !");
+      toast("HARADA-BIO v6.5 est prêt !");
     });
 
-    // Redraw crisp canvases on desktop window resize
     window.addEventListener("resize", () => {
       if (document.getElementById("tab-harada").classList.contains("active")) drawHaradaRadar();
       if (document.getElementById("tab-courbes").classList.contains("active")) renderCharts();
