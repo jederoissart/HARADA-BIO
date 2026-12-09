@@ -644,6 +644,29 @@
       #a5-print-area th, #a5-print-area td { border: 1px solid #222222; padding: 3px 5px; text-align: left; font-size: 8.5pt; }
       #a5-print-area th { background: #eeeeee; }
     }
+
+    /* Sommeil & Récupération : fenêtre superposée style jeu */
+    #sleep-drawer-card.open {
+      position: fixed; z-index: 90; top: 50%; left: 50%; margin: 0;
+      width: min(540px, calc(100vw - 28px)); max-height: calc(100vh - 36px); overflow-y: auto;
+      border: 1px solid var(--accent);
+      background-image: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 110px);
+      box-shadow: 0 0 0 100vmax rgba(2, 6, 12, 0.82), 0 0 36px color-mix(in srgb, var(--accent) 45%, transparent);
+      transform: translate(-50%, -50%);
+      animation: sleepPop 0.22s ease-out;
+    }
+    @keyframes sleepPop {
+      from { opacity: 0; transform: translate(-50%, -46%) scale(0.94); }
+      to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    #sleep-drawer-card.open .card-title { text-transform: uppercase; letter-spacing: 0.12em; }
+    #sleep-drawer-card.open .drawer-chevron { transform: none; font-size: 0; border-color: var(--accent); }
+    #sleep-drawer-card.open .drawer-chevron::after { content: "✕"; font-size: 13px; }
+    .action-card.no-sub .action-top { cursor: default; }
+    .pyr-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .pyr-grid .pyr-step { width: 46px !important; flex: 0 0 46px; padding: 6px 2px; text-align: center; }
+    .pyr-step.diff { border-color: var(--warn); color: var(--warn); }
+    .warn-txt { color: var(--warn); }
   </style>
 </head>
 <body>
@@ -707,7 +730,6 @@
           <div class="card-head">
             <div>
               <h2 class="card-title">Tableau de bord du jour</h2>
-              <div class="muted">Indicateurs factuels — zéro biais nocebo le jour J</div>
             </div>
             <input type="date" id="jour-date" style="width:auto;" />
           </div>
@@ -730,7 +752,7 @@
                     <h2 class="card-title">Sommeil &amp; Récupération</h2>
                     <span class="pill" id="sleep-mode-pill">Sommeil continu</span>
                   </div>
-                  <div class="muted" id="sleep-drawer-sub" style="margin-top:3px;">22:30 → 06:30 · Cliquer pour dérouler</div>
+                  <div class="muted" id="sleep-drawer-sub" style="margin-top:3px;">22:30 → 06:30</div>
                 </div>
                 <div class="drawer-right">
                   <strong class="num" id="sleep-drawer-val" style="color:var(--accent-2); font-size:14.5px;">--</strong>
@@ -802,7 +824,7 @@
                     <h2 class="card-title">Rituels &amp; Complémentation</h2>
                     <span class="pill" id="ritual-count">0/0</span>
                   </div>
-                  <div class="muted" id="rituals-drawer-sub" style="margin-top:3px;">0/0 cochés · Cliquer pour dérouler</div>
+                  <div class="muted" id="rituals-drawer-sub" style="margin-top:3px;">0/0 cochés</div>
                 </div>
                 <div class="drawer-right">
                   <span class="drawer-chevron" aria-hidden="true">▾</span>
@@ -826,7 +848,7 @@
                     <h2 class="card-title">Séance du jour</h2>
                     <span class="pill" id="sport-drawer-pill">Séance</span>
                   </div>
-                  <div class="muted" id="sport-drawer-sub" style="margin-top:3px;">RPT 6–8 · 8–10 · 10–12 · Cliquer pour dérouler</div>
+                  <div class="muted" id="sport-drawer-sub" style="margin-top:3px;">RPT 6–8 · 8–10 · 10–12</div>
                 </div>
                 <div class="drawer-right">
                   <span class="pill warn" id="sport-drawer-express-pill" style="display:none;">⚡ 20'</span>
@@ -843,8 +865,7 @@
                 <div class="toggle-row" id="express-row" style="margin-bottom:12px;">
                   <div>
                     <strong>⚡ Mode Express 20'</strong>
-                    <div class="muted">Conserve S1 (6–8 à 100 % charge) + S2 (8–10), masque S3.</div>
-                  </div>
+                      </div>
                   <label class="switch">
                     <input type="checkbox" id="chk-express" />
                     <span class="slider"></span>
@@ -872,7 +893,7 @@
                 <h2 class="card-title">Phase active (0 / 1)</h2>
                 <span class="pill" id="jour-phase-pill">Phase 1 · Socle biologique</span>
               </div>
-              <div class="muted" id="jour-phase-today-lbl" style="margin-top:3px;">0 / 0 validées · Cliquer pour dérouler</div>
+              <div class="muted" id="jour-phase-today-lbl" style="margin-top:3px;">0 / 0 validées</div>
             </div>
             <div class="phase-drawer-right">
               <strong class="num" id="jour-phase-score-lbl" style="color:var(--accent-2); font-size:15px;">0.0 %</strong>
@@ -888,11 +909,6 @@
               <button type="button" class="btn btn-xs btn-soft" id="btn-advance-phase">Débloquer phase suivante →</button>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-              <label style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); cursor:pointer;">
-                <input type="checkbox" id="chk-phase-cumulative" style="width:15px; height:15px; accent-color:var(--accent);" />
-                <span>Afficher en cumulé (P1 → Phase active)</span>
-              </label>
-              <span class="muted" style="font-size:11.5px;">Appuie sur un titre pour voir les 3 critères</span>
             </div>
 
             <div id="jour-phase-actions"></div>
@@ -907,8 +923,7 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Matrice Harada (1 · 8 · 64 · 192)</h2>
-                  <div class="muted">Courbe de Hill (γ = 1,5 · ≥ 150 u / 5 mois) + moteurs par action</div>
+                  <h2 class="card-title">Matrice Harada</h2>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <button type="button" class="btn btn-sm btn-soft" id="btn-copy-ai-prompt">🤖 Prompt IA</button>
@@ -934,7 +949,7 @@
                   <button type="button" class="phase-btn" data-pf="2">P2</button>
                   <button type="button" class="phase-btn" data-pf="3">P3</button>
                   <button type="button" class="phase-btn" data-pf="4">P4</button>
-                  <button type="button" class="phase-btn" data-pf="all">Tout 64</button>
+                  <button type="button" class="phase-btn" data-pf="all">Tout</button>
                 </div>
                 <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer;">
                   <input type="checkbox" id="chk-freeze-locked" style="width:15px; height:15px; accent-color:var(--accent);" />
@@ -967,7 +982,7 @@
               <div class="card-head">
                 <div>
                   <h2 class="card-title" id="det-pillar-title">Pilier sélectionné</h2>
-                  <div class="muted" id="det-pillar-sub">Clique sur un pilier pour gérer ses 8 actions et leurs 3 critères.</div>
+                  <div class="muted" id="det-pillar-sub"></div>
                 </div>
                 <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                   <button type="button" class="btn btn-xs btn-soft" id="btn-toggle-all-subs">Déplier critères</button>
@@ -1054,7 +1069,7 @@
               <div class="toggle-row" style="margin-top:12px;">
                 <div>
                   <strong>Mode Simplifié sans FC</strong>
-                  <div class="muted">Masque tous les champs de fréquence cardiaque.</div>
+                  
                 </div>
                 <label class="switch">
                   <input type="checkbox" id="cfg-simple-hr" />
@@ -1097,9 +1112,6 @@
             <div class="card-head">
               <h2 class="card-title">Sauvegarde &amp; Transfert (.json)</h2>
             </div>
-            <p class="muted" style="margin-top:0;">
-              100 % local dans le <code>localStorage</code> de cet appareil. Exporte régulièrement ton fichier <code>.json</code> pour sauvegarder ou transférer entre téléphone et ordinateur.
-            </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary" id="btn-export-json">⬇ Exporter mon .json</button>
               <label class="btn" style="cursor:pointer;">
@@ -1114,9 +1126,6 @@
             <div class="card-head">
               <h2 class="card-title">Assistant &amp; Réinitialisation</h2>
             </div>
-            <p class="muted" style="margin-top:0;">
-              Relance l'assistant de premier passage pour tester un autre modèle ou efface les données locales de cet appareil.
-            </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="btn" id="btn-reopen-wizard">🧭 Assistant d'accueil</button>
               <button type="button" class="btn btn-danger" id="btn-factory-reset">🗑️ Tout effacer localement</button>
@@ -1128,9 +1137,6 @@
           <div class="card-head">
             <h2 class="card-title">Importer une Grille Harada (JSON IA — 8 piliers × 8 actions × 3 critères)</h2>
           </div>
-          <p class="muted" style="margin-top:0;">
-            Copie le prompt IA, puis colle ici le JSON généré pour remplacer ta matrice Harada sans toucher à ton historique sportif.
-          </p>
           <textarea id="in-harada-json" rows="5" placeholder='{"goal":"Mon objectif","pillars":[{"name":"Pilier 1","engine":"Lally","actions":[{"name":"Action 1","engine":"Lally","subactions":["Critère 1","Critère 2","Critère 3"]}]}]}'></textarea>
           <div style="margin-top:9px; display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="btn-apply-harada-json">Appliquer la grille JSON</button>
@@ -1170,7 +1176,6 @@
     <!-- Étape 1 -->
     <div class="wiz-step" data-step="1">
       <h3 style="margin:0 0 6px;">1. Ton profil &amp; biométrie</h3>
-      <p class="muted" style="margin:0 0 12px;">100 % local sur ton appareil. Déjà un fichier de sauvegarde ?</p>
       <div style="margin-bottom:14px;">
         <label class="btn btn-soft" style="width:100%; cursor:pointer;">
           ⬆ Importer mon .json existant
@@ -1197,7 +1202,7 @@
       <div class="toggle-row" style="margin-top:12px;">
         <div>
           <strong>Mode Simplifié sans FC</strong>
-          <div class="muted">Masque la saisie de fréquence cardiaque partout.</div>
+          
         </div>
         <label class="switch">
           <input type="checkbox" id="wiz-simple-hr" />
@@ -1209,26 +1214,25 @@
     <!-- Étape 2 -->
     <div class="wiz-step" data-step="2" style="display:none;">
       <h3 style="margin:0 0 6px;">2. Choisis ton style visuel</h3>
-      <p class="muted" style="margin:0 0 12px;">Modifiable à tout moment (plus raccourci Nuit Rouge en 1 clic).</p>
       <div id="wiz-themes">
         <div class="choice-card selected" data-val="cyan">
-          <div><strong>Cyber Cyan</strong><div class="muted">Bleu nuit profond &amp; accents cyan haute lisibilité</div></div>
+          <div><strong>Cyber Cyan</strong></div>
           <span class="swatch" style="background:#06b6d4;"></span>
         </div>
         <div class="choice-card" data-val="olive">
-          <div><strong>Tactique Olive</strong><div class="muted">Charbon mat &amp; vert kaki sobre</div></div>
+          <div><strong>Tactique Olive</strong></div>
           <span class="swatch" style="background:#84a948;"></span>
         </div>
         <div class="choice-card" data-val="obsidian">
-          <div><strong>Obsidienne &amp; Or</strong><div class="muted">Noir profond &amp; finitions dorées</div></div>
+          <div><strong>Obsidienne &amp; Or</strong></div>
           <span class="swatch" style="background:#d4af37;"></span>
         </div>
         <div class="choice-card" data-val="light">
-          <div><strong>Clair Minimaliste</strong><div class="muted">Fond papier clair &amp; bleu marine</div></div>
+          <div><strong>Clair Minimaliste</strong></div>
           <span class="swatch" style="background:#f4f6f9; border-color:#0f4c81;"></span>
         </div>
         <div class="choice-card" data-val="nightred">
-          <div><strong>Nuit Rouge</strong><div class="muted">Monochrome rouge pur (0 % lumière bleue/verte)</div></div>
+          <div><strong>Nuit Rouge</strong></div>
           <span class="swatch" style="background:#cc0000;"></span>
         </div>
       </div>
@@ -1237,10 +1241,9 @@
     <!-- Étape 3 -->
     <div class="wiz-step" data-step="3" style="display:none;">
       <h3 style="margin:0 0 6px;">3. Modèle d'entraînement</h3>
-      <p class="muted" style="margin:0 0 12px;">RPT configuré en 6–8 / 8–10 / 10–12 + Séance libre toujours disponible.</p>
       <div id="wiz-sport">
         <div class="choice-card selected" data-val="calisthenics">
-          <div><strong>Calisthénie &amp; Lest (+2.4 kg)</strong><div class="muted">Tractions RPT, Dips, HSPU, Pompes, Pistol/Sissy squats unilatéraux</div></div>
+          <div><strong>Calisthénie &amp; Lest (+2.4 kg)</strong><div class="muted">Upper 1, Upper 2, Lower</div></div>
           <span class="pill">+2.4 kg</span>
         </div>
         <div class="choice-card" data-val="weights">
@@ -1394,17 +1397,23 @@
   /* =====================================================================
      PRESETS 100 % NEUTRES (AUCUNE DONNÉE PERSONNELLE)
      ===================================================================== */
+  // Séances de base : Upper 1 = HSPU + CTB + Pompes ; Upper 2 = HSPU + CTB + Dips ; + tractions australiennes (volume / arrière d'épaule)
+  const mkEx = (id, name, type, m0) => ({ id, name, type, m0, inc: 2.4, load: 0, targetReps: type === "RPT" ? "6-8 / 8-10 / 10-12" : "3×10-12", sets: 3, unilateral: false });
+  const UPPER_DEFS = {
+    upper1: () => ({ id: "s_upper", name: "Upper 1", exercises: [
+      mkEx("u1_hspu", "HSPU", "RPT", 60), mkEx("u1_ctb", "Tractions poitrine-barre (CTB)", "RPT", 70),
+      mkEx("u1_pompes", "Pompes", "RPT", 50), mkEx("u1_aus", "Tractions australiennes", "Standard", 50)
+    ] }),
+    upper2: () => ({ id: "s_upper2", name: "Upper 2", exercises: [
+      mkEx("u2_hspu", "HSPU", "RPT", 60), mkEx("u2_ctb", "Tractions poitrine-barre (CTB)", "RPT", 70),
+      mkEx("u2_dips", "Dips", "RPT", 70), mkEx("u2_aus", "Tractions australiennes", "Standard", 50)
+    ] })
+  };
+
   const SPORT_PRESETS = {
     calisthenics: [
-      {
-        id: "s_upper", name: "Haut du corps — RPT & Lest (+2.4 kg)",
-        exercises: [
-          { id: "e1", name: "Tractions pronation lestées", type: "RPT", m0: 70, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
-          { id: "e2", name: "Dips lestés", type: "RPT", m0: 70, inc: 2.4, load: 12.0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
-          { id: "e3", name: "Handstand Push-Ups (HSPU)", type: "RPT", m0: 60, inc: 2.4, load: 0, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false },
-          { id: "e4", name: "Pompes lestées", type: "RPT", m0: 50, inc: 2.4, load: 9.6, targetReps: "6-8 / 8-10 / 10-12", sets: 3, unilateral: false }
-        ]
-      },
+      UPPER_DEFS.upper1(),
+      UPPER_DEFS.upper2(),
       {
         id: "s_lower", name: "Bas du corps — Unilatéral (D/G)",
         exercises: [
@@ -1595,7 +1604,7 @@
   let drawerState = { sleep: false, rituals: false, sport: false, phase: false };
   let allExercisesExpanded = false;
   let allSubsExpanded = false;
-  let haradaPhaseFilter = "all";
+  let haradaPhaseFilter = "cur"; // "cur" = phases 1 → phase en cours ; "1".."4" = cumulé jusqu'à n ; "all" = les 64
 
   function syncDrawerUI(cardId, toggleId, isOpen) {
     const card = document.getElementById(cardId);
@@ -1795,7 +1804,7 @@
   function getActivePhaseActions(includePrevious = null) {
     const rm = state.harada.roadmap;
     const activeP = Number(rm.activePhase) || 1;
-    const cumul = includePrevious !== null ? includePrevious : !!rm.showPreviousPhases;
+    const cumul = includePrevious !== null ? includePrevious : true; // phases toujours cumulées
     const list = [];
     state.harada.pillars.forEach((p, pi) => {
       p.actions.forEach((a, ai) => {
@@ -1809,7 +1818,7 @@
   }
 
   function computeActivePhaseScore(refDate = todayStr(), offsetDays = simOffsetDays) {
-    const items = getActivePhaseActions(true);
+    const items = getActivePhaseActions(false); // score propre à la phase en cours
     if (!items.length) return 0;
     let totalU = 0;
     items.forEach(({ pillar, action }) => {
@@ -1819,6 +1828,9 @@
     const scaledU = totalU * (8 / items.length);
     return Math.round(hillScore(scaledU) * 10) / 10;
   }
+
+  const PHASE_UNLOCK_PCT = 90; // score de la phase en cours requis pour débloquer la suivante
+  const phaseUnlockScore = () => computeActivePhaseScore(todayStr(), 0);
 
   function updateSidebarGoal() {
     const scores = computeAllPillarScores();
@@ -1919,19 +1931,16 @@
       const exs = Array.isArray(fl.exercises) ? fl.exercises : [];
       exs.forEach(item => {
         const w = (Number(item.load) || 0) + 12;
-        if (item.format === "RPT" || item.format === "Standard") {
+        if (item.format === "RPT" || item.format === "Standard" || item.format === "Corde") {
           (item.sets || []).forEach(s => {
             const r = (Number(s.reps) || 0) + (Number(s.repsG) || 0);
             const sw = (Number(s.load) || Number(item.load) || 0) + 12;
             score += r * (sw / 10);
           });
         } else if (item.format === "Pyramide") {
-          const top = Math.max(1, Number(item.peak) || 5);
-          const tot = item.roundTrip ? (top * top) : Math.round((top * (top + 1)) / 2);
-          score += tot * (w / 10);
+          score += pyrTotal(item) * (w / 10);
         } else if (item.format === "EMOM") {
-          const tot = (Number(item.minutes) || 0) * (Number(item.repsPerMin) || 0);
-          score += tot * (w / 10);
+          score += emomTotal(item) * (w / 10);
         }
       });
       if (score <= 0) {
@@ -1949,6 +1958,31 @@
       });
     });
     return Math.round((score > 0 ? score : 20) * (rpe / 5));
+  }
+
+  /* Pyramide : paliers prévus (1…sommet…1) et reps réellement faites ; EMOM : reps par minute */
+  function pyrSteps(item) {
+    const p = Math.max(1, Number(item.peak) || 5);
+    const up = Array.from({ length: p }, (_, i) => i + 1);
+    return item.roundTrip ? up.concat(up.slice(0, -1).reverse()) : up;
+  }
+  const hasOverride = v => v !== undefined && v !== null && v !== "";
+  function pyrTotal(item) {
+    const done = item.pyrDone || {};
+    return pyrSteps(item).reduce((t, r, i) => t + (hasOverride(done[i]) ? (Number(done[i]) || 0) : r), 0);
+  }
+  function pyrClean(item) {
+    const done = item.pyrDone || {};
+    return pyrSteps(item).every((r, i) => !hasOverride(done[i]) || Number(done[i]) === r);
+  }
+  function emomRepsAt(item, m) {
+    const o = item.emomReps || {};
+    return hasOverride(o[m]) ? (Number(o[m]) || 0) : (Number(item.repsPerMin) || 0);
+  }
+  function emomTotal(item) {
+    let t = 0;
+    for (let m = 0; m < (Number(item.minutes) || 0); m++) t += emomRepsAt(item, m);
+    return t;
   }
 
   const LOAD_RATIO_ALERT = 1.30; // repère ACWR (sports collectifs), contesté : garde-fou simple, pas un seuil clinique
@@ -2112,15 +2146,51 @@
     updateJourKPIs(d, dateStr);
 
     const sel = document.getElementById("sel-workout");
-    sel.innerHTML = `<option value="">-- Repos / Sans séance --</option>` +
-      state.sessions.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("") +
-      `<option value="__free__">⚡ Séance libre</option>`;
-    sel.value = d.sessionId || "";
+    const core = getCoreSessions();
+    const opts = [
+      [core.upper1, "Upper 1"], [core.upper2, "Upper 2"], [core.lower, "Lower"],
+      ["", "Pas de séance"], ["__bw2__", "BW2"], ["__lutte__", "Lutte"], ["__free__", "Libre"], ["__tractions__", "Tractions"]
+    ];
+    const curVal = selectValueFor(d);
+    // Donnée ancienne (autre séance programmée) : on garde l'option pour ne rien masquer
+    if (curVal && !opts.some(o => o[0] === curVal)) {
+      const old = state.sessions.find(x => x.id === curVal);
+      if (old) opts.push([old.id, old.name]);
+    }
+    sel.innerHTML = opts.map(([v, l]) => `<option value="${v}">${escapeHtml(l)}</option>`).join("");
+    sel.value = curVal;
 
     renderWorkoutForm(d, dateStr);
     renderRituals(d);
     renderActivePhaseCard(dateStr);
     applyHRMode();
+  }
+
+  /* Séances proposées dans le menu : Upper 1, Upper 2, Lower (+ Pas de séance, BW2, Lutte, Libre, Tractions) */
+  const FREE_KINDS = { __bw2__: ["bw2", "BW2"], __lutte__: ["lutte", "Lutte"], __tractions__: ["tractions", "Tractions"], __free__: ["libre", ""] };
+  function getCoreSessions() {
+    const find = rx => state.sessions.find(x => rx.test(x.name || ""));
+    // Anciennes séances par défaut non modifiées (tractions/dips/pompes lestés) → remplacées par Upper 1 / Upper 2
+    const isOldDefault = x => (x.exercises || []).some(e => e.name === "Tractions pronation lestées") && (x.exercises || []).some(e => e.name === "Pompes lestées");
+    let u1 = find(/upper\s*1/i) || state.sessions.find(x => x.id === "s_upper") || find(/upper|haut/i);
+    let u2 = find(/upper\s*2/i);
+    let lo = find(/lower|bas du corps/i) || state.sessions.find(x => x.id === "s_lower");
+    if (u1 && u1 === u2) u1 = null;
+    let changed = false;
+    if (!u1) { u1 = UPPER_DEFS.upper1(); state.sessions.push(u1); changed = true; }
+    else if (isOldDefault(u1)) { Object.assign(u1, UPPER_DEFS.upper1(), { id: u1.id }); changed = true; }
+    if (!u2) { u2 = UPPER_DEFS.upper2(); state.sessions.push(u2); changed = true; }
+    else if (isOldDefault(u2)) { Object.assign(u2, UPPER_DEFS.upper2(), { id: u2.id }); changed = true; }
+    if (!lo) { lo = { id: "s_lower", name: "Lower", exercises: [] }; state.sessions.push(lo); changed = true; }
+    if (changed) saveState();
+    return { upper1: u1.id, upper2: u2.id, lower: lo.id };
+  }
+  function selectValueFor(d) {
+    if (d.sessionId === "__free__") {
+      const k = Object.keys(FREE_KINDS).find(key => FREE_KINDS[key][0] === d.freeKind);
+      return k || "__free__";
+    }
+    return d.sessionId || "";
   }
 
   function updateSleepDrawerSummary(d, m = calcSleepMetrics(d)) {
@@ -2129,7 +2199,6 @@
       parts.push(`FC ${d.hrBed || "--"}→${d.hrWake || "--"}`);
     }
     if (Number(d.nap) > 0) parts.push(`Sieste ${d.nap}m`);
-    parts.push(drawerState.sleep ? "Replier" : "Dérouler");
     document.getElementById("sleep-drawer-sub").textContent = parts.join(" · ");
     document.getElementById("sleep-drawer-val").textContent = `${m.netH} h`;
   }
@@ -2139,13 +2208,12 @@
     const sub = document.getElementById("sport-drawer-sub");
     const expPill = document.getElementById("sport-drawer-express-pill");
     const rpe = d.rpe ?? 7.5;
-    const hint = drawerState.sport ? "Replier" : "Dérouler";
 
     if (d.sessionId === "__free__") {
       const fl = d.freeLog || {};
       const exCount = Array.isArray(fl.exercises) ? fl.exercises.length : 0;
       pill.textContent = fl.title && fl.title.trim() ? `⚡ ${fl.title.trim()}` : "⚡ Séance libre";
-      sub.textContent = `${exCount} bloc${exCount > 1 ? "s" : ""} · ${fl.duration ?? 30} min · RPE ${rpe} · ${hint}`;
+      sub.textContent = `${exCount} bloc${exCount > 1 ? "s" : ""} · ${fl.duration ?? 30} min · RPE ${rpe}`;
       expPill.style.display = d.express ? "inline-flex" : "none";
       return;
     }
@@ -2153,7 +2221,7 @@
     const session = state.sessions.find(s => s.id === d.sessionId);
     if (!session) {
       pill.textContent = "Repos";
-      sub.textContent = `Jour de repos · Cliquer pour choisir une séance`;
+      sub.textContent = "Pas de séance";
       expPill.style.display = "none";
       return;
     }
@@ -2165,7 +2233,7 @@
     });
     const totalEx = (session.exercises || []).length;
     pill.textContent = session.name;
-    sub.textContent = `${filledEx}/${totalEx} exos saisis · RPE ${rpe} · ${hint}`;
+    sub.textContent = `${filledEx}/${totalEx} exos saisis · RPE ${rpe}`;
     expPill.style.display = (d.express && session.exercises.some(e => e.type === "RPT")) ? "inline-flex" : "none";
   }
 
@@ -2226,10 +2294,9 @@
     syncDrawerUI("phase-active-card", "phase-drawer-toggle", drawerState.phase);
 
     document.getElementById("jour-phase-pill").textContent = `Phase ${activeP} · ${pName}`;
-    document.getElementById("jour-phase-today-lbl").textContent = `${doneToday} / ${items.length} validées (${dateStr === todayStr() ? "aujourd'hui" : dateStr}) · ${drawerState.phase ? "Replier" : "Dérouler"}`;
+    document.getElementById("jour-phase-today-lbl").textContent = `${doneToday} / ${items.length} validées (${dateStr === todayStr() ? "aujourd'hui" : dateStr})`;
     document.getElementById("jour-phase-score-lbl").textContent = `${phaseScore.toFixed(1)} %`;
     document.getElementById("jour-phase-bar-fill").style.width = `${Math.min(100, phaseScore)}%`;
-    document.getElementById("chk-phase-cumulative").checked = !!rm.showPreviousPhases;
 
     const selPhase = document.getElementById("sel-jour-phase");
     selPhase.innerHTML = [1, 2, 3, 4].map(n =>
@@ -2240,7 +2307,11 @@
     const advBtn = document.getElementById("btn-advance-phase");
     if (activeP < 4) {
       advBtn.style.display = "";
-      advBtn.textContent = `Débloquer Phase ${activeP + 1} →`;
+      const gateScore = phaseUnlockScore();
+      const okUnlock = gateScore >= PHASE_UNLOCK_PCT;
+      advBtn.disabled = !okUnlock;
+      advBtn.style.opacity = okUnlock ? "" : "0.55";
+      advBtn.textContent = okUnlock ? `Débloquer Phase ${activeP + 1} →` : `Phase ${activeP + 1} · ${PHASE_UNLOCK_PCT} % requis (${gateScore.toFixed(0)} %)`;
     } else {
       advBtn.style.display = "none";
     }
@@ -2248,7 +2319,7 @@
     const box = document.getElementById("jour-phase-actions");
     box.innerHTML = "";
     if (!items.length) {
-      box.innerHTML = `<p class="muted">Aucune action assignée à la Phase ${activeP}. Assigne des actions depuis l'onglet <strong>Harada</strong>.</p>`;
+      box.innerHTML = `<p class="muted">Aucune action en Phase ${activeP}.</p>`;
       return;
     }
 
@@ -2302,6 +2373,68 @@
     });
   }
 
+  async function askFreeDetails(d, dateStr, kind) {
+    const fl = d.freeLog;
+    const res = await openDialog({
+      title: `Détails — ${kind[1]}`,
+      fields: [
+        { id: "dur", label: "Durée (min)", type: "number", value: fl.duration ?? 30 },
+        { id: "notes", label: "Notes", value: fl.notes || "" }
+      ]
+    });
+    if (!res) return;
+    fl.duration = Math.max(1, Number(res.dur) || 30);
+    fl.notes = res.notes || "";
+    saveState();
+    renderWorkoutForm(d, dateStr);
+    updateJourKPIs(d, dateStr);
+  }
+
+  // Tractions : on choisit d'abord le style d'entraînement, puis les infos de départ du bloc
+  async function askTractionsStyle(d, dateStr) {
+    const fl = d.freeLog;
+    const r1 = await openDialog({ title: "Tractions — style", fields: [
+      { id: "style", label: "Style d'entraînement", type: "select", options: ["Séries", "RPT", "Pyramide", "EMOM"], value: "Séries" }
+    ] });
+    if (!r1) return;
+    const base = { id: "fe_" + Date.now(), name: "Tractions", load: 0, inc: 2.4, unilateral: false, peak: 5, roundTrip: true, minutes: 10, repsPerMin: 5, style: "" };
+    let item = null;
+    if (r1.style === "Séries") {
+      const r2 = await openDialog({ title: "Tractions — séries", fields: [{ id: "n", label: "Nombre de séries", type: "number", value: 4 }] });
+      if (!r2) return;
+      const n = Math.min(12, Math.max(1, Number(r2.n) || 1));
+      const r3 = await openDialog({ title: "Reps par série", fields: Array.from({ length: n }, (_, i) => ({ id: "r" + i, label: `Série ${i + 1}`, type: "number", value: "" })) });
+      if (!r3) return;
+      item = { ...base, format: "Standard", sets: Array.from({ length: n }, (_, i) => ({ load: 0, reps: r3["r" + i] ?? "", repsG: "" })) };
+    } else if (r1.style === "RPT") {
+      const r2 = await openDialog({ title: "Tractions — RPT", fields: [{ id: "load", label: "Charge S1 (kg, 0 = poids du corps)", type: "number", value: 0 }] });
+      if (!r2) return;
+      const load = Math.max(0, Number(r2.load) || 0);
+      item = { ...base, format: "RPT", load, sets: [0, 1, 2].map(i => ({ load: calcRptLoad(load, i, 2.4), reps: "", repsG: "" })) };
+    } else if (r1.style === "Pyramide") {
+      const r2 = await openDialog({ title: "Tractions — pyramide", fields: [
+        { id: "peak", label: "Sommet", type: "number", value: 5 },
+        { id: "rt", label: "Type", type: "select", options: ["Aller-retour", "Montée seule"], value: "Aller-retour" },
+        { id: "load", label: "Charge (kg)", type: "number", value: 0 }
+      ] });
+      if (!r2) return;
+      item = { ...base, format: "Pyramide", peak: Math.max(1, Number(r2.peak) || 5), roundTrip: r2.rt !== "Montée seule", load: Math.max(0, Number(r2.load) || 0), pyrDone: {}, sets: [] };
+    } else {
+      const r2 = await openDialog({ title: "Tractions — EMOM", fields: [
+        { id: "min", label: "Durée (min)", type: "number", value: 10 },
+        { id: "rpm", label: "Reps / min", type: "number", value: 6 },
+        { id: "load", label: "Charge (kg)", type: "number", value: 0 }
+      ] });
+      if (!r2) return;
+      item = { ...base, format: "EMOM", minutes: Math.max(1, Number(r2.min) || 10), repsPerMin: Math.max(1, Number(r2.rpm) || 5), load: Math.max(0, Number(r2.load) || 0), emomReps: {}, sets: [] };
+    }
+    fl.exercises.push(item);
+    openFreeExerciseIds.add(item.id);
+    saveState();
+    renderWorkoutForm(d, dateStr);
+    updateJourKPIs(d, dateStr);
+  }
+
   function renderFreeWorkout(d, dateStr) {
     const box = document.getElementById("workout-exercises");
     if (!d.freeLog || typeof d.freeLog !== "object") {
@@ -2343,7 +2476,7 @@
         <input type="text" id="free-notes" placeholder="Sensations, terrain, consignes..." value="${escapeHtml(fl.notes || "")}" />
       </label>
       <div style="margin-top:11px; padding-top:10px; border-top:1px solid var(--border);">
-        <div class="muted" style="font-weight:700;">+ Ajouter un bloc exercice (RPT, Pyramide, EMOM, Standard / Corde)</div>
+        <div class="muted" style="font-weight:700;">+ Ajouter un bloc</div>
         <div class="free-add-row">
           <select id="free-pick-ex">
             ${quickNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")}
@@ -2353,7 +2486,8 @@
             <option value="RPT">RPT (6–8 / 8–10 / 10–12)</option>
             <option value="Pyramide">Pyramide</option>
             <option value="EMOM">EMOM</option>
-            <option value="Standard">Standard / Corde</option>
+            <option value="Standard">Standard</option>
+            <option value="Corde">Corde</option>
           </select>
           <button type="button" class="btn btn-primary btn-sm" id="btn-free-add">+ Ajouter</button>
         </div>
@@ -2396,7 +2530,7 @@
         roundTrip: true,
         minutes: 10,
         repsPerMin: 5,
-        style: exName.toLowerCase().includes("corde") ? "5m bras" : "",
+        style: (fmt === "Corde" || exName.toLowerCase().includes("corde")) ? "5m bras" : "",
         sets: fmt === "RPT"
           ? [0, 1, 2].map(i => ({ load: calcRptLoad(baseLoad, i, baseInc), reps: "", repsG: "" }))
           : [{ load: baseLoad, reps: "", repsG: "" }]
@@ -2409,7 +2543,7 @@
 
     fl.exercises.forEach((item, idx) => {
       const step = (Number(item.inc) > 0) ? Number(item.inc) : 2.4;
-      const isCorde = item.name.toLowerCase().includes("corde");
+      const isCorde = item.format === "Corde" || (item.format === "Standard" && item.name.toLowerCase().includes("corde")); // anciennes données : nom « Corde »
       const isOpen = allExercisesExpanded || openFreeExerciseIds.has(item.id);
       const wrap = document.createElement("div");
       wrap.className = "ex-item" + (isOpen ? " open" : "");
@@ -2503,10 +2637,7 @@
           body.appendChild(row);
         }
       } else if (item.format === "Pyramide") {
-        const calcPyr = () => {
-          const p = Math.max(1, Number(item.peak) || 5);
-          return item.roundTrip ? p * p : Math.round((p * (p + 1)) / 2);
-        };
+        const calcPyr = () => pyrTotal(item);
         body.innerHTML = `
           <div class="grid-3">
             <label class="field">Sommet
@@ -2522,6 +2653,7 @@
               </select>
             </label>
           </div>
+          <div class="pyr-grid" data-psteps></div>
           <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
             <span class="live-total" data-ptot>Total : ${calcPyr()} reps</span>
             <div style="display:flex; gap:4px;">
@@ -2530,16 +2662,40 @@
             </div>
           </div>
         `;
-        const upd = () => { body.querySelector("[data-ptot]").textContent = `Total : ${calcPyr()} reps`; syncFeLoad(); saveState(); updateJourKPIs(d, dateStr); };
-        body.querySelector("[data-pk]").addEventListener("input", e => { item.peak = Number(e.target.value) || 1; upd(); });
+        const stepsBox = body.querySelector("[data-psteps]");
+        const paintPyr = () => {
+          const t = body.querySelector("[data-ptot]");
+          t.textContent = `Total : ${calcPyr()} reps` + (pyrClean(item) ? "" : " · non propre");
+          t.classList.toggle("warn-txt", !pyrClean(item));
+        };
+        const buildSteps = () => {
+          stepsBox.innerHTML = "";
+          const done = item.pyrDone || (item.pyrDone = {});
+          pyrSteps(item).forEach((r, i) => {
+            const inp = document.createElement("input");
+            inp.type = "number"; inp.min = "0"; inp.className = "num pyr-step";
+            inp.value = hasOverride(done[i]) ? done[i] : r; inp.title = `Palier ${i + 1} · prévu ${r}`;
+            inp.classList.toggle("diff", hasOverride(done[i]) && Number(done[i]) !== r);
+            inp.addEventListener("input", () => {
+              if (inp.value === "" || Number(inp.value) === r) delete done[i]; else done[i] = Number(inp.value);
+              inp.classList.toggle("diff", hasOverride(done[i]));
+              paintPyr(); saveState(); updateJourKPIs(d, dateStr);
+            });
+            stepsBox.appendChild(inp);
+          });
+          paintPyr();
+        };
+        buildSteps();
+        const upd = () => { paintPyr(); syncFeLoad(); saveState(); updateJourKPIs(d, dateStr); };
+        body.querySelector("[data-pk]").addEventListener("input", e => { item.peak = Number(e.target.value) || 1; item.pyrDone = {}; buildSteps(); upd(); });
         body.querySelector("[data-pl]").addEventListener("input", e => { item.load = Number(e.target.value) || 0; upd(); });
-        body.querySelector("[data-prt]").addEventListener("change", e => { item.roundTrip = e.target.value === "1"; upd(); });
+        body.querySelector("[data-prt]").addEventListener("change", e => { item.roundTrip = e.target.value === "1"; item.pyrDone = {}; buildSteps(); upd(); });
         body.querySelectorAll("[data-pstep]").forEach(b => b.addEventListener("click", () => {
           item.load = Math.max(0, Math.round(((Number(item.load) || 0) + Number(b.dataset.pstep) * step) * 10) / 10);
           body.querySelector("[data-pl]").value = item.load; upd();
         }));
       } else if (item.format === "EMOM") {
-        const calcEmom = () => (Number(item.minutes) || 0) * (Number(item.repsPerMin) || 0);
+        const calcEmom = () => emomTotal(item);
         body.innerHTML = `
           <div class="grid-3">
             <label class="field">Durée (min)
@@ -2552,6 +2708,7 @@
               <input type="number" step="0.1" class="num" value="${item.load ?? 0}" data-el />
             </label>
           </div>
+          <div class="pyr-grid" data-emins></div>
           <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
             <span class="live-total" data-etot>Total : ${calcEmom()} reps</span>
             <div style="display:flex; gap:4px;">
@@ -2560,9 +2717,29 @@
             </div>
           </div>
         `;
+        const minsBox = body.querySelector("[data-emins]");
+        const buildMins = () => {
+          minsBox.innerHTML = "";
+          const ov = item.emomReps || (item.emomReps = {});
+          const n = Math.min(90, Number(item.minutes) || 0);
+          for (let m = 0; m < n; m++) {
+            const inp = document.createElement("input");
+            inp.type = "number"; inp.min = "0"; inp.className = "num pyr-step";
+            inp.value = emomRepsAt(item, m); inp.title = `Minute ${m + 1}`;
+            inp.classList.toggle("diff", hasOverride(ov[m]));
+            inp.addEventListener("input", () => {
+              if (inp.value === "" || Number(inp.value) === (Number(item.repsPerMin) || 0)) delete ov[m]; else ov[m] = Number(inp.value);
+              inp.classList.toggle("diff", hasOverride(ov[m]));
+              body.querySelector("[data-etot]").textContent = `Total : ${calcEmom()} reps`;
+              saveState(); updateJourKPIs(d, dateStr);
+            });
+            minsBox.appendChild(inp);
+          }
+        };
+        buildMins();
         const upd = () => { body.querySelector("[data-etot]").textContent = `Total : ${calcEmom()} reps`; syncFeLoad(); saveState(); updateJourKPIs(d, dateStr); };
-        body.querySelector("[data-em]").addEventListener("input", e => { item.minutes = Number(e.target.value) || 0; upd(); });
-        body.querySelector("[data-er]").addEventListener("input", e => { item.repsPerMin = Number(e.target.value) || 0; upd(); });
+        body.querySelector("[data-em]").addEventListener("input", e => { item.minutes = Number(e.target.value) || 0; buildMins(); upd(); });
+        body.querySelector("[data-er]").addEventListener("input", e => { item.repsPerMin = Number(e.target.value) || 0; buildMins(); upd(); });
         body.querySelector("[data-el]").addEventListener("input", e => { item.load = Number(e.target.value) || 0; upd(); });
         body.querySelectorAll("[data-estep]").forEach(b => b.addEventListener("click", () => {
           item.load = Math.max(0, Math.round(((Number(item.load) || 0) + Number(b.dataset.estep) * step) * 10) / 10);
@@ -2699,7 +2876,7 @@
     if (!session || !session.exercises.length) {
       document.getElementById("express-row").style.display = "none";
       if (toggleAllBtn) toggleAllBtn.style.display = "none";
-      box.innerHTML = `<p class="muted">Jour de repos ou séance vide. Choisis une séance, <strong>⚡ Séance libre</strong>, ou édite ton programme dans <strong>Prog</strong>.</p>`;
+      box.innerHTML = `<p class="muted">Pas de séance.</p>`;
       return;
     }
 
@@ -2852,12 +3029,12 @@
     document.getElementById("ritual-count").textContent = `${done.size}/${total}`;
     document.getElementById("rituals-drawer-sub").textContent =
       (total && done.size === total)
-        ? `Tous validés ✓ · ${drawerState.rituals ? "Replier" : "Dérouler"}`
-        : `${done.size}/${total} cochés · ${drawerState.rituals ? "Replier" : "Dérouler"}`;
+        ? "Tous validés ✓"
+        : `${done.size}/${total} cochés`;
     document.getElementById("rituals-bar-fill").style.width = `${pct}%`;
 
     if (!total) {
-      box.innerHTML = `<p class="muted">Aucun rituel configuré (modifiable dans Prog).</p>`;
+      box.innerHTML = `<p class="muted">Aucun rituel.</p>`;
       return;
     }
     box.innerHTML = "";
@@ -2893,7 +3070,7 @@
     document.getElementById("harada-global-score").textContent = `${globalScore} %`;
     document.getElementById("chk-freeze-locked").checked = !!state.harada.roadmap.freezeLocked;
     document.querySelectorAll("#harada-phase-filter .phase-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.pf === String(haradaPhaseFilter));
+      b.classList.toggle("active", b.dataset.pf === (haradaPhaseFilter === "cur" ? String(activeP) : String(haradaPhaseFilter)));
     });
 
     const order = [0, 1, 2, 3, -1, 4, 5, 6, 7];
@@ -2949,14 +3126,17 @@
     const today = todayStr();
     const sc = computePillarScore(p);
     document.getElementById("det-pillar-title").textContent = `${selectedPillarIdx + 1}. ${p.name} — ${sc.toFixed(1)} %`;
-    document.getElementById("det-pillar-sub").textContent = `Clique sur P1–P4 ou Lally/Phys/ACT-R pour ajuster la phase ou le moteur.`;
+    document.getElementById("det-pillar-sub").textContent = "";
     document.getElementById("btn-toggle-all-subs").textContent = allSubsExpanded ? "Replier critères" : "Déplier critères";
 
     const list = document.getElementById("pillar-actions-list");
     list.innerHTML = "";
 
     p.actions.forEach((a, ai) => {
-      if (haradaPhaseFilter !== "all" && Number(a.phase || 1) !== Number(haradaPhaseFilter)) return;
+      const activePh = Number(state.harada.roadmap.activePhase) || 1;
+      const lim = haradaPhaseFilter === "all" ? 4 : (haradaPhaseFilter === "cur" ? activePh : Number(haradaPhaseFilter));
+      if ((Number(a.phase) || 1) > lim) return;
+      const canOpen = (Number(a.phase) || 1) === activePh; // critères dépliables : phase en cours uniquement
       const eng = a.engine || p.engine || "Lally";
       const engShort = eng === "Physique" ? "Phys" : eng;
       const locked = isActionLocked(a);
@@ -2965,10 +3145,10 @@
       if (!a.dailyChecks) a.dailyChecks = {};
       const checks = Array.isArray(a.dailyChecks[today]) ? a.dailyChecks[today] : [false, false, false];
       const checkedCount = checks.filter(Boolean).length;
-      const isOpen = allSubsExpanded || openActionIds.has(a.id);
+      const isOpen = canOpen && (allSubsExpanded || openActionIds.has(a.id));
 
       const card = document.createElement("div");
-      card.className = "action-card" + (isOpen ? " open" : "") + (locked ? " locked" : "");
+      card.className = "action-card" + (isOpen ? " open" : "") + (locked ? " locked" : "") + (canOpen ? "" : " no-sub");
       card.innerHTML = `
         <div class="action-top">
           <div style="flex:1; min-width:0;">
@@ -2991,7 +3171,7 @@
       `;
 
       card.querySelector(".action-top").addEventListener("click", (e) => {
-        if (e.target.closest("[data-stop]") || e.target.closest("[data-eng-btn]") || e.target.closest("[data-phase-btn]")) return;
+        if (!canOpen || e.target.closest("[data-stop]") || e.target.closest("[data-eng-btn]") || e.target.closest("[data-phase-btn]")) return;
         if (openActionIds.has(a.id)) openActionIds.delete(a.id);
         else openActionIds.add(a.id);
         card.classList.toggle("open");
@@ -3034,7 +3214,7 @@
 
       const subBox = card.querySelector(".sub-list");
       const subs = Array.isArray(a.subactions) ? a.subactions : ["Critère 1", "Critère 2", "Critère 3"];
-      for (let si = 0; si < 3; si++) {
+      for (let si = 0; si < (canOpen ? 3 : 0); si++) {
         const txt = subs[si] || `Critère ${si + 1}`;
         const isChk = !!checks[si];
         const sRow = document.createElement("div");
@@ -3071,7 +3251,7 @@
     });
 
     if (!list.children.length) {
-      list.innerHTML = `<p class="muted">Aucune action de ce pilier dans la Phase ${haradaPhaseFilter}. Clique sur <strong>Tout 64</strong> pour tout voir.</p>`;
+      list.innerHTML = `<p class="muted">Aucune action.</p>`;
     }
   }
 
@@ -3167,7 +3347,7 @@
 
     const deltaBox = document.getElementById("archive-deltas");
     if (!prevScores) {
-      deltaBox.innerHTML = `<div class="muted" style="grid-column:1/-1;">Archive un mois pour comparer tes deltas (M vs M-1).</div>`;
+      deltaBox.innerHTML = "";
     } else {
       deltaBox.innerHTML = state.harada.pillars.map((p, i) => {
         const d = +(scores[i] - (prevScores[i] || 0)).toFixed(1);
@@ -3331,7 +3511,7 @@
     const sBox = document.getElementById("prog-sessions-list");
     sBox.innerHTML = "";
     if (!state.sessions.length) {
-      sBox.innerHTML = `<p class="muted">Aucune séance. Clique sur <strong>+ Nouvelle séance</strong>.</p>`;
+      sBox.innerHTML = `<p class="muted">Aucune séance.</p>`;
     }
     state.sessions.forEach((sess, si) => {
       const card = document.createElement("div");
@@ -3722,10 +3902,22 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
     document.getElementById("sel-workout").addEventListener("change", e => {
       const dt = document.getElementById("jour-date").value;
       const d = getDayData(dt);
-      d.sessionId = e.target.value;
+      const val = e.target.value;
+      const kind = FREE_KINDS[val];
+      if (kind) {                       // BW2 / Lutte / Tractions / Libre → séance libre, puis détails
+        d.sessionId = "__free__";
+        d.freeKind = kind[0];
+        if (!d.freeLog || typeof d.freeLog !== "object") d.freeLog = { title: "", duration: 30, notes: "", exercises: [] };
+        if (kind[1] && !d.freeLog.title) d.freeLog.title = kind[1];
+      } else {
+        d.sessionId = val;
+        delete d.freeKind;
+      }
       saveState();
       renderWorkoutForm(d, dt);
       updateJourKPIs(d, dt);
+      if (kind && kind[0] === "tractions") askTractionsStyle(d, dt);
+      else if (kind && kind[0] !== "libre") askFreeDetails(d, dt, kind);
     });
 
     document.getElementById("chk-express").addEventListener("change", e => {
@@ -3759,6 +3951,19 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); }
       });
     };
+
+    // Sommeil : fenêtre superposée — fermeture par Échap ou clic à l'extérieur
+    const closeSleepModal = () => {
+      if (!drawerState.sleep) return;
+      drawerState.sleep = false;
+      syncDrawerUI("sleep-drawer-card", "sleep-drawer-toggle", false);
+    };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSleepModal(); });
+    document.addEventListener("click", e => {
+      if (!drawerState.sleep) return;
+      if (e.target.closest("#sleep-drawer-card, #kpi-sleep-box, #kpi-dip-box, .overlay")) return;
+      closeSleepModal();
+    });
 
     bindMainDrawer("sleep", "sleep-drawer-card", "sleep-drawer-toggle", () => {
       const dt = document.getElementById("jour-date").value || todayStr();
@@ -3813,7 +4018,14 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
     });
 
     document.getElementById("sel-jour-phase").addEventListener("change", e => {
-      state.harada.roadmap.activePhase = Number(e.target.value) || 1;
+      const tgt = Number(e.target.value) || 1;
+      const curP = Number(state.harada.roadmap.activePhase) || 1;
+      if (tgt > curP && (tgt !== curP + 1 || phaseUnlockScore() < PHASE_UNLOCK_PCT)) {
+        toast(`Phase ${curP + 1} : ${PHASE_UNLOCK_PCT} % requis en Phase ${curP} (actuel : ${phaseUnlockScore().toFixed(0)} %)`);
+        e.target.value = String(curP);
+        return;
+      }
+      state.harada.roadmap.activePhase = tgt;
       saveState();
       const dt = document.getElementById("jour-date").value || todayStr();
       updateSidebarGoal();
@@ -3821,17 +4033,10 @@ Réponds UNIQUEMENT avec un JSON valide respectant ce format :
       renderActivePhaseCard(dt);
     });
 
-    document.getElementById("chk-phase-cumulative").addEventListener("change", e => {
-      state.harada.roadmap.showPreviousPhases = e.target.checked;
-      saveState();
-      const dt = document.getElementById("jour-date").value || todayStr();
-      updateJourKPIs(getDayData(dt), dt);
-      renderActivePhaseCard(dt);
-    });
-
     document.getElementById("btn-advance-phase").addEventListener("click", async () => {
       const cur = Number(state.harada.roadmap.activePhase) || 1;
       if (cur >= 4) return;
+      if (phaseUnlockScore() < PHASE_UNLOCK_PCT) { toast(`Phase ${cur + 1} : ${PHASE_UNLOCK_PCT} % requis en Phase ${cur}`); return; }
       const ok = await openDialog({
         title: `Débloquer la Phase ${cur + 1} ?`,
         message: `Les actions de la Phase ${cur + 1} seront activées sur ta page principale.`,
