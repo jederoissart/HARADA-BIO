@@ -16,23 +16,32 @@ Accès direct : **https://jederoissart.github.io/HARADA-BIO/**
 
 ## Fonctionnalités principales (v6.5)
 
-### 1. Onglet `Jour` — Cockpit épuré par menus déroulants
+### 1. Onglet `Jour` — Cockpit épuré
 
-Tous les blocs de la page principale sont repliés par défaut pour garder un écran léger, avec accès direct depuis les 4 indicateurs factuels en tête de page :
+Les blocs de la page principale sont repliés par défaut, avec accès direct depuis les 4 indicateurs en tête de page :
 
-* **Sommeil & Récupération (anti-biais) :** saisie rapide *Coucher* / *Lever*, interrupteur optionnel de *Latence d'endormissement* (5 paliers), suivi des éveils nocturnes (*WASO* calculé en silence), sieste et fréquences cardiaques (*FC coucher* / *FC réveil* + calcul du *dipping*). Aucun score de qualité subjectif n'est affiché le jour J afin d'éviter l'effet nocebo.
+* **Sommeil & Récupération (anti-biais) :** s'ouvre dans une **fenêtre superposée** (fermeture par ✕, `Échap` ou clic à l'extérieur). Saisie rapide *Coucher* / *Lever*, interrupteur optionnel de *Latence d'endormissement* (5 paliers), suivi des éveils nocturnes (*WASO* calculé en silence), sieste et fréquences cardiaques (*FC coucher* / *FC réveil* + calcul du *dipping*). Aucun score de qualité subjectif n'est affiché le jour J afin d'éviter l'effet nocebo.
 
-* **Séance du jour (RPT & Séance libre) :**
+* **Séance du jour :** le menu propose **Upper 1, Upper 2, Lower, Pas de séance, BW2, Lutte, Libre, Tractions**.
+
+  * **Upper 1** : HSPU, CTB, Pompes ; **Upper 2** : HSPU, CTB, Dips ; chacune avec des tractions australiennes (volume et arrière d'épaule). Les séances sont modifiables dans `Prog`.
 
   * Exercices en sous-menus déroulants avec steppers rapides (`±2,4 kg`, `±2,5 kg` ou pas personnalisé).
 
-  * Logique **RPT** native (`6–8 / 8–10 / 10–12`), dégression automatique des charges, suivi **unilatéral D/G** avec alerte d'asymétrie, **double progression** (proposition de montée de palier après 2 séances consécutives à ≥ 8 reps sur S1) et **Mode Express 20'** (S1 à 100 % + S2).
+  * Logique **RPT** native (`6–8 / 8–10 / 10–12`), dégression automatique des charges (arrondie au pas inférieur : jamais au-dessus de la cible $-10\ \%$ / $-20\ \%$), suivi **unilatéral D/G** avec alerte d'asymétrie, **double progression** (proposition de montée de palier après 2 séances consécutives à ≥ 8 reps sur S1) et **Mode Express 20'** (S1 à 100 % + S2).
 
-  * **⚡ Séance libre :** constructeur rapide permettant d'enchaîner des blocs en format **RPT**, **Pyramide**, **EMOM** ou **Standard / Corde**, intégrés au calcul de charge et au **ratio charge 7 j / 28 j**.
+  * **BW2, Lutte, Libre, Tractions :** séance libre à blocs enchaînés en format **RPT**, **Pyramide**, **EMOM**, **Standard** ou **Corde** (formats distincts), intégrés au calcul de charge et au **ratio charge 7 j / 28 j**. BW2 et Lutte demandent la durée et des notes.
+
+  * **Tractions :** choix du style d'entraînement au départ.
+
+    * **Séries** : nombre de séries, puis reps de chacune.
+    * **RPT** : trois séries, charge et reps modifiables à chaque série.
+    * **Pyramide** : sommet, aller-retour ou montée seule ; chaque palier est modifiable. Un palier différent du prévu marque la pyramide « non propre », et le total compte les reps réellement faites.
+    * **EMOM** : durée, reps par minute ; chaque minute est modifiable (le total suit).
 
 * **Rituels & Complémentation :** suivi quotidien personnalisable avec barre de complétion.
 
-* **Phase active (validation binaire `0 | 1`) :** menu déroulant dédié au bilan de fin de journée sur les actions de la phase en cours, avec rappel des 3 critères mesurables au clic et passage progressif de la Phase 1 à la Phase 4.
+* **Phase active (validation binaire `0 | 1`) :** menu déroulant dédié au bilan de fin de journée sur les actions de la phase en cours, avec rappel des 3 critères mesurables au clic. La phase suivante ne se débloque que lorsque le **score de la phase en cours atteint 90 %**.
 
 ### 2. Onglet `Harada` — Matrice 1 · 8 · 64 · 192 & Feuille de route
 
@@ -46,7 +55,11 @@ Tous les blocs de la page principale sont repliés par défaut pour garder un é
 
   * **`ACT-R`** (compétences & apprentissage, bonus d'espacement entre 2 et 7 j).
 
-* **Feuille de route en 4 phases :** filtre `P1 / P2 / P3 / P4 / Tout 64`, double score (*Phase active* vs *Global 64*) et gel optionnel de la décroissance $\Delta t$ sur les phases non débloquées.
+* **Feuille de route en 4 phases :** filtre `P1 / P2 / P3 / P4 / Tout`, double score (*Phase active* vs *Global 64*) et gel optionnel de la décroissance $\Delta t$ sur les phases non débloquées.
+
+  * Les phases sont **cumulatives** : en phase $n$, les actions des phases $1$ à $n$ sont affichées. Seules celles de la phase en cours ont leurs critères dépliables (`Déplier critères`) ; les phases précédentes restent visibles sans sous-menu.
+
+  * Le **score de phase** porte sur les actions de la phase en cours seule. À $\ge 90\ \%$, la phase suivante se débloque (aucun saut de phase possible).
 
 * **Simulateur temporel (**$\Delta t$**)**, **Radar 8 axes** avec archives mensuelles (**M vs M-1**) et **Prompt IA** prêt à copier pour générer ou renouveler sa grille au format JSON.
 
@@ -89,7 +102,7 @@ HARADA-BIO/
 
 ## Historique des versions
 
-* **v6.5** — L'indice « IDMT tendon » devient **Ratio charge 7 j / 28 j** (repère d'alerte $1{,}08 \rightarrow 1{,}30$, documenté comme garde-fou sans valeur clinique) ; ratio masqué tant que l'historique fait moins de 28 jours ; charges dégressives RPT arrondies au pas inférieur (ne dépassent plus la cible −10 % / −20 %) ; export `.json` et réinitialisation fiabilisés.
+* **v6.5** — Séances Upper 1 / Upper 2 / Lower et menu simplifié (BW2, Lutte, Libre, Tractions), module Tractions par style (séries, RPT, pyramide, EMOM), paliers de pyramide et minutes d'EMOM modifiables, formats Standard et Corde séparés, sommeil en fenêtre superposée, déblocage de phase à 90 % du score de la phase, critères dépliables sur la phase en cours seulement, interface allégée des phrases d'aide. L'indice « IDMT tendon » devient **Ratio charge 7 j / 28 j** (repère d'alerte $1{,}08 \rightarrow 1{,}30$, documenté comme garde-fou sans valeur clinique) ; ratio masqué tant que l'historique fait moins de 28 jours ; charges dégressives RPT arrondies au pas inférieur (ne dépassent plus la cible −10 % / −20 %) ; export `.json` et réinitialisation fiabilisés.
 
 * **v6.4** — Feuille de route Harada en 4 phases, validation fin de journée `0 / 1`, refonte de l'onglet `Jour` intégralement en menus déroulants (blocs + exercices), modales intégrées sans dialogues natifs.
 
